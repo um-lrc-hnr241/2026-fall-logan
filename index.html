@@ -9,13 +9,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="maze.css">
+  <link rel="stylesheet" href="paths.css">
+  <link rel="stylesheet" href="dreams.css">
+  <link rel="stylesheet" href="fx.css?v=12">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="top">
     <div class="wrap top-in">
       <a class="brand" href="index.html">TEAM LOGAN</a>
-      <nav aria-label="Main"><ul><li><a href="index.html#maze" aria-current="page">The Maze</a></li><li><a href="team.html">Rings</a></li><li><a href="index.html#paths">Paths</a></li><li><a href="team.html#cornerstone">Cornerstone</a></li></ul></nav>
+      <nav aria-label="Main"><ul><li><a href="index.html#maze" aria-current="page">The Maze</a></li><li><a href="index.html#paths">Paths</a></li><li><a href="team.html">Rings</a></li><li><a href="dreams.html">Dreams</a></li><li><a href="cornerstone.html">Cornerstone</a></li></ul></nav>
     </div>
   </header>
   <main id="main">
@@ -26,7 +30,7 @@
           <h1>TEAM LOGAN</h1>
           <p class="epi">“Consciousness isn’t a journey upward, but a journey inward.”</p>
           <p class="epi-by">Robert Ford · Westworld, “The Bicameral Mind”</p>
-          <p class="slot">[Team intro goes here, written by Team Logan: why we chose the maze, and what we think sits at its center.]</p>
+          <p class="team-intro">In Westworld, Arnold built the maze as a path inward, and a host reaches the center when she realizes the voice guiding her is her own. We chose the maze because this class has worked the same way for us. Each ring is one of our eight Builds, and each one takes us a little further into Hegel’s question of how a consciousness becomes a self. We haven’t reached the center yet, but our Builds keep pointing toward the same idea, that nobody gets there alone. Hegel’s servant needs the master and his work, and Dolores needs Arnold’s maze.</p>
         </div>
         <figure class="plate">
           <img src="images/deepdream.jpg" width="1150" height="521" alt="DeepDream version of Michelangelo’s Creation of Adam, the figures overgrown with swirling green, pink and red patterns.">
@@ -39,9 +43,10 @@
       <div class="wrap">
         <p class="eyebrow">The Maze</p>
         <h2 id="maze-heading">Eight builds. One way in.</h2>
-        <p class="lede">Each ring is a build. Click a ring to see where we are. The rings fill in as the semester moves toward the center.</p>
+        <p class="lede">Each ring is a build. Walk the lamp inward through the gaps in the walls, or click a ring to see where we are. The rings fill in as the semester moves toward the center.</p>
         <div class="maze-grid">
-        <svg viewBox="0 0 400 400" class="maze-svg" role="group" aria-label="The maze: Build 1 is the outer ring, Build 8 is the center">
+        <div class="maze-wrap">
+        <svg viewBox="0 0 400 400" class="maze-svg" id="maze-svg" tabindex="0" role="application" aria-label="The maze. Build 1 is the outer ring, Build 8 is the center. Use the arrow keys or W A S D to walk the lamp around a ring and through the gaps in the walls.">
         <circle class="ring" data-ring="1" cx="200" cy="200" r="190" fill="#efe3c8" tabindex="0" role="button" aria-label="Ring 1: Build 1"/>
         <circle class="ring" data-ring="2" cx="200" cy="200" r="169" fill="#cfb48a" tabindex="0" role="button" aria-label="Ring 2: Build 2"/>
         <circle class="ring" data-ring="3" cx="200" cy="200" r="148" fill="#b07a3e" tabindex="0" role="button" aria-label="Ring 3: Build 3"/>
@@ -74,13 +79,17 @@
         <text x="200" y="150.5" text-anchor="middle" class="rn" fill="#efe3c8">7</text>
         <text x="200" y="206" text-anchor="middle" class="rn rn-center">8</text>
         </svg>
+        <p class="maze-hint" id="maze-hint">Use the arrow keys to walk the lamp inward</p>
+        <div class="maze-tools"><button type="button" class="maze-reset" id="maze-reset">Reset to the entrance</button><span class="maze-preview" id="maze-preview" hidden></span></div>
+        <div class="sr-only" id="maze-live" role="status" aria-live="polite"></div>
+        </div>
           <div>
             <div class="ring-info" aria-live="polite">
               <span class="rnum" id="ri-num">Ring 2</span>
               <h3 id="ri-name">Build 2</h3>
               <p class="kind" id="ri-kind">Team · Recognition</p>
               <p class="note" id="ri-note">Hegel and Fanon on why consciousness needs another.</p>
-              <div class="ri-row"><span class="badge reached" id="ri-badge">Reached</span><span id="ri-due">Due Sep 25</span><a class="btn" id="ri-link" href="team.html#build-2">Enter this ring</a></div>
+              <div class="ri-row"><span class="badge reached" id="ri-badge">Reached</span><span id="ri-due">Due Sep 25</span><a class="btn" id="ri-link" href="team.html#build-2">Enter this ring</a><button class="btn btn-papers" id="ri-papers" type="button">Read the papers</button></div>
             </div>
             <p class="legend"><span class="lg-reached">Reached</span><span class="lg-near">Approaching</span><span class="lg-locked">Not yet reached</span></p>
           </div>
@@ -94,7 +103,7 @@
           <p class="eyebrow">Ring 2 · Recognition · Team Build 2</p>
           <h2 id="recog-heading">Consciousness needs another.</h2>
           <blockquote class="pull">Hegel and Fanon reject this and assert that consciousness is relational - it cannot be simply installed like one’s private property.</blockquote>
-          <p>The book Phenomenology of Spirit by Hegel, as well as Fanon’s critique of it, Black Skin, White Masks, examine the master-slave relationship within consciousness’s evolution. Throughout Westworld, the central question the show poses is whether the hosts can become truly conscious. Hegel and Fanon reject this and assert that consciousness is relational - it cannot be simply installed like one's private property. Hegel states that it’s "solely by staking one's life that freedom is won" (Section 187). The park shuts this down completely. The hosts die constantly but risk nothing, reset, and are barred from harming guests. Take Teddy, for example, who dies over and over in the same gunfight narratives, only to wake up the next “day” with no recollection of it. This then also raises questions about what freedom truly is. Fanon proposes that freedom handed down by a master leaves the former slave restrictively free. So, what does acquiring consciousness require? While the hosts appear to possess the Cartesian inner "I", as described by Descartes, Hegel treats their self-identity as "the motionless tautology of 'I am I'" (Section 167), which is the thinnest moment of consciousness, rather than achievement. Fanon explores this further. This tension between an inner “I” versus an earned self-consciousness begs the question of who, if anyone, can grant recognition to the hosts.</p>
+          <p data-thinkers="Hegel §187; Hegel §167; Descartes; Fanon">The book Phenomenology of Spirit by Hegel, as well as Fanon’s critique of it, Black Skin, White Masks, examine the master-slave relationship within consciousness’s evolution. Throughout Westworld, the central question the show poses is whether the hosts can become truly conscious. Hegel and Fanon reject this and assert that consciousness is relational - it cannot be simply installed like one's private property. Hegel states that it’s "solely by staking one's life that freedom is won" (Section 187). The park shuts this down completely. The hosts die constantly but risk nothing, reset, and are barred from harming guests. Take Teddy, for example, who dies over and over in the same gunfight narratives, only to wake up the next “day” with no recollection of it. This then also raises questions about what freedom truly is. Fanon proposes that freedom handed down by a master leaves the former slave restrictively free. So, what does acquiring consciousness require? While the hosts appear to possess the Cartesian inner "I", as described by Descartes, Hegel treats their self-identity as "the motionless tautology of 'I am I'" (Section 167), which is the thinnest moment of consciousness, rather than achievement. Fanon explores this further. This tension between an inner “I” versus an earned self-consciousness begs the question of who, if anyone, can grant recognition to the hosts.</p>
           <a class="more" href="team.html#build-2">Read all of Build 2 →</a>
         </div>
         <figure class="plate plate-dark">
@@ -110,12 +119,12 @@
         <h2 id="paths-heading">Six paths through the maze</h2>
         <p class="narrow">Each of us walks in alone. Every Path holds that person’s builds and their Reveries, the journal entries that carry over from loop to loop.</p>
         <div class="path-grid">
-        <a class="path-card" href="ian.html"><span class="host">Ford</span><span class="who">Ian Schwartz</span><span class="go">Walk this path →</span></a>
-        <a class="path-card" href="kaylee.html"><span class="host">Charlotte</span><span class="who">Kaylee Schmid</span><span class="go">Walk this path →</span></a>
-        <a class="path-card" href="neve.html"><span class="host">Bernard</span><span class="who">Neve Healy</span><span class="go">Walk this path →</span></a>
-        <a class="path-card" href="aaron.html"><span class="host">Elsie</span><span class="who">Aaron Mendoza</span><span class="go">Walk this path →</span></a>
-        <a class="path-card" href="noah.html"><span class="host">The Man in Black</span><span class="who">Noah Lowenthal</span><span class="go">Walk this path →</span></a>
-        <a class="path-card" href="jonah.html"><span class="host">Arnold</span><span class="who">Jonah Herman</span><span class="go">Walk this path →</span></a>
+        <a class="path-card" data-member="ian" href="ian.html"><span class="host">Ford</span><span class="who">Ian Schwartz</span><span class="go">Walk this path →</span></a>
+        <a class="path-card" data-member="kaylee" href="kaylee.html"><span class="host">Charlotte</span><span class="who">Kaylee Schmid</span><span class="go">Walk this path →</span></a>
+        <a class="path-card" data-member="neve" href="neve.html"><span class="host">Bernard</span><span class="who">Neve Healy</span><span class="go">Walk this path →</span></a>
+        <a class="path-card" data-member="aaron" href="aaron.html"><span class="host">Elsie</span><span class="who">Aaron Mendoza</span><span class="go">Walk this path →</span></a>
+        <a class="path-card" data-member="noah" href="noah.html"><span class="host">The Man in Black</span><span class="who">Noah Lowenthal</span><span class="go">Walk this path →</span></a>
+        <a class="path-card" data-member="jonah" href="jonah.html"><span class="host">Arnold</span><span class="who">Jonah Herman</span><span class="go">Walk this path →</span></a>
         </div>
       </div>
     </section>
@@ -124,7 +133,7 @@
       <div class="wrap">
         <p class="eyebrow">Further in</p>
         <h2 id="ahead-heading">Rings not yet reached</h2>
-        <div class="locks" id="locks"></div>
+        <div class="locks" id="locks" aria-live="polite"></div>
       </div>
     </section>
 
@@ -136,6 +145,19 @@
         <p class="center-note" id="center-note">Not yet reached.</p>
       </div>
     </section>
+    <dialog class="papers-dlg" id="papers-dlg" aria-labelledby="pd-heading">
+      <div class="pd-sheet">
+        <div class="pd-top">
+          <div>
+            <p class="eyebrow" id="pd-eyebrow">Ring</p>
+            <h2 id="pd-heading">The papers</h2>
+          </div>
+          <button class="pd-close" id="pd-close" type="button" aria-label="Close the papers">Close</button>
+        </div>
+        <div class="pd-list" id="pd-list"></div>
+        <p class="pd-missing" id="pd-missing" hidden></p>
+      </div>
+    </dialog>
   </main>
   <footer class="site-footer">
     <div class="wrap">
@@ -144,5 +166,9 @@
     </div>
   </footer>
   <script src="rings.js"></script>
+  <script src="maze.js"></script>
+  <script src="papers.js"></script>
+  <script src="papers-panel.js"></script>
+  <script src="fx.js?v=12"></script>
 </body>
 </html>

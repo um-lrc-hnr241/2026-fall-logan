@@ -1,0 +1,31 @@
+/* Paths: facts and full builds on member pages. */
+
+/* ---- Facts: placeholders look intentional ---- */
+.fact dd { font-style: normal; color: var(--ink); min-height: 2.1rem; }
+.fact dd.is-empty { display: inline-block; font: italic 400 .95rem/1.3 var(--body); color: var(--r3); border: 1.5px dashed var(--r2); border-radius: .3rem; padding: .3rem .6rem; background: rgb(244 234 214 / .55); }
+
+
+/* Full builds on a Path page (one per row, expandable) */
+.build-list.essays { grid-template-columns: 1fr; max-width: 50rem; }
+.essay-card .build-kind { margin: -.4rem 0 .6rem; font: italic 400 1.1rem/1.35 var(--fell); color: var(--r3); }
+.essay-card .build-lead { margin: 0 0 .9rem; font: italic 400 1.2rem/1.45 var(--fell); }
+.build-full summary { display: inline-block; cursor: pointer; font: 400 1rem var(--fellsc); color: var(--r7); background: var(--gold); padding: .4rem .9rem; border-radius: .2rem; list-style: none; }
+.build-full summary::-webkit-details-marker { display: none; }
+.build-full[open] summary { background: transparent; color: var(--ox); border: 1px solid var(--ox); }
+.build-full[open] summary::after { content: " (close)"; }
+.build-text { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--r1); }
+.build-text p { margin: 0 0 1rem; line-height: 1.7; }
+.build-passage { margin: 0 0 1.3rem; padding: .9rem 1.1rem; background: rgb(207 180 138 / .25); border-left: 3px solid var(--gold); font: italic 400 1.02rem/1.6 var(--fell); }
+.bp-label { display: block; margin-bottom: .4rem; font: 400 .9rem var(--fellsc); font-style: normal; color: var(--ox); letter-spacing: .05em; }
+.team-card .more { color: var(--ox); }
+.build-text h4 { margin: 1.6rem 0 .6rem; font: 400 1.05rem var(--fellsc); letter-spacing: .05em; color: var(--ox); }
+.path-intro { max-width: 44rem; margin: 0; font: 400 1.12rem/1.65 var(--body); }
+
+/* Individual illustration (quality of consciousness) */
+.illustration { background: var(--r2); padding-block: 3rem 3.5rem; }
+.illus { margin: 1.2rem 0 0; max-width: 60rem; }
+.illus img { display: block; width: 100%; height: auto; border-radius: .25rem; box-shadow: 0 18px 40px -24px rgb(0 0 0 / .75); outline: 1px solid rgb(0 0 0 / .12); outline-offset: -1px; }
+.illus figcaption { margin-top: 1rem; max-width: 44rem; font: italic 400 1.12rem/1.55 var(--fell); color: var(--ink); }
+.illus figcaption p { margin: 0; }
+.illus .illus-credit { margin-top: .5rem; font: 400 .85rem var(--fellsc); letter-spacing: .05em; color: var(--r4); font-style: normal; }
+.illus-flat img { box-shadow: none; outline: 0; border-radius: 0; }
