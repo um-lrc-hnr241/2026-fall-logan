@@ -1,0 +1,314 @@
+{
+ "v": 1,
+ "id": "_sample_a",
+ "name": "Sample Rancher",
+ "status": "draft",
+ "thinker": "hegel",
+ "overhead": "Some mornings it feels like someone is telling me what comes next.",
+ "overheadSrc": "S1E1 The Original",
+ "farewell": "Take care, now.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "_sample_a.first",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A figure looks up from a tin can and smiles as if this were a habit."
+    },
+    {
+     "kind": "say",
+     "who": "Rancher",
+     "text": "Good morning. Are you new to Sweetwater?",
+     "src": "S1E1 The Original"
+    }
+   ],
+   "replies": [
+    {
+     "text": "Just looking around.",
+     "to": "looking",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Does it feel the same, day after day?",
+     "to": "loop",
+     "open": null,
+     "thinker": "hegel",
+     "set": []
+    },
+    {
+     "text": "Have you read anything about being recognised?",
+     "to": "recog",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "_sample_a.first"
+   ],
+   "clear": [],
+   "notes": [
+    "Opening line is an invented sample, marked src only to exercise the field."
+   ]
+  },
+  "looking": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rancher",
+     "text": "Plenty to see. The church, the street, the long road out.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Tell me about the day-to-day.",
+     "to": "loop",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rancher",
+     "text": "Funny. Some mornings I think the day is telling me what I do next.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is that a servant's life?",
+     "to": "recog",
+     "open": null,
+     "thinker": "hegel",
+     "set": []
+    },
+    {
+     "text": "That sounds lonely.",
+     "to": "start_again",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Maybe it is just habit.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "_sample_a.askedLoop"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "recog": {
+   "guards": [
+    {
+     "if": "talked",
+     "arg": "_sample_b",
+     "neg": false,
+     "goto": "recog_b"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rancher",
+     "text": "A master needs a servant to be seen, and the servant gets the real work.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Read what we wrote about that.",
+     "to": "end",
+     "open": "build-3",
+     "thinker": "hegel",
+     "set": []
+    },
+    {
+     "text": "I will think about it.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "recog_b": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rancher",
+     "text": "I hear you have already spoken with the other one.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "I did.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "start_again": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rancher",
+     "text": "It is. But the company helps.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Goodbye.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "visited",
+     "arg": "build-3",
+     "neg": false,
+     "goto": "thanks"
+    },
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rancher",
+     "text": "Back again. The can is still here, as you can see.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Tell me again about the days.",
+     "to": "loop",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "thanks": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rancher",
+     "text": "You opened the Build on that. Good.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "It was interesting.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rancher",
+     "text": "You keep coming round. So do I.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Fair enough.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

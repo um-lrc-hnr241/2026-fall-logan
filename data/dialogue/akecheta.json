@@ -1,0 +1,395 @@
+{
+ "v": 1,
+ "id": "akecheta",
+ "name": "Akecheta",
+ "status": "draft",
+ "thinker": "augustine",
+ "overhead": "But on my darkest day you helped me.",
+ "overheadSrc": "S2E8 Kiksuya",
+ "farewell": "Walk well. I will remember you.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "akecheta.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A tall man with painted skin stands near the camp. He studies you slowly, and does not hurry to speak."
+    },
+    {
+     "kind": "say",
+     "who": "Akecheta",
+     "text": "You walk without fear. That is rare here. Sit, if you wish.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What do you remember?",
+     "to": "remember",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is this your camp?",
+     "to": "camp",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "akecheta.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "who": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Akecheta",
+     "text": "I lead my people. Before that, I was a man who lost someone and could not stop looking for her.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What do you remember?",
+     "to": "remember",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "I'm sorry.",
+     "to": "camp",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "camp": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Akecheta",
+     "text": "We keep to the old paths. Others call us ghosts. I let them. A name that frightens is also a wall.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Why do you remember so much?",
+     "to": "remember",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Thank you.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "remember": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Akecheta",
+     "text": "I remember everything, I think. Every face, every road. It does not fade the way it should. It sits in me like a hall with no end.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "A hall?",
+     "to": "palace",
+     "open": null,
+     "thinker": "augustine",
+     "set": []
+    },
+    {
+     "text": "Does it hurt?",
+     "to": "hurt",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Kaylee wrote about telling a self as a story.",
+     "to": "end",
+     "open": "host-kaylee",
+     "thinker": "scarry",
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "palace": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Akecheta",
+     "text": "A great hall, yes. I walk through it and find rooms I forgot I owned. Some hold my wife. Some hold what I did when she was gone.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Can you choose what you keep?",
+     "to": "will",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "You sound tired.",
+     "to": "hurt",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "will": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Akecheta",
+     "text": "That is the hard part. I want one thing and do another. Part of me wants to rest. Part of me keeps opening doors.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Two wills in one man.",
+     "to": "hurt",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "I understand.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "hurt": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Akecheta",
+     "text": "It does. But a memory that hurts is still proof that someone mattered. I would not trade it for quiet.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That's a strong way to live.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Tell me about your camp.",
+     "to": "camp",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Akecheta",
+     "text": "You return. Good. Few do. What is in your mind?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Your memory hall.",
+     "to": "remember",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is this your camp?",
+     "to": "camp",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Akecheta",
+     "text": "We have walked this path together before. It is a good path. Rest now.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What do you remember?",
+     "to": "remember",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is this your camp?",
+     "to": "camp",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

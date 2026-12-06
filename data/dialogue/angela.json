@@ -1,0 +1,358 @@
+{
+ "v": 1,
+ "id": "angela",
+ "name": "Angela",
+ "status": "draft",
+ "thinker": "plato",
+ "overhead": "Well, if you can't tell, does it matter?",
+ "overheadSrc": "S1E2 Chestnut",
+ "farewell": "Enjoy your stay. Truly.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "angela.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A woman in a crisp traveling dress stands on the station platform, smiling like she's been waiting for you."
+    },
+    {
+     "kind": "say",
+     "who": "Angela",
+     "text": "Welcome to Sweetwater. You'll find everything just as you hoped. That's what we're here for.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is this place real?",
+     "to": "real",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What do I do first?",
+     "to": "first",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "angela.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "real": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Angela",
+     "text": "Real enough to bleed on, real enough to love in. What more would you ask of a place?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "A shadow can look real too.",
+     "to": "shadow",
+     "open": null,
+     "thinker": "plato",
+     "set": []
+    },
+    {
+     "text": "Fair enough.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "shadow": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Angela",
+     "text": "It can. Folks say there's a bright world behind this one, and this is its shadow on a wall. I'd like to think I'd know.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Would you?",
+     "to": "know",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "I'd rather not find out.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "know": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Angela",
+     "text": "Ask me again once I've seen the bright one. Until then I'd say the shadow is doing a fine job of keeping us warm.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That's a little sad.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you want to go look?",
+     "to": "real",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "My team keeps a map of every thinker we read.",
+     "to": "end",
+     "open": "cornerstone",
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "first": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Angela",
+     "text": "Get a drink, meet a few people, pick a road. The town does the rest. It always has.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is it all planned out?",
+     "to": "real",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Sounds easy.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "who": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Angela",
+     "text": "I'm the one who says hello. Some days that's all a person needs from a place.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is that enough for you?",
+     "to": "real",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Nice to meet you.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Angela",
+     "text": "Back so soon. Did the town treat you well?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is any of it real?",
+     "to": "real",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What should I do next?",
+     "to": "first",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Angela",
+     "text": "Welcome to Sweetwater. I do say it a lot, don't I? It still feels new each time.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is this place real?",
+     "to": "real",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What do I do first?",
+     "to": "first",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

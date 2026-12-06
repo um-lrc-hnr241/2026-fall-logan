@@ -1,0 +1,62 @@
+character: emily
+name: Emily
+status: DRAFT
+thinker: larmore
+overhead: I want to know why she did it.
+src: S2E9 Vanishing Point
+farewell: Take care. I'm still sorting some things out.
+
+== start ==
+if seen(emily.met) -> return_visit
+set emily.met
+A young woman in a travel coat stands near the ranch fence, watching the house like she is waiting for it to speak.
+Emily: "Sorry. I didn't mean to stare. I'm just looking for something I can't name."
+  * "Are you from around here?" -> from
+  * "What are you looking for?" -> looking
+  * "Is this place hard for you?" -> hard
+  * (leave)
+
+== from ==
+Emily: "No. I came a long way. My family's tangled up in this place, and I'd rather understand it than guess."
+  * "What are you looking for?" -> looking
+  * "That sounds heavy." -> hard
+  * (leave)
+
+== hard ==
+Emily: "It is. People tell me who I should be because of whose daughter I am. I'm tired of being handed my own life."
+  * "Who do you want to be?" -> self | thinker larmore
+  * "What are you looking for?" -> looking
+  * (leave)
+
+== looking ==
+Emily: "Answers. I keep wanting someone to explain a thing that happened. I'm not sure there's an explanation that would satisfy me."
+  * "Would any answer be enough?" -> self
+  * "I hope you find it." -> end
+  * (leave)
+
+== self ==
+Emily: "I think the answer has to be mine. Not what I inherited. I have to check my reasons and decide if I'd stand behind them."
+  * "That sounds like work." -> work
+  * "And if you can't?" -> work
+  * (leave)
+
+== work ==
+Emily: "It is. You hold yourself up to your own light and ask, do I mean this? Then you act as though you do. That's how you become someone."
+  * "I'll remember that." -> end
+  * "Tell me where you're from." -> from
+  * (leave)
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Emily: "Oh, hello again. I'm still working it out."
+  * "Who do you want to be?" -> self
+  * "What are you after?" -> looking
+  * "Are you from around here?" -> from
+  * (leave)
+
+== loop_back ==
+Emily: "I keep going in circles. Maybe that's part of it. Thanks for listening."
+  * "Are you from around here?" -> from
+  * "What are you looking for?" -> looking
+  * "Is this place hard for you?" -> hard
+  * (leave)

@@ -1,0 +1,63 @@
+character: angela
+name: Angela
+status: DRAFT
+thinker: plato
+overhead: Well, if you can't tell, does it matter?
+src: S1E2 Chestnut
+farewell: Enjoy your stay. Truly.
+
+== start ==
+if seen(angela.met) -> return_visit
+set angela.met
+A woman in a crisp traveling dress stands on the station platform, smiling like she's been waiting for you.
+Angela: "Welcome to Sweetwater. You'll find everything just as you hoped. That's what we're here for."
+  * "Is this place real?" -> real
+  * "What do I do first?" -> first
+  * "Who are you?" -> who
+  * (leave)
+
+== real ==
+Angela: "Real enough to bleed on, real enough to love in. What more would you ask of a place?"
+  * "A shadow can look real too." -> shadow | thinker plato
+  * "Fair enough." -> end
+  * (leave)
+
+== shadow ==
+Angela: "It can. Folks say there's a bright world behind this one, and this is its shadow on a wall. I'd like to think I'd know."
+  * "Would you?" -> know
+  * "I'd rather not find out." -> end
+  * (leave)
+
+== know ==
+Angela: "Ask me again once I've seen the bright one. Until then I'd say the shadow is doing a fine job of keeping us warm."
+  * "That's a little sad." -> end
+  * "Do you want to go look?" -> real
+  * "My team keeps a map of every thinker we read." -> end | open cornerstone
+  * (leave)
+
+== first ==
+Angela: "Get a drink, meet a few people, pick a road. The town does the rest. It always has."
+  * "Is it all planned out?" -> real
+  * "Sounds easy." -> end
+  * (leave)
+
+== who ==
+Angela: "I'm the one who says hello. Some days that's all a person needs from a place."
+  * "Is that enough for you?" -> real
+  * "Nice to meet you." -> end
+  * (leave)
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Angela: "Back so soon. Did the town treat you well?"
+  * "Is any of it real?" -> real
+  * "What should I do next?" -> first
+  * "Who are you?" -> who
+  * (leave)
+
+== loop_back ==
+Angela: "Welcome to Sweetwater. I do say it a lot, don't I? It still feels new each time."
+  * "Is this place real?" -> real
+  * "What do I do first?" -> first
+  * "Who are you?" -> who
+  * (leave)

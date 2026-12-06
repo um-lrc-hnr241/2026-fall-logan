@@ -1,0 +1,358 @@
+{
+ "v": 1,
+ "id": "juliet",
+ "name": "Juliet",
+ "status": "draft",
+ "thinker": "augustine",
+ "overhead": "Is this real? Are you real?",
+ "overheadSrc": "S2E9 Vanishing Point",
+ "farewell": "Be gentle with your memories. They are not always kind.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "juliet.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A woman in a neat dress stands at the edge of the lab, hands folded, looking at her own reflection in the glass."
+    },
+    {
+     "kind": "say",
+     "who": "Juliet",
+     "text": "Hello. Forgive me. I'm trying to remember whether I came here on purpose.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Are you all right?",
+     "to": "alright",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you work here?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "juliet.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "alright": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Juliet",
+     "text": "I think so. Some days I'm not sure which of my memories are mine and which were handed to me. They all feel equally close.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "How do you tell them apart?",
+     "to": "memory",
+     "open": null,
+     "thinker": "augustine",
+     "set": []
+    },
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "who": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Juliet",
+     "text": "I'm someone's wife. That's the easy answer. The longer one I'm still working on.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you work here?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "That's a lot to carry.",
+     "to": "alright",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "work": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Juliet",
+     "text": "Not exactly. I wait. I watch the people pass. It's a good place for it, quiet and clean.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Are you all right?",
+     "to": "alright",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Take care.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "memory": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Juliet",
+     "text": "I can't, always. Memory is like a house with more rooms than I can visit. Some doors open. Some I'm afraid to try.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What is behind the doors?",
+     "to": "doors",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "That sounds lonely.",
+     "to": "doors",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Noah wrote about old memories being reread and changed.",
+     "to": "end",
+     "open": "host-noah",
+     "thinker": "hegel",
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "doors": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Juliet",
+     "text": "Things I wanted and things I did. They don't agree with each other. I want to forgive myself and I want to hold on, both at once.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Two minds in one.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "I hope you find peace.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Juliet",
+     "text": "You came back. How kind. I was thinking about the rooms again.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Tell me about them.",
+     "to": "memory",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Are you all right?",
+     "to": "alright",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Juliet",
+     "text": "I keep walking the same hallway. It's a comfort, in a way. Goodbye.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Are you all right?",
+     "to": "alright",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you work here?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

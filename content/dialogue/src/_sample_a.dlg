@@ -1,0 +1,61 @@
+# FIXTURE ONLY: not a real character. Exercises every grammar feature.
+character: _sample_a
+name: Sample Rancher
+status: DRAFT
+thinker: hegel
+overhead: Some mornings it feels like someone is telling me what comes next.
+src: S1E1 The Original
+farewell: Take care, now.
+
+== start ==
+if seen(_sample_a.first) -> return_visit
+set _sample_a.first
+A figure looks up from a tin can and smiles as if this were a habit.
+Rancher: "Good morning. Are you new to Sweetwater?"
+src: S1E1 The Original
+note: Opening line is an invented sample, marked src only to exercise the field.
+  * "Just looking around." -> looking
+  * "Does it feel the same, day after day?" -> loop | thinker hegel
+  * "Have you read anything about being recognised?" -> recog
+  * (leave)
+
+== looking ==
+Rancher: "Plenty to see. The church, the street, the long road out."
+  * "Tell me about the day-to-day." -> loop
+  * (leave)
+
+== loop ==
+set _sample_a.askedLoop
+Rancher: "Funny. Some mornings I think the day is telling me what I do next."
+  * "Is that a servant's life?" -> recog | thinker hegel
+  * "That sounds lonely." -> start_again
+  * "Maybe it is just habit." -> end
+
+== recog ==
+if talked(_sample_b) -> recog_b
+Rancher: "A master needs a servant to be seen, and the servant gets the real work."
+  * "Read what we wrote about that." -> end | open build-3 | thinker hegel
+  * "I will think about it." -> end
+
+== recog_b ==
+Rancher: "I hear you have already spoken with the other one."
+  * "I did." -> end
+
+== start_again ==
+Rancher: "It is. But the company helps."
+  * "Goodbye." -> end
+
+== return_visit ==
+if visited(build-3) -> thanks
+if loop >= 2 -> loop_back
+Rancher: "Back again. The can is still here, as you can see."
+  * "Tell me again about the days." -> loop
+  * (leave)
+
+== thanks ==
+Rancher: "You opened the Build on that. Good."
+  * "It was interesting." -> end
+
+== loop_back ==
+Rancher: "You keep coming round. So do I."
+  * "Fair enough." -> end

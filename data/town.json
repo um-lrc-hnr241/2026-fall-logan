@@ -1,0 +1,2692 @@
+{
+ "version": 1,
+ "team": "Team Logan",
+ "units": "meters, y up, +z = south (toward gate), +x = east. rot = radians about y; 0 means the front faces +z.",
+ "bounds": {
+  "x": [
+   -60,
+   60
+  ],
+  "z": [
+   -50,
+   96
+  ]
+ },
+ "town": {
+  "x": [
+   -60,
+   60
+  ],
+  "z": [
+   -50,
+   96
+  ]
+ },
+ "world": {
+  "limit": 905
+ },
+ "spawn": {
+  "pos": [
+   0,
+   84
+  ],
+  "yaw_deg": 0,
+  "note": "inside the gate arch, faces north up Main Street (master conv. 8)"
+ },
+ "street": {
+  "axis": "z",
+  "x": [
+   -6,
+   6
+  ],
+  "z_from": 88,
+  "z_to": 14,
+  "plaza": {
+   "center": [
+    0,
+    0
+   ],
+   "r": 14
+  }
+ },
+ "places": [
+  {
+   "id": "gate",
+   "kind": "landmark",
+   "label": "LOGAN",
+   "sub": "pop. 6 · est. 2026",
+   "build": null,
+   "members": [],
+   "pos": [
+    0,
+    88
+   ],
+   "rot": 0,
+   "footprint": {
+    "w": 14,
+    "d": 2,
+    "h": 9,
+    "solid": "posts"
+   },
+   "variant": "arch",
+   "color": "brown",
+   "status": "open",
+   "due": null,
+   "href": "archive/index.html",
+   "todo": "Team-written welcome text for the entry/gate card. Sign wording copied from mockup; team to approve."
+  },
+  {
+   "id": "build-1",
+   "kind": "building",
+   "label": "BUILD 1",
+   "sub": "The Saloon",
+   "build": 1,
+   "members": [
+    "ian",
+    "jonah",
+    "kaylee",
+    "neve",
+    "noah"
+   ],
+   "pos": [
+    -15,
+    70
+   ],
+   "rot": 1.5707963267948966,
+   "footprint": {
+    "w": 11,
+    "d": 12,
+    "h": 8
+   },
+   "variant": "gable",
+   "color": "red",
+   "status": "open",
+   "due": "2026-09-11",
+   "href": "archive/builds/build-1.html",
+   "papers": [
+    {
+     "member": "ian",
+     "build": 1,
+     "href": "archive/builds/build-1.html#ian",
+     "title": null
+    },
+    {
+     "member": "jonah",
+     "build": 1,
+     "href": "archive/builds/build-1.html#jonah",
+     "title": null
+    },
+    {
+     "member": "kaylee",
+     "build": 1,
+     "href": "archive/builds/build-1.html#kaylee",
+     "title": null
+    },
+    {
+     "member": "neve",
+     "build": 1,
+     "href": "archive/builds/build-1.html#neve",
+     "title": null
+    },
+    {
+     "member": "noah",
+     "build": 1,
+     "href": "archive/builds/build-1.html#noah",
+     "title": null
+    }
+   ],
+   "missing": [
+    "aaron"
+   ]
+  },
+  {
+   "id": "build-2",
+   "kind": "building",
+   "label": "BUILD 2",
+   "sub": "The Sheriff's Office",
+   "build": 2,
+   "members": [
+    "team"
+   ],
+   "pos": [
+    15,
+    65
+   ],
+   "rot": -1.5707963267948966,
+   "footprint": {
+    "w": 11,
+    "d": 12,
+    "h": 8
+   },
+   "variant": "falsefront",
+   "color": "blue",
+   "status": "open",
+   "due": "2026-09-25",
+   "href": "archive/team.html#build-2",
+   "papers": [
+    {
+     "member": "team",
+     "build": 2,
+     "href": "archive/team.html#build-2",
+     "title": "Consciousness needs another."
+    }
+   ],
+   "missing": []
+  },
+  {
+   "id": "build-3",
+   "kind": "building",
+   "label": "BUILD 3",
+   "sub": "The Hotel",
+   "build": 3,
+   "members": [
+    "ian",
+    "jonah",
+    "kaylee",
+    "neve",
+    "noah"
+   ],
+   "pos": [
+    -15,
+    55
+   ],
+   "rot": 1.5707963267948966,
+   "footprint": {
+    "w": 11,
+    "d": 12,
+    "h": 10
+   },
+   "variant": "corner",
+   "color": "yellow",
+   "status": "open",
+   "due": "2026-10-09",
+   "href": "archive/builds/build-3.html",
+   "papers": [
+    {
+     "member": "ian",
+     "build": 3,
+     "href": "archive/builds/build-3.html#ian",
+     "title": null
+    },
+    {
+     "member": "jonah",
+     "build": 3,
+     "href": "archive/builds/build-3.html#jonah",
+     "title": null
+    },
+    {
+     "member": "kaylee",
+     "build": 3,
+     "href": "archive/builds/build-3.html#kaylee",
+     "title": null
+    },
+    {
+     "member": "neve",
+     "build": 3,
+     "href": "archive/builds/build-3.html#neve",
+     "title": null
+    },
+    {
+     "member": "noah",
+     "build": 3,
+     "href": "archive/builds/build-3.html#noah",
+     "title": null
+    }
+   ],
+   "missing": [
+    "aaron"
+   ]
+  },
+  {
+   "id": "dreams",
+   "kind": "building",
+   "label": "THE DREAMS",
+   "sub": "Gallery",
+   "build": null,
+   "members": [],
+   "pos": [
+    15,
+    50
+   ],
+   "rot": -1.5707963267948966,
+   "footprint": {
+    "w": 11,
+    "d": 12,
+    "h": 8
+   },
+   "variant": "falsefront",
+   "color": "purple",
+   "status": "open",
+   "due": null,
+   "href": "archive/dreams.html",
+   "content": "dreams.html"
+  },
+  {
+   "id": "build-4",
+   "kind": "building",
+   "label": "BUILD 4",
+   "sub": "The Bank",
+   "build": 4,
+   "members": [
+    "ian",
+    "jonah",
+    "kaylee",
+    "neve",
+    "noah"
+   ],
+   "pos": [
+    -15,
+    40
+   ],
+   "rot": 1.5707963267948966,
+   "footprint": {
+    "w": 11,
+    "d": 12,
+    "h": 8
+   },
+   "variant": "gable",
+   "color": "orange",
+   "status": "open",
+   "due": "2026-10-23",
+   "href": "archive/builds/build-4.html",
+   "papers": [
+    {
+     "member": "ian",
+     "build": 4,
+     "href": "archive/builds/build-4.html#ian",
+     "title": null
+    },
+    {
+     "member": "jonah",
+     "build": 4,
+     "href": "archive/builds/build-4.html#jonah",
+     "title": null
+    },
+    {
+     "member": "kaylee",
+     "build": 4,
+     "href": "archive/builds/build-4.html#kaylee",
+     "title": null
+    },
+    {
+     "member": "neve",
+     "build": 4,
+     "href": "archive/builds/build-4.html#neve",
+     "title": null
+    },
+    {
+     "member": "noah",
+     "build": 4,
+     "href": "archive/builds/build-4.html#noah",
+     "title": null
+    }
+   ],
+   "missing": [
+    "aaron"
+   ]
+  },
+  {
+   "id": "cornerstone",
+   "kind": "building",
+   "label": "THE CORNERSTONE",
+   "sub": "Bibliography",
+   "build": null,
+   "members": [],
+   "pos": [
+    15,
+    35
+   ],
+   "rot": -1.5707963267948966,
+   "footprint": {
+    "w": 11,
+    "d": 12,
+    "h": 8
+   },
+   "variant": "gable",
+   "color": "green",
+   "status": "open",
+   "due": null,
+   "href": "archive/cornerstone.html",
+   "content": "cornerstone.html"
+  },
+  {
+   "id": "build-5",
+   "kind": "building",
+   "label": "BUILD 5",
+   "sub": "The General Store",
+   "build": 5,
+   "members": [
+    "jonah",
+    "kaylee",
+    "neve",
+    "noah"
+   ],
+   "pos": [
+    -15,
+    25
+   ],
+   "rot": 1.5707963267948966,
+   "footprint": {
+    "w": 11,
+    "d": 12,
+    "h": 8
+   },
+   "variant": "falsefront",
+   "color": "teal",
+   "status": "open",
+   "due": "2026-11-06",
+   "href": "archive/builds/build-5.html",
+   "papers": [
+    {
+     "member": "jonah",
+     "build": 5,
+     "href": "archive/builds/build-5.html#jonah",
+     "title": null
+    },
+    {
+     "member": "kaylee",
+     "build": 5,
+     "href": "archive/builds/build-5.html#kaylee",
+     "title": null
+    },
+    {
+     "member": "neve",
+     "build": 5,
+     "href": "archive/builds/build-5.html#neve",
+     "title": null
+    },
+    {
+     "member": "noah",
+     "build": 5,
+     "href": "archive/builds/build-5.html#noah",
+     "title": null
+    }
+   ],
+   "missing": [
+    "aaron",
+    "ian"
+   ]
+  },
+  {
+   "id": "build-6",
+   "kind": "building",
+   "label": "BUILD 6",
+   "sub": "The Telegraph Office",
+   "build": 6,
+   "members": [
+    "team"
+   ],
+   "pos": [
+    15,
+    20
+   ],
+   "rot": -1.5707963267948966,
+   "footprint": {
+    "w": 11,
+    "d": 12,
+    "h": 8
+   },
+   "variant": "corner",
+   "color": "pink",
+   "status": "open",
+   "due": "2026-11-20",
+   "href": "archive/team.html#build-6",
+   "papers": [
+    {
+     "member": "team",
+     "build": 6,
+     "href": "archive/team.html#build-6",
+     "title": "The self is never finished becoming."
+    }
+   ],
+   "missing": []
+  },
+  {
+   "id": "build-7",
+   "kind": "building",
+   "label": "BUILD 7",
+   "sub": "The Stable (under construction)",
+   "build": 7,
+   "members": [
+    "aaron",
+    "ian",
+    "jonah",
+    "kaylee",
+    "neve",
+    "noah"
+   ],
+   "pos": [
+    -22,
+    -2
+   ],
+   "rot": 1.5707963267948966,
+   "footprint": {
+    "w": 11,
+    "d": 12,
+    "h": 8
+   },
+   "variant": "scaffold",
+   "color": "grey",
+   "status": "coming",
+   "due": "2026-12-11",
+   "href": "archive/builds/build-7.html",
+   "papers": [],
+   "missing": [
+    "aaron",
+    "ian",
+    "jonah",
+    "kaylee",
+    "neve",
+    "noah"
+   ]
+  },
+  {
+   "id": "build-8",
+   "kind": "building",
+   "label": "BUILD 8",
+   "sub": "The Church",
+   "build": 8,
+   "members": [
+    "aaron",
+    "ian",
+    "jonah",
+    "kaylee",
+    "neve",
+    "noah"
+   ],
+   "pos": [
+    0,
+    0
+   ],
+   "rot": 0,
+   "footprint": {
+    "w": 14,
+    "d": 20,
+    "h": 9
+   },
+   "variant": "church",
+   "color": "white",
+   "status": "coming",
+   "due": "2026-12-18",
+   "href": "archive/builds/build-8.html",
+   "papers": [],
+   "missing": [
+    "aaron",
+    "ian",
+    "jonah",
+    "kaylee",
+    "neve",
+    "noah"
+   ],
+   "note": "center of town; doors shut, windows dark until posted"
+  },
+  {
+   "id": "host-ian",
+   "kind": "host",
+   "label": "Ian Schwartz",
+   "sub": "Path 01 · Ford",
+   "build": null,
+   "members": [
+    "ian"
+   ],
+   "character": "Ford",
+   "pos": [
+    3.5,
+    79
+   ],
+   "rot": 0,
+   "footprint": {
+    "r": 0.6,
+    "h": 1.8
+   },
+   "variant": "host-ian",
+   "color": "host",
+   "status": "open",
+   "due": null,
+   "href": "archive/members/ian.html",
+   "todo": "quotes: approved quotes only, from data/quotes.json (master 3.3); none until Jonah approves"
+  },
+  {
+   "id": "host-kaylee",
+   "kind": "host",
+   "label": "Kaylee Schmid",
+   "sub": "Path 02 · Charlotte",
+   "build": null,
+   "members": [
+    "kaylee"
+   ],
+   "character": "Charlotte",
+   "pos": [
+    -3.5,
+    66
+   ],
+   "rot": 0,
+   "footprint": {
+    "r": 0.6,
+    "h": 1.8
+   },
+   "variant": "host-kaylee",
+   "color": "host",
+   "status": "open",
+   "due": null,
+   "href": "archive/members/kaylee.html",
+   "todo": "quotes: approved quotes only, from data/quotes.json (master 3.3); none until Jonah approves"
+  },
+  {
+   "id": "host-neve",
+   "kind": "host",
+   "label": "Neve Healy",
+   "sub": "Path 03 · Bernard",
+   "build": null,
+   "members": [
+    "neve"
+   ],
+   "character": "Bernard",
+   "pos": [
+    3.5,
+    53
+   ],
+   "rot": 0,
+   "footprint": {
+    "r": 0.6,
+    "h": 1.8
+   },
+   "variant": "host-neve",
+   "color": "host",
+   "status": "open",
+   "due": null,
+   "href": "archive/members/neve.html",
+   "todo": "quotes: approved quotes only, from data/quotes.json (master 3.3); none until Jonah approves"
+  },
+  {
+   "id": "host-aaron",
+   "kind": "host",
+   "label": "Aaron Mendoza",
+   "sub": "Path 04 · Elsie",
+   "build": null,
+   "members": [
+    "aaron"
+   ],
+   "character": "Elsie",
+   "pos": [
+    -3.5,
+    40
+   ],
+   "rot": 0,
+   "footprint": {
+    "r": 0.6,
+    "h": 1.8
+   },
+   "variant": "host-aaron",
+   "color": "host",
+   "status": "open",
+   "due": null,
+   "href": "archive/members/aaron.html",
+   "todo": "quotes: approved quotes only, from data/quotes.json (master 3.3); none until Jonah approves"
+  },
+  {
+   "id": "host-noah",
+   "kind": "host",
+   "label": "Noah Lowenthal",
+   "sub": "Path 05 · The Man in Black",
+   "build": null,
+   "members": [
+    "noah"
+   ],
+   "character": "The Man in Black",
+   "pos": [
+    3.5,
+    27
+   ],
+   "rot": 0,
+   "footprint": {
+    "r": 0.6,
+    "h": 1.8
+   },
+   "variant": "host-noah",
+   "color": "host",
+   "status": "open",
+   "due": null,
+   "href": "archive/members/noah.html",
+   "todo": "quotes: approved quotes only, from data/quotes.json (master 3.3); none until Jonah approves"
+  },
+  {
+   "id": "host-jonah",
+   "kind": "host",
+   "label": "Jonah Herman",
+   "sub": "Path 06 · Arnold",
+   "build": null,
+   "members": [
+    "jonah"
+   ],
+   "character": "Arnold",
+   "pos": [
+    -3.5,
+    14
+   ],
+   "rot": 0,
+   "footprint": {
+    "r": 0.6,
+    "h": 1.8
+   },
+   "variant": "host-jonah",
+   "color": "host",
+   "status": "open",
+   "due": null,
+   "href": "archive/members/jonah.html",
+   "todo": "quotes: approved quotes only, from data/quotes.json (master 3.3); none until Jonah approves"
+  }
+ ],
+ "props": [
+  {
+   "type": "lamp",
+   "pos": [
+    -6.8,
+    84
+   ]
+  },
+  {
+   "type": "lamp",
+   "pos": [
+    6.8,
+    84
+   ]
+  },
+  {
+   "type": "lamp",
+   "pos": [
+    -6.8,
+    72
+   ]
+  },
+  {
+   "type": "lamp",
+   "pos": [
+    6.8,
+    72
+   ]
+  },
+  {
+   "type": "lamp",
+   "pos": [
+    -6.8,
+    60
+   ]
+  },
+  {
+   "type": "lamp",
+   "pos": [
+    6.8,
+    60
+   ]
+  },
+  {
+   "type": "lamp",
+   "pos": [
+    -6.8,
+    48
+   ]
+  },
+  {
+   "type": "lamp",
+   "pos": [
+    6.8,
+    48
+   ]
+  },
+  {
+   "type": "lamp",
+   "pos": [
+    -6.8,
+    36
+   ]
+  },
+  {
+   "type": "lamp",
+   "pos": [
+    6.8,
+    36
+   ]
+  },
+  {
+   "type": "lamp",
+   "pos": [
+    -6.8,
+    24
+   ]
+  },
+  {
+   "type": "lamp",
+   "pos": [
+    6.8,
+    24
+   ]
+  },
+  {
+   "type": "lamp",
+   "pos": [
+    -6.8,
+    12
+   ]
+  },
+  {
+   "type": "lamp",
+   "pos": [
+    6.8,
+    12
+   ]
+  },
+  {
+   "type": "trough",
+   "pos": [
+    -7.2,
+    62
+   ],
+   "top": 0.7,
+   "standable": true
+  },
+  {
+   "type": "trough",
+   "pos": [
+    7.2,
+    43
+   ],
+   "top": 0.7,
+   "standable": true
+  },
+  {
+   "type": "well",
+   "pos": [
+    -11,
+    8
+   ],
+   "r": 1.4
+  },
+  {
+   "type": "watertower",
+   "pos": [
+    40,
+    -28
+   ],
+   "r": 4
+  },
+  {
+   "type": "windmill",
+   "pos": [
+    -38,
+    -30
+   ],
+   "r": 2.5
+  },
+  {
+   "type": "cactus",
+   "pos": [
+    30,
+    70
+   ]
+  },
+  {
+   "type": "cactus",
+   "pos": [
+    -34,
+    62
+   ]
+  },
+  {
+   "type": "cactus",
+   "pos": [
+    44,
+    10
+   ]
+  },
+  {
+   "type": "cactus",
+   "pos": [
+    -44,
+    -8
+   ]
+  },
+  {
+   "type": "cactus",
+   "pos": [
+    24,
+    -40
+   ]
+  },
+  {
+   "type": "fence",
+   "from": [
+    -40,
+    88
+   ],
+   "to": [
+    -7.3,
+    88
+   ]
+  },
+  {
+   "type": "fence",
+   "from": [
+    7.3,
+    88
+   ],
+   "to": [
+    40,
+    88
+   ]
+  },
+  {
+   "type": "station",
+   "pos": [
+    52,
+    60
+   ],
+   "rot": -1.5707963267948966,
+   "w": 14,
+   "d": 7,
+   "h": 5.5,
+   "sign": "SWEETWATER",
+   "platform": {
+    "x": [
+     55.5,
+     59.6
+    ],
+    "z": [
+     42,
+     78
+    ]
+   }
+  },
+  {
+   "type": "track",
+   "from": [
+    63.5,
+    -60
+   ],
+   "to": [
+    63.5,
+    130
+   ]
+  },
+  {
+   "type": "lamp",
+   "pos": [
+    56.5,
+    48
+   ]
+  },
+  {
+   "type": "lamp",
+   "pos": [
+    56.5,
+    72
+   ]
+  },
+  {
+   "type": "board",
+   "text": "Mariposa",
+   "at": "build-3",
+   "pos": [
+    -7.6,
+    55
+   ],
+   "y": 2.85,
+   "yaw": 1.5707963267948966,
+   "w": 2.4,
+   "h": 0.6
+  }
+ ],
+ "crowd": {
+  "graph": {
+   "nodes": [
+    {
+     "id": "w-lane-725",
+     "p": [
+      -5.4,
+      72.5
+     ],
+     "k": "cross"
+    },
+    {
+     "id": "e-lane-725",
+     "p": [
+      5.4,
+      72.5
+     ],
+     "k": "cross"
+    },
+    {
+     "id": "w-lane-595",
+     "p": [
+      -5.4,
+      59.5
+     ],
+     "k": "cross"
+    },
+    {
+     "id": "e-lane-595",
+     "p": [
+      5.4,
+      59.5
+     ],
+     "k": "cross"
+    },
+    {
+     "id": "w-lane-465",
+     "p": [
+      -5.4,
+      46.5
+     ],
+     "k": "cross"
+    },
+    {
+     "id": "e-lane-465",
+     "p": [
+      5.4,
+      46.5
+     ],
+     "k": "cross"
+    },
+    {
+     "id": "w-lane-335",
+     "p": [
+      -5.4,
+      33.5
+     ],
+     "k": "cross"
+    },
+    {
+     "id": "e-lane-335",
+     "p": [
+      5.4,
+      33.5
+     ],
+     "k": "cross"
+    },
+    {
+     "id": "w-lane-205",
+     "p": [
+      -5.4,
+      20.5
+     ],
+     "k": "cross"
+    },
+    {
+     "id": "e-lane-205",
+     "p": [
+      5.4,
+      20.5
+     ],
+     "k": "cross"
+    },
+    {
+     "id": "w-lane-130",
+     "p": [
+      -5.4,
+      13
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "e-lane-130",
+     "p": [
+      5.4,
+      13
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "w-lane-800",
+     "p": [
+      -5.4,
+      80
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "e-lane-800",
+     "p": [
+      5.4,
+      80
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "gate-in",
+     "p": [
+      0,
+      86.5
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "gate-out",
+     "p": [
+      0,
+      92.5
+     ],
+     "k": "exit"
+    },
+    {
+     "id": "w-alley-mid",
+     "p": [
+      -14,
+      46.5
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "w-alley-end",
+     "p": [
+      -30,
+      46.5
+     ],
+     "k": "exit"
+    },
+    {
+     "id": "e-lane-575",
+     "p": [
+      5.4,
+      57.5
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "e-alley-mid",
+     "p": [
+      14,
+      57.5
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "e-alley-end",
+     "p": [
+      30,
+      57.5
+     ],
+     "k": "exit"
+    },
+    {
+     "id": "w-lane-636",
+     "p": [
+      -5.4,
+      63.55
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "w-trough",
+     "p": [
+      -7.2,
+      63.55
+     ],
+     "k": "open",
+     "look": [
+      -7.2,
+      62
+     ],
+     "s": [
+      5,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "e-lane-415",
+     "p": [
+      5.4,
+      41.45
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "e-trough",
+     "p": [
+      7.2,
+      41.45
+     ],
+     "k": "open",
+     "look": [
+      7.2,
+      43
+     ],
+     "s": [
+      5,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "ring-w-130",
+     "p": [
+      -8.8,
+      13
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "ring-e-130",
+     "p": [
+      9.2,
+      13
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "ring-w-80",
+     "p": [
+      -8.8,
+      8
+     ],
+     "k": "open",
+     "look": [
+      -11,
+      8
+     ],
+     "s": [
+      6,
+      14
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "ring-w--130",
+     "p": [
+      -8.8,
+      -13
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "ring-e--130",
+     "p": [
+      9.2,
+      -13
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "ring-e--30",
+     "p": [
+      9.2,
+      -3
+     ],
+     "k": "open",
+     "face": -90,
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "ring-w--80",
+     "p": [
+      -8.8,
+      -8
+     ],
+     "k": "open",
+     "face": 90,
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "ring-back",
+     "p": [
+      0,
+      -13
+     ],
+     "k": "open",
+     "face": 0,
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "steps-e",
+     "p": [
+      2.6,
+      12.7
+     ],
+     "k": "open",
+     "look": [
+      0,
+      10
+     ],
+     "s": [
+      5,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "build-1-a-e",
+     "p": [
+      -6.4,
+      74.4
+     ],
+     "k": "deck"
+    },
+    {
+     "id": "build-1-a-v",
+     "p": [
+      -8,
+      72
+     ],
+     "k": "visit",
+     "look": [
+      -9,
+      70
+     ],
+     "door": "build-1",
+     "s": [
+      4,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "build-1-a-l",
+     "p": [
+      -8.3,
+      73.2
+     ],
+     "k": "lean",
+     "face": 90,
+     "door": "build-1",
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "lean"
+     ]
+    },
+    {
+     "id": "w-lane-744",
+     "p": [
+      -5.4,
+      74.4
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "build-1-b-e",
+     "p": [
+      -6.4,
+      66.34
+     ],
+     "k": "deck"
+    },
+    {
+     "id": "build-1-b-v",
+     "p": [
+      -8,
+      68
+     ],
+     "k": "visit",
+     "look": [
+      -9,
+      70
+     ],
+     "door": "build-1",
+     "s": [
+      4,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "build-1-b-l",
+     "p": [
+      -8.3,
+      66.8
+     ],
+     "k": "lean",
+     "face": 90,
+     "door": "build-1",
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "lean"
+     ]
+    },
+    {
+     "id": "w-lane-663",
+     "p": [
+      -5.4,
+      66.34
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "build-2-a-e",
+     "p": [
+      6.4,
+      61.34
+     ],
+     "k": "deck"
+    },
+    {
+     "id": "build-2-a-v",
+     "p": [
+      8,
+      63
+     ],
+     "k": "visit",
+     "look": [
+      9,
+      65
+     ],
+     "door": "build-2",
+     "s": [
+      4,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "build-2-a-l",
+     "p": [
+      8.3,
+      61.8
+     ],
+     "k": "lean",
+     "face": -90,
+     "door": "build-2",
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "lean"
+     ]
+    },
+    {
+     "id": "e-lane-613",
+     "p": [
+      5.4,
+      61.34
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "build-2-b-e",
+     "p": [
+      6.4,
+      68.66
+     ],
+     "k": "deck"
+    },
+    {
+     "id": "build-2-b-v",
+     "p": [
+      8,
+      67
+     ],
+     "k": "visit",
+     "look": [
+      9,
+      65
+     ],
+     "door": "build-2",
+     "s": [
+      4,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "build-2-b-l",
+     "p": [
+      8.3,
+      68.2
+     ],
+     "k": "lean",
+     "face": -90,
+     "door": "build-2",
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "lean"
+     ]
+    },
+    {
+     "id": "e-lane-687",
+     "p": [
+      5.4,
+      68.66
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "build-3-a-e",
+     "p": [
+      -6.4,
+      58.66
+     ],
+     "k": "deck"
+    },
+    {
+     "id": "build-3-a-v",
+     "p": [
+      -8,
+      57
+     ],
+     "k": "visit",
+     "look": [
+      -9,
+      55
+     ],
+     "door": "build-3",
+     "s": [
+      4,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "build-3-a-l",
+     "p": [
+      -8.3,
+      58.2
+     ],
+     "k": "lean",
+     "face": 90,
+     "door": "build-3",
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "lean"
+     ]
+    },
+    {
+     "id": "build-3-b-e",
+     "p": [
+      -6.4,
+      51.34
+     ],
+     "k": "deck"
+    },
+    {
+     "id": "build-3-b-v",
+     "p": [
+      -8,
+      53
+     ],
+     "k": "visit",
+     "look": [
+      -9,
+      55
+     ],
+     "door": "build-3",
+     "s": [
+      4,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "build-3-b-l",
+     "p": [
+      -8.3,
+      51.8
+     ],
+     "k": "lean",
+     "face": 90,
+     "door": "build-3",
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "lean"
+     ]
+    },
+    {
+     "id": "w-lane-513",
+     "p": [
+      -5.4,
+      51.34
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "dreams-a-e",
+     "p": [
+      6.4,
+      45.6
+     ],
+     "k": "deck"
+    },
+    {
+     "id": "dreams-a-v",
+     "p": [
+      8,
+      48
+     ],
+     "k": "visit",
+     "look": [
+      9,
+      50
+     ],
+     "door": "dreams",
+     "s": [
+      4,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "dreams-a-l",
+     "p": [
+      8.3,
+      46.8
+     ],
+     "k": "lean",
+     "face": -90,
+     "door": "dreams",
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "lean"
+     ]
+    },
+    {
+     "id": "dreams-b-e",
+     "p": [
+      6.4,
+      53.66
+     ],
+     "k": "deck"
+    },
+    {
+     "id": "dreams-b-v",
+     "p": [
+      8,
+      52
+     ],
+     "k": "visit",
+     "look": [
+      9,
+      50
+     ],
+     "door": "dreams",
+     "s": [
+      4,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "dreams-b-l",
+     "p": [
+      8.3,
+      53.2
+     ],
+     "k": "lean",
+     "face": -90,
+     "door": "dreams",
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "lean"
+     ]
+    },
+    {
+     "id": "e-lane-537",
+     "p": [
+      5.4,
+      53.66
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "build-4-a-e",
+     "p": [
+      -6.4,
+      43.66
+     ],
+     "k": "deck"
+    },
+    {
+     "id": "build-4-a-v",
+     "p": [
+      -8,
+      42
+     ],
+     "k": "visit",
+     "look": [
+      -9,
+      40
+     ],
+     "door": "build-4",
+     "s": [
+      4,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "build-4-a-l",
+     "p": [
+      -8.3,
+      43.2
+     ],
+     "k": "lean",
+     "face": 90,
+     "door": "build-4",
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "lean"
+     ]
+    },
+    {
+     "id": "w-lane-437",
+     "p": [
+      -5.4,
+      43.66
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "cornerstone-b-e",
+     "p": [
+      6.4,
+      38.66
+     ],
+     "k": "deck"
+    },
+    {
+     "id": "cornerstone-b-v",
+     "p": [
+      8,
+      37
+     ],
+     "k": "visit",
+     "look": [
+      9,
+      35
+     ],
+     "door": "cornerstone",
+     "s": [
+      4,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "cornerstone-b-l",
+     "p": [
+      8.3,
+      38.2
+     ],
+     "k": "lean",
+     "face": -90,
+     "door": "cornerstone",
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "lean"
+     ]
+    },
+    {
+     "id": "e-lane-387",
+     "p": [
+      5.4,
+      38.66
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "build-5-a-e",
+     "p": [
+      -6.4,
+      28.66
+     ],
+     "k": "deck"
+    },
+    {
+     "id": "build-5-a-v",
+     "p": [
+      -8,
+      27
+     ],
+     "k": "visit",
+     "look": [
+      -9,
+      25
+     ],
+     "door": "build-5",
+     "s": [
+      4,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "build-5-a-l",
+     "p": [
+      -8.3,
+      28.2
+     ],
+     "k": "lean",
+     "face": 90,
+     "door": "build-5",
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "lean"
+     ]
+    },
+    {
+     "id": "w-lane-287",
+     "p": [
+      -5.4,
+      28.66
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "build-6-a-e",
+     "p": [
+      6.4,
+      16.34
+     ],
+     "k": "deck"
+    },
+    {
+     "id": "build-6-a-v",
+     "p": [
+      8,
+      18
+     ],
+     "k": "visit",
+     "look": [
+      9,
+      20
+     ],
+     "door": "build-6",
+     "s": [
+      4,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "build-6-a-l",
+     "p": [
+      8.3,
+      16.8
+     ],
+     "k": "lean",
+     "face": -90,
+     "door": "build-6",
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "lean"
+     ]
+    },
+    {
+     "id": "e-lane-163",
+     "p": [
+      5.4,
+      16.34
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "build-6-b-e",
+     "p": [
+      6.4,
+      23
+     ],
+     "k": "deck"
+    },
+    {
+     "id": "build-6-b-v",
+     "p": [
+      8,
+      22
+     ],
+     "k": "visit",
+     "look": [
+      9,
+      20
+     ],
+     "door": "build-6",
+     "s": [
+      4,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "build-6-b-l",
+     "p": [
+      8.3,
+      23.2
+     ],
+     "k": "lean",
+     "face": -90,
+     "door": "build-6",
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "lean"
+     ]
+    },
+    {
+     "id": "e-lane-230",
+     "p": [
+      5.4,
+      23
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "build-7-a-e",
+     "p": [
+      -13.4,
+      1.66
+     ],
+     "k": "deck"
+    },
+    {
+     "id": "build-7-a-v",
+     "p": [
+      -15,
+      0
+     ],
+     "k": "visit",
+     "look": [
+      -16,
+      -2
+     ],
+     "door": "build-7",
+     "s": [
+      4,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "build-7-a-l",
+     "p": [
+      -15.3,
+      1.2
+     ],
+     "k": "lean",
+     "face": 90,
+     "door": "build-7",
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "lean"
+     ]
+    },
+    {
+     "id": "ring-w-17",
+     "p": [
+      -8.8,
+      1.66
+     ],
+     "k": "lane"
+    },
+    {
+     "id": "build-7-b-e",
+     "p": [
+      -13.4,
+      -5.66
+     ],
+     "k": "deck"
+    },
+    {
+     "id": "build-7-b-v",
+     "p": [
+      -15,
+      -4
+     ],
+     "k": "visit",
+     "look": [
+      -16,
+      -2
+     ],
+     "door": "build-7",
+     "s": [
+      4,
+      12
+     ],
+     "act": [
+      "idle"
+     ]
+    },
+    {
+     "id": "build-7-b-l",
+     "p": [
+      -15.3,
+      -5.2
+     ],
+     "k": "lean",
+     "face": 90,
+     "door": "build-7",
+     "s": [
+      6,
+      16
+     ],
+     "act": [
+      "lean"
+     ]
+    },
+    {
+     "id": "ring-w--57",
+     "p": [
+      -8.8,
+      -5.66
+     ],
+     "k": "lane"
+    }
+   ],
+   "edges": [
+    [
+     "w-lane-725",
+     "e-lane-725"
+    ],
+    [
+     "w-lane-595",
+     "e-lane-595"
+    ],
+    [
+     "w-lane-465",
+     "e-lane-465"
+    ],
+    [
+     "w-lane-335",
+     "e-lane-335"
+    ],
+    [
+     "w-lane-205",
+     "e-lane-205"
+    ],
+    [
+     "w-lane-800",
+     "gate-in"
+    ],
+    [
+     "e-lane-800",
+     "gate-in"
+    ],
+    [
+     "gate-in",
+     "gate-out"
+    ],
+    [
+     "w-lane-465",
+     "w-alley-mid"
+    ],
+    [
+     "w-alley-mid",
+     "w-alley-end"
+    ],
+    [
+     "e-lane-575",
+     "e-alley-mid"
+    ],
+    [
+     "e-alley-mid",
+     "e-alley-end"
+    ],
+    [
+     "w-lane-636",
+     "w-trough"
+    ],
+    [
+     "e-lane-415",
+     "e-trough"
+    ],
+    [
+     "w-lane-130",
+     "ring-w-130"
+    ],
+    [
+     "e-lane-130",
+     "ring-e-130"
+    ],
+    [
+     "e-lane-130",
+     "steps-e"
+    ],
+    [
+     "w-lane-744",
+     "build-1-a-e"
+    ],
+    [
+     "build-1-a-e",
+     "build-1-a-v"
+    ],
+    [
+     "build-1-a-v",
+     "build-1-a-l"
+    ],
+    [
+     "w-lane-663",
+     "build-1-b-e"
+    ],
+    [
+     "build-1-b-e",
+     "build-1-b-v"
+    ],
+    [
+     "build-1-b-v",
+     "build-1-b-l"
+    ],
+    [
+     "e-lane-613",
+     "build-2-a-e"
+    ],
+    [
+     "build-2-a-e",
+     "build-2-a-v"
+    ],
+    [
+     "build-2-a-v",
+     "build-2-a-l"
+    ],
+    [
+     "e-lane-687",
+     "build-2-b-e"
+    ],
+    [
+     "build-2-b-e",
+     "build-2-b-v"
+    ],
+    [
+     "build-2-b-v",
+     "build-2-b-l"
+    ],
+    [
+     "w-lane-595",
+     "build-3-a-e"
+    ],
+    [
+     "build-3-a-e",
+     "build-3-a-v"
+    ],
+    [
+     "build-3-a-v",
+     "build-3-a-l"
+    ],
+    [
+     "w-lane-513",
+     "build-3-b-e"
+    ],
+    [
+     "build-3-b-e",
+     "build-3-b-v"
+    ],
+    [
+     "build-3-b-v",
+     "build-3-b-l"
+    ],
+    [
+     "e-lane-465",
+     "dreams-a-e"
+    ],
+    [
+     "dreams-a-e",
+     "dreams-a-v"
+    ],
+    [
+     "dreams-a-v",
+     "dreams-a-l"
+    ],
+    [
+     "e-lane-537",
+     "dreams-b-e"
+    ],
+    [
+     "dreams-b-e",
+     "dreams-b-v"
+    ],
+    [
+     "dreams-b-v",
+     "dreams-b-l"
+    ],
+    [
+     "w-lane-437",
+     "build-4-a-e"
+    ],
+    [
+     "build-4-a-e",
+     "build-4-a-v"
+    ],
+    [
+     "build-4-a-v",
+     "build-4-a-l"
+    ],
+    [
+     "e-lane-387",
+     "cornerstone-b-e"
+    ],
+    [
+     "cornerstone-b-e",
+     "cornerstone-b-v"
+    ],
+    [
+     "cornerstone-b-v",
+     "cornerstone-b-l"
+    ],
+    [
+     "w-lane-287",
+     "build-5-a-e"
+    ],
+    [
+     "build-5-a-e",
+     "build-5-a-v"
+    ],
+    [
+     "build-5-a-v",
+     "build-5-a-l"
+    ],
+    [
+     "e-lane-163",
+     "build-6-a-e"
+    ],
+    [
+     "build-6-a-e",
+     "build-6-a-v"
+    ],
+    [
+     "build-6-a-v",
+     "build-6-a-l"
+    ],
+    [
+     "e-lane-230",
+     "build-6-b-e"
+    ],
+    [
+     "build-6-b-e",
+     "build-6-b-v"
+    ],
+    [
+     "build-6-b-v",
+     "build-6-b-l"
+    ],
+    [
+     "ring-w-17",
+     "build-7-a-e"
+    ],
+    [
+     "build-7-a-e",
+     "build-7-a-v"
+    ],
+    [
+     "build-7-a-v",
+     "build-7-a-l"
+    ],
+    [
+     "ring-w--57",
+     "build-7-b-e"
+    ],
+    [
+     "build-7-b-e",
+     "build-7-b-v"
+    ],
+    [
+     "build-7-b-v",
+     "build-7-b-l"
+    ],
+    [
+     "w-lane-130",
+     "w-lane-205"
+    ],
+    [
+     "w-lane-205",
+     "w-lane-287"
+    ],
+    [
+     "w-lane-287",
+     "w-lane-335"
+    ],
+    [
+     "w-lane-335",
+     "w-lane-437"
+    ],
+    [
+     "w-lane-437",
+     "w-lane-465"
+    ],
+    [
+     "w-lane-465",
+     "w-lane-513"
+    ],
+    [
+     "w-lane-513",
+     "w-lane-595"
+    ],
+    [
+     "w-lane-595",
+     "w-lane-636"
+    ],
+    [
+     "w-lane-636",
+     "w-lane-663"
+    ],
+    [
+     "w-lane-663",
+     "w-lane-725"
+    ],
+    [
+     "w-lane-725",
+     "w-lane-744"
+    ],
+    [
+     "w-lane-744",
+     "w-lane-800"
+    ],
+    [
+     "e-lane-130",
+     "e-lane-163"
+    ],
+    [
+     "e-lane-163",
+     "e-lane-205"
+    ],
+    [
+     "e-lane-205",
+     "e-lane-230"
+    ],
+    [
+     "e-lane-230",
+     "e-lane-335"
+    ],
+    [
+     "e-lane-335",
+     "e-lane-387"
+    ],
+    [
+     "e-lane-387",
+     "e-lane-415"
+    ],
+    [
+     "e-lane-415",
+     "e-lane-465"
+    ],
+    [
+     "e-lane-465",
+     "e-lane-537"
+    ],
+    [
+     "e-lane-537",
+     "e-lane-575"
+    ],
+    [
+     "e-lane-575",
+     "e-lane-595"
+    ],
+    [
+     "e-lane-595",
+     "e-lane-613"
+    ],
+    [
+     "e-lane-613",
+     "e-lane-687"
+    ],
+    [
+     "e-lane-687",
+     "e-lane-725"
+    ],
+    [
+     "e-lane-725",
+     "e-lane-800"
+    ],
+    [
+     "ring-w--130",
+     "ring-w--80"
+    ],
+    [
+     "ring-w--80",
+     "ring-w--57"
+    ],
+    [
+     "ring-w--57",
+     "ring-w-17"
+    ],
+    [
+     "ring-w-17",
+     "ring-w-80"
+    ],
+    [
+     "ring-w-80",
+     "ring-w-130"
+    ],
+    [
+     "ring-e--130",
+     "ring-e--30"
+    ],
+    [
+     "ring-e--30",
+     "ring-e-130"
+    ],
+    [
+     "ring-w--130",
+     "ring-back"
+    ],
+    [
+     "ring-back",
+     "ring-e--130"
+    ]
+   ]
+  },
+  "figures": [
+   {
+    "id": "folk-01",
+    "kind": "folk",
+    "look": "cowhand-0",
+    "tiers": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "name": "Mariposa Bartender · S1E1",
+    "speed": 1.12,
+    "react": "hat"
+   },
+   {
+    "id": "folk-02",
+    "kind": "folk",
+    "look": "rancher-1",
+    "tiers": [
+     "medium",
+     "high"
+    ],
+    "name": "Maurice · S1E3",
+    "speed": 1.38,
+    "react": "head"
+   },
+   {
+    "id": "folk-03",
+    "kind": "folk",
+    "look": "drifter-0",
+    "tiers": [
+     "high"
+    ],
+    "name": "Kissy · S1E1",
+    "speed": 1.25,
+    "react": "hat"
+   },
+   {
+    "id": "folk-04",
+    "kind": "folk",
+    "look": "shopkeeper-1",
+    "tiers": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "name": "Walter · S1E1",
+    "speed": 1.5,
+    "react": "hat"
+   },
+   {
+    "id": "folk-05",
+    "kind": "folk",
+    "look": "prospector-1",
+    "tiers": [
+     "medium",
+     "high"
+    ],
+    "name": "Cookie · S1E3",
+    "speed": 1.18,
+    "with": "folk-02",
+    "react": "hat"
+   },
+   {
+    "id": "folk-06",
+    "kind": "folk",
+    "look": "washerwoman-1",
+    "tiers": [
+     "medium",
+     "high"
+    ],
+    "name": "Marti · S1E1",
+    "speed": 1.44,
+    "react": "head"
+   },
+   {
+    "id": "folk-07",
+    "kind": "folk",
+    "look": "cowhand-2",
+    "tiers": [
+     "high"
+    ],
+    "name": "Deputy Foss · S1E1",
+    "speed": 1.3,
+    "react": "hat"
+   },
+   {
+    "id": "folk-08",
+    "kind": "folk",
+    "look": "rancher-0",
+    "tiers": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "name": "Samuel \"Walrus\" · S1E1",
+    "speed": 1.1,
+    "react": "head"
+   },
+   {
+    "id": "folk-09",
+    "kind": "folk",
+    "look": "drifter-1",
+    "tiers": [
+     "medium",
+     "high"
+    ],
+    "name": "Tenderloin · S1E1",
+    "speed": 1.36,
+    "react": "hat"
+   },
+   {
+    "id": "folk-10",
+    "kind": "folk",
+    "look": "prospector-2",
+    "tiers": [
+     "high"
+    ],
+    "name": "Deputy Roe · S1E4",
+    "speed": 1.22,
+    "with": "folk-07",
+    "react": "hat"
+   },
+   {
+    "id": "folk-11",
+    "kind": "folk",
+    "look": "washerwoman-0",
+    "tiers": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "name": "Craig · S1E1",
+    "speed": 1.48,
+    "react": "head"
+   },
+   {
+    "id": "folk-12",
+    "kind": "folk",
+    "look": "prospector-0",
+    "tiers": [
+     "high"
+    ],
+    "name": "Horace Calhoun · S1E3",
+    "speed": 1.15,
+    "react": "hat"
+   },
+   {
+    "id": "folk-13",
+    "kind": "folk",
+    "look": "shopkeeper-0",
+    "tiers": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "speed": 1.4,
+    "react": "hat"
+   },
+   {
+    "id": "folk-14",
+    "kind": "folk",
+    "look": "rancher-2",
+    "tiers": [
+     "high"
+    ],
+    "name": "Holden · S1E3",
+    "speed": 1.27,
+    "with": "folk-12",
+    "react": "head"
+   },
+   {
+    "id": "folk-15",
+    "kind": "folk",
+    "look": "washerwoman-2",
+    "tiers": [
+     "medium",
+     "high"
+    ],
+    "speed": 1.33,
+    "react": "head"
+   },
+   {
+    "id": "folk-16",
+    "kind": "folk",
+    "look": "rancher-1",
+    "tiers": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "post": [
+     -8,
+     37,
+     90,
+     "sweep"
+    ],
+    "react": "head"
+   },
+   {
+    "id": "folk-17",
+    "kind": "folk",
+    "look": "cowhand-1",
+    "tiers": [
+     "medium",
+     "high"
+    ],
+    "name": "Sheriff Reed · S1E4",
+    "post": [
+     -8.3,
+     21.8,
+     90,
+     "lean"
+    ],
+    "react": "hat"
+   },
+   {
+    "id": "folk-18",
+    "kind": "folk",
+    "look": "drifter-2",
+    "tiers": [
+     "high"
+    ],
+    "post": [
+     8.3,
+     31.8,
+     -90,
+     "lean"
+    ],
+    "react": "hat"
+   }
+  ],
+  "anchors": {
+   "station": [
+    58,
+    70
+   ]
+  }
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "hegel": {
+  "name": "Hegel",
+  "unit": "6",
+  "reading": "Phenomenology of Spirit (master-slave sections)",
+  "builds": [
+   "build-1",
+   "build-2",
+   "build-3",
+   "build-4",
+   "build-5",
+   "build-6"
+  ]
+ },
+ "fanon": {
+  "name": "Fanon",
+  "unit": "6",
+  "reading": "Black Skin, White Masks",
+  "builds": [
+   "build-1",
+   "build-2",
+   "build-3",
+   "build-4",
+   "build-5"
+  ]
+ },
+ "dennett": {
+  "name": "Dennett",
+  "unit": "not on the syllabus",
+  "reading": "Consciousness Explained",
+  "builds": [
+   "build-2"
+  ]
+ },
+ "jaynes": {
+  "name": "Jaynes",
+  "unit": "I",
+  "reading": "The Origin of Consciousness in the Breakdown of the Bicameral Mind",
+  "builds": [
+   "build-2"
+  ]
+ },
+ "milton": {
+  "name": "Milton",
+  "unit": "5",
+  "reading": "Paradise Lost (excerpts, bks IV, IX, X, XII)",
+  "builds": [
+   "build-5"
+  ]
+ },
+ "plutarch": {
+  "name": "Plutarch",
+  "unit": "7",
+  "reading": "On Socrates' Personal Deity",
+  "builds": []
+ },
+ "lucretius": {
+  "name": "Lucretius",
+  "unit": "2",
+  "reading": "On the Nature of Things (bks 2-3)",
+  "builds": []
+ },
+ "gita": {
+  "name": "Bhagavad Gita",
+  "unit": "2",
+  "reading": "Bhagavad Gita",
+  "builds": []
+ },
+ "plato": {
+  "name": "Plato",
+  "unit": "2",
+  "reading": "Republic (bks 6-7) and Phaedo",
+  "builds": []
+ },
+ "larmore": {
+  "name": "Larmore",
+  "unit": "10",
+  "reading": "The Practices of the Self",
+  "builds": []
+ },
+ "elias": {
+  "name": "Elias",
+  "unit": "8",
+  "reading": "The Court Society",
+  "builds": []
+ },
+ "descartes": {
+  "name": "Descartes",
+  "unit": "1",
+  "reading": "Meditations (1641)",
+  "builds": []
+ },
+ "montaigne": {
+  "name": "Montaigne",
+  "unit": "2",
+  "reading": "\"Apology of Raymond Sebond\" and \"Of repentance\" (excerpts)",
+  "builds": []
+ },
+ "scarry": {
+  "name": "Scarry",
+  "unit": "3",
+  "reading": "The Body in Pain",
+  "builds": [
+   "build-5"
+  ]
+ },
+ "gell": {
+  "name": "Gell",
+  "unit": "4",
+  "reading": "Art and Agency",
+  "builds": [
+   "build-5"
+  ]
+ },
+ "augustine": {
+  "name": "Augustine",
+  "unit": "9",
+  "reading": "Confessions (bk VIII and memory books)",
+  "builds": []
+ }
+}

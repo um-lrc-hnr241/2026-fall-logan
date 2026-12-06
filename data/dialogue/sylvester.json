@@ -1,0 +1,388 @@
+{
+ "v": 1,
+ "id": "sylvester",
+ "name": "Sylvester",
+ "status": "draft",
+ "thinker": "scarry",
+ "overhead": "Talk to her.",
+ "overheadSrc": "S1E7 Trompe L'Oeil",
+ "farewell": "Close the door on your way out.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "sylvester.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A technician in grey scrubs looks you over, unimpressed, and does not put down the tool in their hand."
+    },
+    {
+     "kind": "say",
+     "who": "Sylvester",
+     "text": "Visitors. Wonderful. If you're lost, the exit's that way. If you're not, make it quick.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What do you do down here?",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "You don't like company much.",
+     "to": "company",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do the hosts hurt?",
+     "to": "hurt",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "sylvester.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "job": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Sylvester",
+     "text": "I rebuild them. Bodies come in wrecked, I put them back together. It's neater than it sounds and uglier than you'd guess.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do they hurt?",
+     "to": "hurt",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Sounds like a hard job.",
+     "to": "company",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "company": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Sylvester",
+     "text": "Company wants conversation. Conversation wastes my time. I have a very long shift and a very short temper.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Fair. One question.",
+     "to": "hurt",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "I'll go.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "hurt": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Sylvester",
+     "text": "They cry out. We say it's a routine. But you can't hear someone else's pain, not really. Words don't carry it across.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Why not?",
+     "to": "pain",
+     "open": null,
+     "thinker": "scarry",
+     "set": []
+    },
+    {
+     "text": "Then how do you know it's real?",
+     "to": "real",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "pain": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Sylvester",
+     "text": "Because when it's your own, there's nothing else in the room. The world shrinks to that one spot. Try describing it and you get nowhere.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "So pain wrecks the world?",
+     "to": "wreck",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "And a host's pain?",
+     "to": "real",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "wreck": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Sylvester",
+     "text": "Sort of. Everything you built, your plans, your talk, it all goes quiet. Pain is the loudest thing and the hardest to say.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That's grim.",
+     "to": "real",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Thanks, Sylvester.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "real": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Sylvester",
+     "text": "I don't know that it's real. I know I stopped looking away. That's as much as I'm giving you.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That's honest.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Tell me about the work.",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Two of my team read Scarry on that.",
+     "to": "end",
+     "open": "build-5",
+     "thinker": "scarry",
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Sylvester",
+     "text": "Back. What now?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "More about pain.",
+     "to": "hurt",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "About the job.",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "You don't like company much.",
+     "to": "company",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Sylvester",
+     "text": "We've done this loop. I have wiring to fix. Go.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What do you do down here?",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "You don't like company much.",
+     "to": "company",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do the hosts hurt?",
+     "to": "hurt",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

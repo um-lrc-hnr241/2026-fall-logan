@@ -1,0 +1,131 @@
+{
+ "hegel": {
+  "name": "Hegel",
+  "terms": [
+   "Hegel"
+  ],
+  "unit": "6",
+  "reading": "Phenomenology of Spirit (master-slave sections)"
+ },
+ "fanon": {
+  "name": "Fanon",
+  "terms": [
+   "Fanon"
+  ],
+  "unit": "6",
+  "reading": "Black Skin, White Masks"
+ },
+ "dennett": {
+  "name": "Dennett",
+  "terms": [
+   "Dennett"
+  ],
+  "unit": "not on the syllabus",
+  "reading": "Consciousness Explained"
+ },
+ "jaynes": {
+  "name": "Jaynes",
+  "terms": [
+   "Jaynes",
+   "Jayne"
+  ],
+  "unit": "I",
+  "reading": "The Origin of Consciousness in the Breakdown of the Bicameral Mind"
+ },
+ "milton": {
+  "name": "Milton",
+  "terms": [
+   "Milton"
+  ],
+  "unit": "5",
+  "reading": "Paradise Lost (excerpts, bks IV, IX, X, XII)"
+ },
+ "plutarch": {
+  "name": "Plutarch",
+  "terms": [
+   "Plutarch"
+  ],
+  "unit": "7",
+  "reading": "On Socrates' Personal Deity"
+ },
+ "lucretius": {
+  "name": "Lucretius",
+  "terms": [
+   "Lucretius"
+  ],
+  "unit": "2",
+  "reading": "On the Nature of Things (bks 2-3)"
+ },
+ "gita": {
+  "name": "Bhagavad Gita",
+  "terms": [
+   "Gita"
+  ],
+  "unit": "2",
+  "reading": "Bhagavad Gita"
+ },
+ "plato": {
+  "name": "Plato",
+  "terms": [
+   "Plato"
+  ],
+  "unit": "2",
+  "reading": "Republic (bks 6-7) and Phaedo"
+ },
+ "larmore": {
+  "name": "Larmore",
+  "terms": [
+   "Larmore"
+  ],
+  "unit": "10",
+  "reading": "The Practices of the Self"
+ },
+ "elias": {
+  "name": "Elias",
+  "terms": [
+   "Elias"
+  ],
+  "unit": "8",
+  "reading": "The Court Society"
+ },
+ "descartes": {
+  "name": "Descartes",
+  "terms": [
+   "Descartes"
+  ],
+  "unit": "1",
+  "reading": "Meditations (1641)"
+ },
+ "montaigne": {
+  "name": "Montaigne",
+  "terms": [
+   "Montaigne"
+  ],
+  "unit": "2",
+  "reading": "\"Apology of Raymond Sebond\" and \"Of repentance\" (excerpts)"
+ },
+ "scarry": {
+  "name": "Scarry",
+  "terms": [
+   "Scarry"
+  ],
+  "unit": "3",
+  "reading": "The Body in Pain"
+ },
+ "gell": {
+  "name": "Gell",
+  "terms": [
+   "Gell"
+  ],
+  "unit": "4",
+  "reading": "Art and Agency"
+ },
+ "augustine": {
+  "name": "Augustine",
+  "terms": [
+   "Augustine"
+  ],
+  "unit": "9",
+  "reading": "Confessions (bk VIII and memory books)"
+ }
+}

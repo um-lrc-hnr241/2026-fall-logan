@@ -1,0 +1,48 @@
+{
+  "team_name": "Team Logan",
+  "course_line": "HP 241: Philosophy of Mind through Westworld · Fall 2026",
+  "team_intro": "In Westworld, Arnold built the maze as a path inward, and a host reaches the center when she realizes the voice guiding her is her own. We chose the maze because this class has worked the same way for us. Each building in our town is one of our eight Builds, and each one takes us a little further into Hegel’s question of how a consciousness becomes a self. We haven’t reached the center yet, but our Builds keep pointing toward the same idea, that nobody gets there alone. Hegel’s servant needs the master and his work, and Dolores needs Arnold’s maze.",
+  "builds": [
+    {
+      "n": 1,
+      "kind": "individual",
+      "due": "Sep 11"
+    },
+    {
+      "n": 2,
+      "kind": "team",
+      "due": "Sep 25"
+    },
+    {
+      "n": 3,
+      "kind": "individual",
+      "due": "Oct 9"
+    },
+    {
+      "n": 4,
+      "kind": "individual",
+      "due": "Oct 23"
+    },
+    {
+      "n": 5,
+      "kind": "individual",
+      "due": "Nov 6"
+    },
+    {
+      "n": 6,
+      "kind": "team",
+      "due": "Nov 20"
+    },
+    {
+      "n": 7,
+      "kind": "individual",
+      "due": "Dec 11"
+    },
+    {
+      "n": 8,
+      "kind": "individual",
+      "due": "Dec 18",
+      "label": "The center"
+    }
+  ]
+}

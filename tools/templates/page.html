@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<link rel="stylesheet" href="${up}archive.css">
+<script src="${up}archive.js"></script>$head_extra
+</head>
+<body data-place="$place"$extra>
+<a class="skip-link" href="#main">$skip</a>
+<header class="site-head">
+  <div class="wrap top-in">
+    <a class="brand team-text" data-src="site.json#team_name" href="${up}index.html">$team</a>
+    <nav aria-label="$nav_label">
+      <ul>
+        <li><a href="${up}index.html">$nav_home</a></li>
+        <li><a href="${up}index.html#members">$nav_members</a></li>
+        <li><a href="${up}team.html">$nav_team</a></li>
+        <li><a href="${up}dreams.html">$nav_dreams</a></li>
+        <li><a href="${up}cornerstone.html">$nav_cornerstone</a></li>
+        <li><a class="back-town" href="${up}../index.html">$back_town</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main"$main_attr>
+$body
+</main>
+<footer class="site-foot">
+  <p class="team-text" data-src="site.json#course_line">$course_line</p>
+  <p><a class="back-town" href="${up}../index.html">$back_town</a></p>
+</footer>
+</body>
+</html>

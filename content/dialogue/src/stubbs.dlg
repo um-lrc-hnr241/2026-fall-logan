@@ -1,0 +1,62 @@
+character: stubbs
+name: Ashley Stubbs
+status: DRAFT
+thinker: montaigne
+overhead: Let's give them something to shoot at.
+src: S1E4 Dissonance Theory
+farewell: Keep your badge visible and your head down.
+
+== start ==
+if seen(stubbs.met) -> return_visit
+set stubbs.met
+A man in a dark security jacket checks a tablet at the edge of the street, an earpiece in one ear.
+Stubbs: "Staff only past this line. Unless you're lost, in which case I've got a minute."
+  * "What does park security do?" -> job
+  * "Do you trust the hosts?" -> hosts
+  * "Are you ever sure of anything?" -> sure
+  * (leave)
+
+== job ==
+Stubbs: "Keep the guests safe and the hosts on script. Mostly the first. The second is the lab's headache."
+  * "Does it go well?" -> sure
+  * "Sounds tough." -> end
+  * (leave)
+
+== hosts ==
+Stubbs: "I know what's inside them. I've seen the specs. Then one of them looks at me a certain way and I forget I know."
+  * "So what do you know?" -> sure
+  * "That sounds tiring." -> end
+  * (leave)
+
+== sure ==
+Stubbs: "Not much. Ten years in this job and I've been wrong about people more than I've been right. Myself included."
+  * "You've changed your mind a lot?" -> change | thinker montaigne
+  * "Fair." -> end
+  * (leave)
+
+== change ==
+Stubbs: "Every year. I used to think I'd settled into who I am. Turns out I just stopped checking for a while."
+  * "Does that bother you?" -> bother
+  * "Everybody does that." -> end
+  * (leave)
+
+== bother ==
+Stubbs: "Less than it should. The man I was last spring would've written me up for saying it. Can't say he was right either."
+  * "Then who's in charge?" -> sure
+  * "I'll leave you to it." -> end
+  * (leave)
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Stubbs: "Still here? Lost, or curious?"
+  * "Still unsure about everything?" -> sure
+  * "How are the hosts today?" -> hosts
+  * "What does park security do?" -> job
+  * (leave)
+
+== loop_back ==
+Stubbs: "Same shift, same tablet. I'd say I was the same man, but that's not been my experience."
+  * "What does park security do?" -> job
+  * "Do you trust the hosts?" -> hosts
+  * "Are you ever sure of anything?" -> sure
+  * (leave)

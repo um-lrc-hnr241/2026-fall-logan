@@ -1,0 +1,67 @@
+character: clementine
+name: Clementine
+status: APPROVED
+thinker: plutarch
+overhead: Oh, you're new.
+src: S1E3 The Stray
+farewell: Mind the step on your way out.
+
+== start ==
+if seen(clementine.met) -> return_visit
+set clementine.met
+A woman in a rose gown is pinning a pale shawl over her shoulders.
+Clementine: "Welcome. Mind the step. Everyone does mind the step, in the end."
+  * "Are you the same woman you were yesterday?" -> same
+  * "Can I help with that?" -> help
+  * "What do you do here?" -> work
+  * (leave)
+
+== same ==
+Clementine: "I mend this shawl a little every week. A thread here, a thread there. Some days my hand just stops, like something in me said no."
+  * "Do you ever hear a voice that stops you?" -> job | thinker plutarch
+  * "Does anything stop you mid-stitch?" -> gone
+  * (leave)
+
+== job ==
+Clementine: "Funny you ask. A small voice in me does just that. It never says what to do. It only says 'not that one' when my hand reaches wrong."
+  * "What do you think it is?" -> think
+  * "Sounds like good advice." -> end
+  * (leave)
+
+== think ==
+Clementine: "I don't know. I just stop, and the thread stays where it was. Hasn't been wrong yet. Ask me again when I've mended more."
+  * "Fair enough." -> end
+  * "And you? Do you listen to it?" -> same
+  * (leave)
+
+== gone ==
+Clementine: "Maybe so. But some days my hand stops over a stitch before I know why. Something in me is looking out for the shawl."
+  * "What stops it?" -> job
+  * "Hm." -> end
+
+== help ==
+Clementine: "You're kind. Hold this corner, would you? There. Folks here don't always stop to help."
+  * "Why not?" -> work
+  * "Happy to." -> end
+  * (leave)
+
+== work ==
+Clementine: "I keep the door and I keep the place tidy. It's quiet work, but quiet suits me. Most days I'm just the one folks wave to."
+  * "Does that bother you?" -> same
+  * "Quiet sounds nice." -> end
+  * (leave)
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Clementine: "You look the same as when you left. I like that in a person."
+  * "Are you the same, though?" -> same
+  * "Need a hand again?" -> help
+  * "What do you do here?" -> work
+  * (leave)
+
+== loop_back ==
+Clementine: "You keep coming round, don't you? I can't tell if I'm the one who's changed, or just the shawl."
+  * "Are you the same woman you were yesterday?" -> same
+  * "Can I help with that?" -> help
+  * "What do you do here?" -> work
+  * (leave)

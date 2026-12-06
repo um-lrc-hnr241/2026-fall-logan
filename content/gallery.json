@@ -1,0 +1,56 @@
+[
+  {
+    "id": "dream-1",
+    "label": "Dream I",
+    "title": "The Creation",
+    "plate_caption": "Dream I · The Creation, through DeepDream",
+    "plate_alt": "DeepDream version of Michelangelo’s Creation of Adam, the figures overgrown with swirling green, pink and red patterns.",
+    "images": [
+      {
+        "role": "before",
+        "src": "creation-base.jpg",
+        "alt": "Michelangelo's Creation of Adam: God reaching toward Adam, fingers almost touching.",
+        "width": 1150,
+        "height": 522
+      },
+      {
+        "role": "after",
+        "src": "deepdream.jpg",
+        "alt": "The same painting after DeepDream: the figures and sky are covered in swirling neuron-like branching patterns.",
+        "width": 1150,
+        "height": 521
+      },
+      {
+        "role": "style",
+        "src": "style-neurons.jpg",
+        "alt": "Brainbow neurons: branching, brightly colored nerve cells on a dark background.",
+        "caption": "the style it dreamed with"
+      }
+    ],
+    "note": "We made this image with the Deep Style tool on Deep Dream Generator, the program we were shown in lecture. We gave it Michelangelo’s *Creation of Adam* as the base and a microscope image of brain neurons as the style, and it repainted the fresco in the colors and shapes of the neurons. In lecture we learned that DeepDream works by pushing a network’s predictions until it starts seeing things that aren’t there, which is close to how some scientists describe perception itself. We liked putting that onto the moment Adam is given life, since our class keeps asking where a mind comes from.",
+    "credits": [
+      "Base image: The Creation of Adam by Michelangelo, public domain, via Wikimedia Commons.",
+      "Style image: “neurons (Brainbow)” by Stephen J Smith, CC BY 3.0, via Wikimedia Commons."
+    ],
+    "source": "dreams.html"
+  },
+  {
+    "id": "dream-2",
+    "label": "Dream II",
+    "title": "Hegel’s Representation of Consciousness",
+    "plate_caption": "Dream II · Hegel’s Representation of Consciousness",
+    "plate_alt": "Engraving-style spiral tower: figures wrestle, labor and sit in chains as the spiral climbs toward a large human head.",
+    "images": [
+      {
+        "role": "main",
+        "src": "hegel-consciousness.jpg",
+        "alt": "An engraving-style spiral tower. Rising from a maze-patterned floor, its bands show figures: a seated figure at the base, two figures facing each other, two fighting, a figure at labor, a seated figure in chains, and at the top a large face.",
+        "width": 260,
+        "height": 604
+      }
+    ],
+    "note": "We made this second image with a text-to-image AI. It turns Hegel’s account of self-consciousness into a spiral climb that starts on a maze-patterned floor. Near the bottom two figures meet and then fight, which is the struggle for recognition. Higher up one figure lounges while another serves him, and the servant keeps working with his hands, shaping things. Near the top a figure sits with a chain at his feet, and above everything is a large head. For us the spiral shows that the servant, not the master, is the one who keeps climbing.",
+    "credits": [],
+    "source": "dreams.html"
+  }
+]

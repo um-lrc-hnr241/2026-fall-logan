@@ -1,0 +1,72 @@
+character: elsie
+name: Elsie
+status: DRAFT
+thinker: gell
+overhead: So instead of our hosts going insane, they are being used for industrial espionage.
+src: S1E6 The Adversary
+farewell: Bye. If something in the lab hums, don't touch it.
+
+== start ==
+if seen(elsie.met) -> return_visit
+set elsie.met
+A woman with a headlamp pushed up in her hair looks up from an open host, a tablet in one hand.
+Elsie: "Oh, hi. Don't mind the mess. I'm mid-debug and there's a wrist in my lap."
+  * "What are you doing?" -> doing
+  * "Is that a person?" -> person
+  * "Who are you?" -> who
+  * (leave)
+
+== doing ==
+Elsie: "Chasing glitches. A host says something odd or twitches wrong, and I find out why. It's usually a bug. Sometimes it's weirder."
+  * "Weirder how?" -> weird
+  * "Is that a person?" -> person
+  * (leave)
+
+== who ==
+Elsie: "Elsie. I do behavior. Think mechanic, but for how someone reacts when you say hello."
+  * "What are you doing?" -> doing
+  * "Do they feel real to you?" -> person
+  * (leave)
+
+== person ==
+Elsie: "Ha. I know it's a machine. I opened it. And still I say sorry when I bump its arm. Everybody does."
+  * "Why do you think that is?" -> why | thinker gell
+  * "That's a bit silly." -> silly
+  * (leave)
+
+== why ==
+Elsie: "Someone made it to look back at us. A made thing carries its maker's intent around, so we treat it like it has its own. Like a doll."
+  * "So it's the makers talking?" -> makers
+  * "Does that bother you?" -> silly
+  * (leave)
+
+== makers ==
+Elsie: "Kind of. Their choices, frozen in a shape that moves. I read those choices like handwriting."
+  * "Can you read yours?" -> silly
+  * "Neat." -> end
+  * "Aaron wrote about identity as a tree with one trunk." -> end | open host-aaron
+
+== silly == 
+Elsie: "Probably. I still do it. Leave a tool in the wrong drawer and I'll feel guilty."
+  * "Fair." -> end
+  * "Weirder how?" -> weird
+
+== weird ==
+Elsie: "Like a line nobody wrote. Those I keep in a notebook. Don't tell anyone."
+  * "Your secret's safe." -> end
+  * "What are you doing?" -> doing
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Elsie: "Hey, you again. Seen anything that blinks wrong?"
+  * "Not yet." -> doing
+  * "Everything blinks wrong." -> why
+  * "Is that a person?" -> person
+  * (leave)
+
+== loop_back ==
+Elsie: "I keep saying sorry to the arm. Don't judge."
+  * "What are you doing?" -> doing
+  * "Is that a person?" -> person
+  * "Who are you?" -> who
+  * (leave)

@@ -1,0 +1,67 @@
+character: pickett
+name: Sheriff Pickett
+status: DRAFT
+thinker: gita
+overhead: You'd be better asking "what" than "who," ma'am.
+src: S1E3 The Stray
+farewell: Stay out of trouble, now.
+
+== start ==
+if seen(pickett.met) -> return_visit
+set pickett.met
+A heavy man in a tin star sits in the shade of the jailhouse porch, boots up on the rail.
+Pickett: "Morning. If you're here to report something, I'm the man. If you're here to cause something, I'm the man for that too."
+  * "Do you like being sheriff?" -> like
+  * "Anything going on in town?" -> town
+  * "Who are you, really?" -> who
+  * (leave)
+
+== like ==
+Pickett: "It's the job. Somebody has to hold the star. I do it right and I don't lie awake over how it turns out."
+  * "You don't care how it turns out?" -> duty | thinker gita
+  * "Fair." -> end
+  * (leave)
+
+== duty ==
+Pickett: "Course I care. I just can't steer it. I can do my part, and the rest belongs to somebody else. That's about the only peace a lawman gets."
+  * "Does that work?" -> work
+  * "Sounds like an excuse." -> excuse
+  * (leave)
+
+== work ==
+Pickett: "Most days. The days it doesn't, I sit here and watch the road. It keeps on being a road."
+  * "Fair enough." -> end
+  * "What's your part, then?" -> like
+  * (leave)
+
+== excuse ==
+Pickett: "Could be. But a man who waits on results never does a thing. I'd rather do the thing and let the results find me."
+  * "I can respect that." -> end
+  * "Even if it goes badly?" -> duty
+
+== town ==
+Pickett: "Same as always. Drunks, horses, a stray now and then. Nothing a star can't handle."
+  * "Do you ever get tired of it?" -> like
+  * "Good to hear." -> end
+  * (leave)
+
+== who ==
+Pickett: "Ah. That's a funny thing to ask a man with a badge. Ask me what I do, I'll answer you straight."
+  * "Then what do you do?" -> like
+  * "Fair." -> end
+  * (leave)
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Pickett: "Back again. Lost, or just keeping an eye on me?"
+  * "Do you ever worry how it ends?" -> duty
+  * "Anything new in town?" -> town
+  * "Do you like being sheriff?" -> like
+  * (leave)
+
+== loop_back ==
+Pickett: "Same porch, same road, same star. I'd say the town and I are about even."
+  * "Do you like being sheriff?" -> like
+  * "Anything going on in town?" -> town
+  * "Who are you, really?" -> who
+  * (leave)

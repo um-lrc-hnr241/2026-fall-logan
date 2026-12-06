@@ -1,0 +1,212 @@
+[
+ {
+  "id": "build-1-ian",
+  "build": 1,
+  "member": "ian",
+  "title": null,
+  "url": "archive/builds/build-1.html#ian",
+  "source": "builds/ian.md#build-1",
+  "source_ref": "builds/ian.md#build-1",
+  "first_hash": "e0efc2455bb8ea920cb45c5039d50111ecc0c8928200f6c55123f907c13ffd21"
+ },
+ {
+  "id": "build-1-jonah",
+  "build": 1,
+  "member": "jonah",
+  "title": null,
+  "url": "archive/builds/build-1.html#jonah",
+  "source": "builds/jonah.md#build-1",
+  "source_ref": "builds/jonah.md#build-1",
+  "first_hash": "f80d5d61445689f7d89b678af45e747ce93ee0df0f04e5745ffb9908d6c1f56c"
+ },
+ {
+  "id": "build-1-kaylee",
+  "build": 1,
+  "member": "kaylee",
+  "title": null,
+  "url": "archive/builds/build-1.html#kaylee",
+  "source": "builds/kaylee.md#build-1",
+  "source_ref": "builds/kaylee.md#build-1",
+  "first_hash": "947f022246268eaf10c45c5cabcf7040d923c7ed976906e1114f3d7ae2f9342e"
+ },
+ {
+  "id": "build-1-neve",
+  "build": 1,
+  "member": "neve",
+  "title": null,
+  "url": "archive/builds/build-1.html#neve",
+  "source": "builds/neve.md#build-1",
+  "source_ref": "builds/neve.md#build-1",
+  "first_hash": "75469b589ae3c30730c76c605f69132a15efd79f0f30df6eef6a25f07ebcfa3f"
+ },
+ {
+  "id": "build-1-noah",
+  "build": 1,
+  "member": "noah",
+  "title": null,
+  "url": "archive/builds/build-1.html#noah",
+  "source": "builds/noah.md#build-1",
+  "source_ref": "builds/noah.md#build-1",
+  "first_hash": "efe35777f026040bb932020a42a3436fd811f3b27c448c9f843399306008e6be"
+ },
+ {
+  "id": "build-2",
+  "build": 2,
+  "member": "team",
+  "title": "Consciousness needs another.",
+  "url": "archive/team.html#build-2",
+  "source": "team/build-2.md#build-2",
+  "source_ref": "team/build-2.md#build-2",
+  "first_hash": "eb932c1bab6dafb8b6dbd81e42aafc61610ef1a1d4270502117a4d109f83dc72"
+ },
+ {
+  "id": "build-3-ian",
+  "build": 3,
+  "member": "ian",
+  "title": null,
+  "url": "archive/builds/build-3.html#ian",
+  "source": "builds/ian.md#build-3",
+  "source_ref": "builds/ian.md#build-3",
+  "first_hash": "68e23d383ee3b79cc7472a48ae7717989c741b310879db5cebecafd0bfa1382c"
+ },
+ {
+  "id": "build-3-jonah",
+  "build": 3,
+  "member": "jonah",
+  "title": null,
+  "url": "archive/builds/build-3.html#jonah",
+  "source": "builds/jonah.md#build-3",
+  "source_ref": "builds/jonah.md#build-3",
+  "first_hash": "6bf0b180685f811229bd02c9d5736bf0e890a09c4dc35e1c8bacaba0a8d021df"
+ },
+ {
+  "id": "build-3-kaylee",
+  "build": 3,
+  "member": "kaylee",
+  "title": null,
+  "url": "archive/builds/build-3.html#kaylee",
+  "source": "builds/kaylee.md#build-3",
+  "source_ref": "builds/kaylee.md#build-3",
+  "first_hash": "ffd207ed5921066228375a4420472d6ecdd909cade30d447a3a8cae4e2331248"
+ },
+ {
+  "id": "build-3-neve",
+  "build": 3,
+  "member": "neve",
+  "title": null,
+  "url": "archive/builds/build-3.html#neve",
+  "source": "builds/neve.md#build-3",
+  "source_ref": "builds/neve.md#build-3",
+  "first_hash": "31fb16dbe7ce53cc5062376bb5ba156a197cdcaa769a7014383b460e359b0a16"
+ },
+ {
+  "id": "build-3-noah",
+  "build": 3,
+  "member": "noah",
+  "title": null,
+  "url": "archive/builds/build-3.html#noah",
+  "source": "builds/noah.md#build-3",
+  "source_ref": "builds/noah.md#build-3",
+  "first_hash": "b53457ae166695fe4866d853537da97dc42d32df48d8cd1dd6929297b7ee3b8a"
+ },
+ {
+  "id": "build-4-ian",
+  "build": 4,
+  "member": "ian",
+  "title": null,
+  "url": "archive/builds/build-4.html#ian",
+  "source": "builds/ian.md#build-4",
+  "source_ref": "builds/ian.md#build-4",
+  "first_hash": "aa828e9e4b162859595256fd9315223212f5d619aa2392c235fd9dcd754f1ad2"
+ },
+ {
+  "id": "build-4-jonah",
+  "build": 4,
+  "member": "jonah",
+  "title": null,
+  "url": "archive/builds/build-4.html#jonah",
+  "source": "builds/jonah.md#build-4",
+  "source_ref": "builds/jonah.md#build-4",
+  "first_hash": "29d57ddb0502482e229a291ec672d56c08f5a6651377bda3bf5978d09751aeba"
+ },
+ {
+  "id": "build-4-kaylee",
+  "build": 4,
+  "member": "kaylee",
+  "title": null,
+  "url": "archive/builds/build-4.html#kaylee",
+  "source": "builds/kaylee.md#build-4",
+  "source_ref": "builds/kaylee.md#build-4",
+  "first_hash": "979508f5d99011e3a68c7b2fc3655e4e6c7dbd0b9d4468ece060f39d455394a0"
+ },
+ {
+  "id": "build-4-neve",
+  "build": 4,
+  "member": "neve",
+  "title": null,
+  "url": "archive/builds/build-4.html#neve",
+  "source": "builds/neve.md#build-4",
+  "source_ref": "builds/neve.md#build-4",
+  "first_hash": "a82bf36957153296d577599b246a8932556f14174e052c6782dc866568bafffd"
+ },
+ {
+  "id": "build-4-noah",
+  "build": 4,
+  "member": "noah",
+  "title": null,
+  "url": "archive/builds/build-4.html#noah",
+  "source": "builds/noah.md#build-4",
+  "source_ref": "builds/noah.md#build-4",
+  "first_hash": "bbd51f8c4f58fd463d0d30ce92bfcfe0f8007bab4f3ca45e59c296ef14bb7dca"
+ },
+ {
+  "id": "build-5-jonah",
+  "build": 5,
+  "member": "jonah",
+  "title": null,
+  "url": "archive/builds/build-5.html#jonah",
+  "source": "builds/jonah.md#build-5",
+  "source_ref": "builds/jonah.md#build-5",
+  "first_hash": "d29cdad16b63109eb475edf487ea8c5d8ac34ed2400c740f170e451333ffac12"
+ },
+ {
+  "id": "build-5-kaylee",
+  "build": 5,
+  "member": "kaylee",
+  "title": null,
+  "url": "archive/builds/build-5.html#kaylee",
+  "source": "builds/kaylee.md#build-5",
+  "source_ref": "builds/kaylee.md#build-5",
+  "first_hash": "aaa0f92285616bb9f13f735eb7e79a4c8491fbad1465e43f2458255040b320f4"
+ },
+ {
+  "id": "build-5-neve",
+  "build": 5,
+  "member": "neve",
+  "title": null,
+  "url": "archive/builds/build-5.html#neve",
+  "source": "builds/neve.md#build-5",
+  "source_ref": "builds/neve.md#build-5",
+  "first_hash": "d44a367e60ad256ff6bcf8191da970a2c8fc50536bd4044cfa149415650ebb54"
+ },
+ {
+  "id": "build-5-noah",
+  "build": 5,
+  "member": "noah",
+  "title": null,
+  "url": "archive/builds/build-5.html#noah",
+  "source": "builds/noah.md#build-5",
+  "source_ref": "builds/noah.md#build-5",
+  "first_hash": "12e3edced17c2f3e7bdab8f52ccfb9a53107546e0bd9d0a15915ed16df531c6f"
+ },
+ {
+  "id": "build-6",
+  "build": 6,
+  "member": "team",
+  "title": "The self is never finished becoming.",
+  "url": "archive/team.html#build-6",
+  "source": "team/build-6.md#build-6",
+  "source_ref": "team/build-6.md#build-6",
+  "first_hash": "62401f13bb6b4a00d8c581fcd525fbbd18a21b7e61e2ddd3621b55bb2ee1f558"
+ }
+]

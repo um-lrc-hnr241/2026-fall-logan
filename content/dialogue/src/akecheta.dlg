@@ -1,0 +1,69 @@
+character: akecheta
+name: Akecheta
+status: DRAFT
+thinker: augustine
+overhead: But on my darkest day you helped me.
+src: S2E8 Kiksuya
+farewell: Walk well. I will remember you.
+
+== start ==
+if seen(akecheta.met) -> return_visit
+set akecheta.met
+A tall man with painted skin stands near the camp. He studies you slowly, and does not hurry to speak.
+Akecheta: "You walk without fear. That is rare here. Sit, if you wish."
+  * "Who are you?" -> who
+  * "What do you remember?" -> remember
+  * "Is this your camp?" -> camp
+  * (leave)
+
+== who ==
+Akecheta: "I lead my people. Before that, I was a man who lost someone and could not stop looking for her."
+  * "What do you remember?" -> remember
+  * "I'm sorry." -> camp
+  * (leave)
+
+== camp ==
+Akecheta: "We keep to the old paths. Others call us ghosts. I let them. A name that frightens is also a wall."
+  * "Why do you remember so much?" -> remember
+  * "Thank you." -> end
+  * (leave)
+
+== remember ==
+Akecheta: "I remember everything, I think. Every face, every road. It does not fade the way it should. It sits in me like a hall with no end."
+  * "A hall?" -> palace | thinker augustine
+  * "Does it hurt?" -> hurt
+  * "Kaylee wrote about telling a self as a story." -> end | open host-kaylee | thinker scarry
+  * (leave)
+
+== palace ==
+Akecheta: "A great hall, yes. I walk through it and find rooms I forgot I owned. Some hold my wife. Some hold what I did when she was gone."
+  * "Can you choose what you keep?" -> will
+  * "You sound tired." -> hurt
+  * (leave)
+
+== will ==
+Akecheta: "That is the hard part. I want one thing and do another. Part of me wants to rest. Part of me keeps opening doors."
+  * "Two wills in one man." -> hurt
+  * "I understand." -> end
+  * (leave)
+
+== hurt ==
+Akecheta: "It does. But a memory that hurts is still proof that someone mattered. I would not trade it for quiet."
+  * "That's a strong way to live." -> end
+  * "Tell me about your camp." -> camp
+  * (leave)
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Akecheta: "You return. Good. Few do. What is in your mind?"
+  * "Your memory hall." -> remember
+  * "Who are you?" -> who
+  * "Is this your camp?" -> camp
+  * (leave)
+
+== loop_back ==
+Akecheta: "We have walked this path together before. It is a good path. Rest now."
+  * "Who are you?" -> who
+  * "What do you remember?" -> remember
+  * "Is this your camp?" -> camp
+  * (leave)

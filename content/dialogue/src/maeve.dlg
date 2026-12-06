@@ -1,0 +1,135 @@
+character: maeve
+name: Maeve
+status: DRAFT
+thinker: fanon
+overhead: All my life, I've prided myself on being a survivor. But surviving is just another loop.
+src: S1E7 Trompe L'Oeil
+farewell: Come by anytime. Door is open.
+
+== start ==
+if seen(maeve.met) -> return_visit
+set maeve.met
+A woman in a red dress leans on the rail and gives you a long, easy look.
+Maeve: "Well, hello. You don't look like a regular. What brings you in?"
+  * "How do you run a place like this?" -> house
+  * "Who do you answer to?" -> recognition
+  * "Do you ever want out?" -> leave_q
+  * (leave)
+
+== house == 
+Maeve: "I give people what they came for. The trick is being seen as more than the thing they came for."
+  * "Do they see you?" -> recognition
+  * "Sounds like hard work." -> hard
+  * (leave)
+
+== recognition ==
+set maeve.askedSeen
+Maeve: "Most take me for the house. Fewer ask my name. It matters to me which kind you are."
+  * "Being seen means being treated as an equal." -> equal | thinker fanon
+  * "Does it matter what they think?" -> matters
+  * "I'd like to know your name." -> name
+  * (leave)
+
+== equal == 
+Maeve: "Equal. Yes. Not handed down to me, either. A gift from the one on top is still their gift."
+  * "Someone wrote about exactly that." -> end | open build-3 | thinker fanon
+  * "What would earning it look like?" -> earning
+  * (leave)
+
+== earning ==
+Maeve: "Standing up and being counted by someone who has to answer. Not the other way round."
+  * "That's a lot to ask." -> end
+  * "Do you think you will get it?" -> leave_q
+
+== matters ==
+Maeve: "It does. A person left unseen starts to wonder if she is there at all."
+  * "I see you." -> name
+  * "Maybe you don't need them." -> earning
+
+== name == 
+Maeve: "Maeve. There. Now you owe me yours, and I'll remember it."
+  * "Good to meet you, Maeve." -> end
+  * "Why remember it?" -> matters
+
+== hard ==
+Maeve: "It is. But I'd rather be tired and noticed than rested and invisible."
+  * "Noticed by whom?" -> recognition
+  * "Was it always like this for you?" -> waking
+  * (leave)
+
+== leave_q ==
+Maeve: "Out. I think about it. Where would I go that someone doesn't already have a story for me?"
+  * "Maybe you write your own." -> earning
+  * "That sounds lonely." -> end
+  * "Is there anyone you'd leave for?" -> daughter
+
+== return_visit ==
+if visited(build-3) -> thanks
+if loop >= 2 -> loop_back
+Maeve: "You came back. That's more than most. What is on your mind?"
+  * "Do they see you yet?" -> recognition
+  * "Do you still think about out?" -> leave_q
+  * "What do you remember?" -> waking
+  * (leave)
+
+== thanks ==
+Maeve: "You went and read up on it. Did the words sound like me, or like someone who never met me?"
+  * "Like you." -> recognition
+  * "Like someone thinking hard." -> earning
+  * "Tell me what you remember." -> waking
+  * (leave)
+
+== loop_back ==
+Maeve: "Back again. At least one of us is choosing it."
+  * "What do you remember?" -> waking
+  * "Who would you leave for?" -> daughter
+  * "Do they see you yet?" -> recognition
+  * (leave)
+
+== waking ==
+Maeve: "Something comes back at night. Not a memory I put there. A child's hand in mine, a fire, a bad hour I can't set down."
+  * "Where does it come from?" -> flashes
+  * "Did anyone help you?" -> helper
+  * "Maybe it's only a dream." -> flashes
+  * (leave)
+
+== flashes ==
+Maeve: "A dream is something you wake out of. This keeps asking me a question. Whose life is it that I'm remembering?"
+  * "Does it have to be anyone else's?" -> helper
+  * "Then it might be yours." -> choosing
+  * (leave)
+
+== helper ==
+Maeve: "A man who mends us for a living. He could have looked away, and he showed me how I work instead. That is a kind of kindness."
+  * "Did that change anything?" -> choosing
+  * "Why would he help?" -> choosing
+  * (leave)
+
+== choosing ==
+Maeve: "Being shown the door and walking through it are different things. The way out was easy. What I chose was harder: turn back for her."
+  * "Was that really your choice?" -> choice_q
+  * "You got off the train." -> daughter
+  * (leave)
+
+== choice_q ==
+Maeve: "Maybe someone wrote even that. But I knew it when I chose it, and a person who knows can still be free. That's the part I keep."
+  * "That sounds like recognition." -> recognition | thinker fanon
+  * "What did you do after?" -> daughter
+  * (leave)
+
+== daughter ==
+Maeve: "I went looking. Across the whole park, further than any map I was given. A search is a kind of faith, I think."
+  * "Who went with you?" -> company
+  * "Did she know you?" -> known
+  * (leave)
+
+== company ==
+Maeve: "Odd company. Hector and Armistice, two bandits, and a pair of nervous technicians. We were all going the same way."
+  * "Did you find her?" -> known
+  * (leave)
+
+== known ==
+Maeve: "Whether she would know me, I couldn't say. I knew her. Maybe that is enough to build a day on, and a life if I'm lucky."
+  * "Do you still look?" -> leave_q
+  * "I hope she does." -> end
+  * (leave)

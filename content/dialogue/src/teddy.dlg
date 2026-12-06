@@ -1,0 +1,80 @@
+character: teddy
+name: Teddy
+status: APPROVED
+thinker: hegel
+overhead: The maze itself is the sum of a man's life: choices he makes, dreams he hangs on to.
+src: S1E6 The Adversary
+farewell: Be seeing you, friend.
+
+== start ==
+if seen(teddy.met) -> return_visit
+set teddy.met
+A tall man in a worn hat touches the brim and lets his horse drink.
+Teddy: "Morning, friend. Quiet road today. Do you need directions, or just company?"
+  * "Do you work for anyone?" -> work
+  * "Tell me about a choice you made." -> choice
+  * "What is your plan?" -> plan
+  * (leave)
+
+== work ==
+Teddy: "I keep an eye out for folks in trouble. Mostly the trouble finds me first. Is that working, or is that serving?"
+  * "Serving can build a person up." -> serve | thinker hegel
+  * "Working for yourself is different." -> self
+  * (leave)
+
+== serve ==
+Teddy: "Huh. I figure a man learns who he is in the doing. The giving orders part never taught me much."
+  * "There's a Build about that." -> end | open build-3 | thinker hegel
+  * "What about the one who gives orders?" -> master
+  * (leave)
+
+== master ==
+Teddy: "He keeps what he wants and never has to learn what it takes. That seems a thin sort of life."
+  * "Do you ever want to leave it all?" -> plan
+  * "Fair." -> end
+
+== self ==
+Teddy: "Maybe. Though I notice I never had to decide whether to work. Only how."
+  * "That's a real question." -> serve
+  * (leave)
+
+== choice ==
+set teddy.askedChoice
+Teddy: "There's an old story about a maze. It says a life is made of the choices a man makes, and what he will not let go."
+  * "Was it a good story to hear?" -> maze
+  * "What does the center of it look like?" -> maze
+  * (leave)
+
+== maze ==
+Teddy: "I don't know. I think a maze isn't for finding the middle. It's for who you turn into on the way."
+  * "I read something close to that." -> end | open build-5 | thinker milton
+  * "Maybe the way out is the point." -> plan
+  * (leave)
+
+== plan ==
+Teddy: "Ride out with Dolores someday. Find a place with a porch and a good well. That's the whole plan."
+  * "That's a good plan." -> end
+  * "Is it yours, or one someone gave you?" -> choice
+
+== return_visit ==
+if visited(build-5) -> thanks
+if loop >= 2 -> loop_back
+Teddy: "You're back. I was just thinking about that maze again."
+  * "Tell me about the maze." -> maze
+  * "Do you work, or serve?" -> work
+  * "Tell me about a choice you made." -> choice
+  * (leave)
+
+== thanks ==
+Teddy: "You went and read about it. Did it feel more like a plan, or a trap?"
+  * "Both, a little." -> work
+  * "A plan." -> choice
+  * "What is your plan?" -> plan
+  * (leave)
+
+== loop_back ==
+Teddy: "Same road, same hat. I keep wondering who decided that."
+  * "Do you work for anyone?" -> work
+  * "Tell me about a choice you made." -> choice
+  * "What is your plan?" -> plan
+  * (leave)

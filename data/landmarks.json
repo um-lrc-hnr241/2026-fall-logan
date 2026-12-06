@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "farR": 150,
+  "note": "Places in the land beyond town. pos = [x, z] metres; trigger = enter | press | look; verb = sit | pull | listen | look; actions = card | mark | dialogue | event | travel | board. Entries with test:true load only in test mode.",
+  "items": [
+    {
+      "id": "dry-well", "test": true, "label": "the dry well", "pos": [-40, -40],
+      "trigger": "press", "verb": "look", "radius": 5, "discover": 14,
+      "actions": [{ "type": "card" }],
+      "card": { "title": "The dry well: Peter Abernathy finds the photograph (S1E1 The Original)", "body": "A stone ring half sunk in the dust. The rope is gone and the bucket lies upside down beside it.\n\nSomeone scratched a line of tally marks into the top stone.\n\nIn the show, Peter Abernathy finds the photograph lying in the dirt (S1E1 The Original). Here a small photo lies face down by the ring, his hat dropped beside it." }
+    },
+    {
+      "id": "rail-bench", "test": true, "label": "the rail bench", "pos": [45, -40],
+      "trigger": "press", "verb": "sit", "radius": 4, "discover": 12, "requires": ["dry-well"],
+      "actions": [{ "type": "card" }, { "type": "mark" }],
+      "card": { "title": "The rail bench: Teddy steps off the train (S1E1 The Original)", "body": "A plank bench facing the empty line. The wood is worn smooth where people have waited.\n\nIn the show, Teddy steps off the train and arrives in the park (S1E1 The Original). Here a travel bag and a hat wait on the bench." }
+    },
+    {
+      "id": "escalante", "label": "the buried church", "pos": [-395, 398],
+      "trigger": "press", "verb": "look", "radius": 9, "discover": 40, "draft": true,
+      "actions": [{ "type": "card" }],
+      "card": { "title": "Escalante: Dolores beneath the white church (S1E10 The Bicameral Mind)", "draft": true, "body": "The top of a church stands out of the sand, its cross leaning a little, and the street beside it has gone quiet. A newer story was built over this ground, but it didn't cover all of it. Jaynes would say the old voice is still down there, and memory works the same way: what came first sits just under what came after." }
+    },
+    {
+      "id": "maze-hill", "label": "the toy maze", "pos": [201.5, 173],
+      "trigger": "press", "verb": "look", "radius": 6, "discover": 40, "draft": true,
+      "actions": [{ "type": "card" }],
+      "card": { "title": "The Maze hill: Dolores digs up the maze box (S1E10 The Bicameral Mind)", "draft": true, "body": "A little wooden maze sits on a low table at the foot of the hill. The big one on top has the same shape, with the way in leading toward the middle. A maze like this is less a way out than a way in, one turn at a time." }
+    },
+    {
+      "id": "cemetery", "label": "the old graveyard", "pos": [-70, -120],
+      "trigger": "press", "verb": "look", "radius": 9, "discover": 35, "draft": true,
+      "actions": [{ "type": "card" }],
+      "card": { "title": "The graveyard: field of crosses over Pariah (S1E5 Contrapasso)", "draft": true, "body": "Plain white crosses with no names, and a fence that's got a gap where the gate should be. Out here the days come around again, so each marker feels less like an ending and more like a place you pass twice. What we remember of the ones who are gone is what keeps going round." }
+    },
+    {
+      "id": "pariah", "label": "the arch at Pariah", "pos": [430, 254],
+      "trigger": "press", "verb": "look", "radius": 8, "discover": 40, "draft": true,
+      "actions": [{ "type": "card" }],
+      "card": { "title": "Pariah: Union soldiers at the gates (S1E5 Contrapasso)", "draft": true, "body": "A string of flags hangs from a wooden arch over a short street, with a plain shelter waiting at the end of it. Nobody's here, but the bunting is still up. It looks like a welcome that outlasted the people it was for." }
+    },
+    {
+      "id": "las-mudas", "label": "the village of Las Mudas", "pos": [330, -297],
+      "trigger": "press", "verb": "look", "radius": 9, "discover": 40, "draft": true,
+      "actions": [{ "type": "card" }],
+      "card": { "title": "Las Mudas: Lawrence's daughter draws the maze (S1E4 Dissonance Theory)", "draft": true, "body": "Five low adobe houses sit in a ring around a well, and the dust between them hasn't been swept in a long while. It's a small village, the kind you pass on the way to somewhere else. The well is the only thing here that looks like it's been used." }
+    },
+    {
+      "id": "fort-forlorn-hope", "label": "the stockade", "pos": [610, -484],
+      "trigger": "press", "verb": "look", "radius": 9, "discover": 40, "draft": true,
+      "actions": [{ "type": "card" }],
+      "card": { "title": "Fort Forlorn Hope: Craddock's Confederados (S2E2 Reunion)", "draft": true, "body": "A plain wooden stockade stands on open ground with its gate left open and a grey pennant hanging limp. Inside there's one long low barracks and a lot of quiet. It's a wall built to keep watch over a place that doesn't seem to need watching." }
+    },
+    {
+      "id": "end-of-the-line", "label": "End of the Line overlook", "pos": [606, 516],
+      "trigger": "press", "verb": "look", "radius": 8, "discover": 40, "draft": true,
+      "actions": [{ "type": "card" }],
+      "card": { "title": "End of the Line: Ghost Nation masks on poles (S1E7 Trompe L'Oeil)", "draft": true, "body": "The line runs on into the rock. No one here will say where it goes." }
+    },
+    {
+      "id": "ghost-nation", "label": "the plaque at the camp", "pos": [-565.7, -311.4],
+      "trigger": "press", "verb": "look", "radius": 7, "discover": 40, "draft": true,
+      "actions": [{ "type": "card" }],
+      "card": { "title": "The Ghost Nation camp: Akecheta's maze stone (S2E8 Kiksuya)", "draft": true, "body": "This camp comes from the show's story, so the figures here are only dark shapes. They stand at the edge of the light and turn to watch whoever walks up. Nothing here speaks, and nothing here needs to." }
+    },
+    {
+      "id": "mesa",
+      "label": "the Mesa",
+      "pos": [
+        -229,
+        -171.5
+      ],
+      "trigger": "press",
+      "verb": "look",
+      "radius": 6,
+      "discover": 40,
+      "draft": true,
+      "actions": [
+        {
+          "type": "card"
+        }
+      ],
+      "card": {
+        "title": "The Mesa",
+        "draft": true,
+        "body": "The Mesa is the Delos lab, a low white building of concrete and glass with a wide open front. In the first season it's where staff run the park, build the hosts and fix them when they break. Ford's office, Programming, the repair lab and Operations all share the one floor."
+      },
+      "spots": [
+        {
+          "id": "ford",
+          "area": "office",
+          "pos": [
+            -239.5,
+            -191
+          ],
+          "facing": -3.142
+        },
+        {
+          "id": "arnold",
+          "area": "office",
+          "pos": [
+            -242.6,
+            -186.8
+          ],
+          "facing": 1.571
+        },
+        {
+          "id": "bernard",
+          "area": "programming",
+          "pos": [
+            -220.8,
+            -186.1
+          ],
+          "facing": 0
+        },
+        {
+          "id": "elsie",
+          "area": "programming",
+          "pos": [
+            -220.8,
+            -190.5
+          ],
+          "facing": -3.142
+        },
+        {
+          "id": "felix",
+          "area": "repair",
+          "pos": [
+            -238.5,
+            -180.1
+          ],
+          "facing": -3.142
+        },
+        {
+          "id": "sylvester",
+          "area": "repair",
+          "pos": [
+            -235.3,
+            -176.7
+          ],
+          "facing": 1.571
+        },
+        {
+          "id": "theresa",
+          "area": "operations",
+          "pos": [
+            -220,
+            -179.8
+          ],
+          "facing": -1.951
+        },
+        {
+          "id": "hale",
+          "area": "operations",
+          "pos": [
+            -220,
+            -177.4
+          ],
+          "facing": -1.571
+        },
+        {
+          "id": "stubbs",
+          "area": "operations",
+          "pos": [
+            -220,
+            -175
+          ],
+          "facing": -1.19
+        },
+        {
+          "id": "jamesdelos",
+          "area": "lobby",
+          "pos": [
+            -231.4,
+            -177
+          ],
+          "facing": -2.694
+        },
+        {
+          "id": "juliet",
+          "area": "lobby",
+          "pos": [
+            -226.6,
+            -177
+          ],
+          "facing": 2.694
+        }
+      ]
+    }
+  ]
+}

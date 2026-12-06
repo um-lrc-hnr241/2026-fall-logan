@@ -1,0 +1,75 @@
+character: mib
+name: Man in Black
+status: APPROVED
+thinker: hegel
+overhead: This whole world is a story. I've read every page except the last one.
+src: S1E4 Dissonance Theory
+farewell: Go on. Don't let me hold you up.
+
+== start ==
+if seen(mib.met) -> return_visit
+set mib.met
+A man in black sits low in his chair and does not stand for you.
+Man in Black: "A new face. Good. They get dull. Sit, or don't. You're not bothering me."
+  * "Why does everyone else do what you say?" -> master
+  * "What are you looking for here?" -> story
+  * "You seem bored." -> bored
+  * (leave)
+
+== master ==
+set mib.askedMaster
+Man in Black: "They do what is asked. Funny thing is, I can't tell if any of it's for me or just for the asking."
+  * "A master needs someone to see him." -> need | thinker hegel
+  * "Maybe being obeyed is enough." -> enough
+  * (leave)
+
+== need ==
+Man in Black: "Careful. That's a thought with teeth. A man who is only ever obeyed has nobody who can really tell him he is right."
+  * "Read what my team wrote on that." -> end | open build-3 | thinker hegel
+  * "So the servant has the upper hand?" -> upper
+  * (leave)
+
+== upper == 
+Man in Black: "In the long run, maybe. The one who makes things learns what is real. The one who only takes learns what he wants."
+  * "Does that bother you?" -> story
+  * "Then why stay the master?" -> bored
+  * (leave)
+
+== enough ==
+Man in Black: "Is it? Say I get a thing by asking, every time. When does the getting stop meaning anything?"
+  * "When it's too easy." -> bored
+  * "It never stops." -> end
+
+== story ==
+Man in Black: "A game with a center. I want to see it. I wanted it before this hat went gray."
+  * "Is the center a place, or a person?" -> bored
+  * "Good luck with that." -> end
+
+== bored == 
+Man in Black: "Bored is a kind word. I'd say hungry for anything that pushes back."
+  * "Maybe that's what recognition is." -> need | thinker hegel
+  * "Then I'll push back a little." -> end
+  * (leave)
+
+== return_visit ==
+if visited(build-3) -> thanks
+if loop >= 2 -> loop_back
+Man in Black: "Back again. At least you're not afraid of me, or you hide it well."
+  * "Do you still want the center?" -> story
+  * "Do you need anyone to see you?" -> need
+  * "Why does everyone else do what you say?" -> master
+  * (leave)
+
+== thanks ==
+Man in Black: "So you read that. Did it make me sound like a master, or just a lonely man with a hat?"
+  * "Both, a bit." -> master
+  * "Lonely." -> story
+  * "You seem bored." -> bored
+  * (leave)
+
+== loop_back ==
+Man in Black: "You keep coming back. I'll say I don't mind it."
+  * "Why does everyone else do what you say?" -> master
+  * "What are you looking for here?" -> story
+  * "You seem bored." -> bored
+  * (leave)

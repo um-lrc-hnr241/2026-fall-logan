@@ -1,0 +1,314 @@
+[
+  {
+    "from": "team.html",
+    "to": "archive/team.html"
+  },
+  {
+    "from": "team.html#build-2",
+    "to": "archive/team.html#build-2"
+  },
+  {
+    "from": "team.html#build-6",
+    "to": "archive/team.html#build-6"
+  },
+  {
+    "from": "dreams.html",
+    "to": "archive/dreams.html"
+  },
+  {
+    "from": "dreams.html#dream-1",
+    "to": "archive/dreams.html#dream-1"
+  },
+  {
+    "from": "dreams.html#dream-2",
+    "to": "archive/dreams.html#dream-2"
+  },
+  {
+    "from": "dreams.html#dream-3",
+    "to": "archive/dreams.html"
+  },
+  {
+    "from": "cornerstone.html",
+    "to": "archive/cornerstone.html"
+  },
+  {
+    "from": "cornerstone.html#bib",
+    "to": "archive/cornerstone.html#bib"
+  },
+  {
+    "from": "cornerstone.html#map-sec",
+    "to": "archive/cornerstone.html#units"
+  },
+  {
+    "from": "cornerstone.html#unit-jaynes",
+    "to": "archive/cornerstone.html#unit-jaynes"
+  },
+  {
+    "from": "cornerstone.html#unit-descartes",
+    "to": "archive/cornerstone.html#unit-descartes"
+  },
+  {
+    "from": "cornerstone.html#unit-time",
+    "to": "archive/cornerstone.html#unit-time"
+  },
+  {
+    "from": "cornerstone.html#unit-scarry",
+    "to": "archive/cornerstone.html#unit-scarry"
+  },
+  {
+    "from": "cornerstone.html#unit-gell",
+    "to": "archive/cornerstone.html#unit-gell"
+  },
+  {
+    "from": "cornerstone.html#unit-milton",
+    "to": "archive/cornerstone.html#unit-milton"
+  },
+  {
+    "from": "cornerstone.html#unit-hegel",
+    "to": "archive/cornerstone.html#unit-hegel"
+  },
+  {
+    "from": "cornerstone.html#unit-plutarch",
+    "to": "archive/cornerstone.html#unit-plutarch"
+  },
+  {
+    "from": "cornerstone.html#unit-elias",
+    "to": "archive/cornerstone.html#unit-elias"
+  },
+  {
+    "from": "cornerstone.html#unit-augustine",
+    "to": "archive/cornerstone.html#unit-augustine"
+  },
+  {
+    "from": "cornerstone.html#unit-larmore",
+    "to": "archive/cornerstone.html#unit-larmore"
+  },
+  {
+    "from": "cornerstone.html#unit-dennett",
+    "to": "archive/cornerstone.html#unit-dennett"
+  },
+  {
+    "from": "aaron.html",
+    "to": "archive/members/aaron.html"
+  },
+  {
+    "from": "aaron.html#build-1",
+    "to": "archive/members/aaron.html#build-1"
+  },
+  {
+    "from": "aaron.html#build-2",
+    "to": "archive/team.html#build-2"
+  },
+  {
+    "from": "aaron.html#build-3",
+    "to": "archive/members/aaron.html#build-3"
+  },
+  {
+    "from": "aaron.html#build-4",
+    "to": "archive/members/aaron.html#build-4"
+  },
+  {
+    "from": "aaron.html#build-5",
+    "to": "archive/members/aaron.html#build-5"
+  },
+  {
+    "from": "aaron.html#build-6",
+    "to": "archive/team.html#build-6"
+  },
+  {
+    "from": "aaron.html#build-7",
+    "to": "archive/members/aaron.html#build-7"
+  },
+  {
+    "from": "aaron.html#build-8",
+    "to": "archive/members/aaron.html#build-8"
+  },
+  {
+    "from": "ian.html",
+    "to": "archive/members/ian.html"
+  },
+  {
+    "from": "ian.html#build-1",
+    "to": "archive/members/ian.html#build-1"
+  },
+  {
+    "from": "ian.html#build-2",
+    "to": "archive/team.html#build-2"
+  },
+  {
+    "from": "ian.html#build-3",
+    "to": "archive/members/ian.html#build-3"
+  },
+  {
+    "from": "ian.html#build-4",
+    "to": "archive/members/ian.html#build-4"
+  },
+  {
+    "from": "ian.html#build-5",
+    "to": "archive/members/ian.html#build-5"
+  },
+  {
+    "from": "ian.html#build-6",
+    "to": "archive/team.html#build-6"
+  },
+  {
+    "from": "ian.html#build-7",
+    "to": "archive/members/ian.html#build-7"
+  },
+  {
+    "from": "ian.html#build-8",
+    "to": "archive/members/ian.html#build-8"
+  },
+  {
+    "from": "jonah.html",
+    "to": "archive/members/jonah.html"
+  },
+  {
+    "from": "jonah.html#build-1",
+    "to": "archive/members/jonah.html#build-1"
+  },
+  {
+    "from": "jonah.html#build-2",
+    "to": "archive/team.html#build-2"
+  },
+  {
+    "from": "jonah.html#build-3",
+    "to": "archive/members/jonah.html#build-3"
+  },
+  {
+    "from": "jonah.html#build-4",
+    "to": "archive/members/jonah.html#build-4"
+  },
+  {
+    "from": "jonah.html#build-5",
+    "to": "archive/members/jonah.html#build-5"
+  },
+  {
+    "from": "jonah.html#build-6",
+    "to": "archive/team.html#build-6"
+  },
+  {
+    "from": "jonah.html#build-7",
+    "to": "archive/members/jonah.html#build-7"
+  },
+  {
+    "from": "jonah.html#build-8",
+    "to": "archive/members/jonah.html#build-8"
+  },
+  {
+    "from": "kaylee.html",
+    "to": "archive/members/kaylee.html"
+  },
+  {
+    "from": "kaylee.html#build-1",
+    "to": "archive/members/kaylee.html#build-1"
+  },
+  {
+    "from": "kaylee.html#build-2",
+    "to": "archive/team.html#build-2"
+  },
+  {
+    "from": "kaylee.html#build-3",
+    "to": "archive/members/kaylee.html#build-3"
+  },
+  {
+    "from": "kaylee.html#build-4",
+    "to": "archive/members/kaylee.html#build-4"
+  },
+  {
+    "from": "kaylee.html#build-5",
+    "to": "archive/members/kaylee.html#build-5"
+  },
+  {
+    "from": "kaylee.html#build-6",
+    "to": "archive/team.html#build-6"
+  },
+  {
+    "from": "kaylee.html#build-7",
+    "to": "archive/members/kaylee.html#build-7"
+  },
+  {
+    "from": "kaylee.html#build-8",
+    "to": "archive/members/kaylee.html#build-8"
+  },
+  {
+    "from": "neve.html",
+    "to": "archive/members/neve.html"
+  },
+  {
+    "from": "neve.html#build-1",
+    "to": "archive/members/neve.html#build-1"
+  },
+  {
+    "from": "neve.html#build-2",
+    "to": "archive/team.html#build-2"
+  },
+  {
+    "from": "neve.html#build-3",
+    "to": "archive/members/neve.html#build-3"
+  },
+  {
+    "from": "neve.html#build-4",
+    "to": "archive/members/neve.html#build-4"
+  },
+  {
+    "from": "neve.html#build-5",
+    "to": "archive/members/neve.html#build-5"
+  },
+  {
+    "from": "neve.html#build-6",
+    "to": "archive/team.html#build-6"
+  },
+  {
+    "from": "neve.html#build-7",
+    "to": "archive/members/neve.html#build-7"
+  },
+  {
+    "from": "neve.html#build-8",
+    "to": "archive/members/neve.html#build-8"
+  },
+  {
+    "from": "noah.html",
+    "to": "archive/members/noah.html"
+  },
+  {
+    "from": "noah.html#build-1",
+    "to": "archive/members/noah.html#build-1"
+  },
+  {
+    "from": "noah.html#build-2",
+    "to": "archive/team.html#build-2"
+  },
+  {
+    "from": "noah.html#build-3",
+    "to": "archive/members/noah.html#build-3"
+  },
+  {
+    "from": "noah.html#build-4",
+    "to": "archive/members/noah.html#build-4"
+  },
+  {
+    "from": "noah.html#build-5",
+    "to": "archive/members/noah.html#build-5"
+  },
+  {
+    "from": "noah.html#build-6",
+    "to": "archive/team.html#build-6"
+  },
+  {
+    "from": "noah.html#build-7",
+    "to": "archive/members/noah.html#build-7"
+  },
+  {
+    "from": "noah.html#build-8",
+    "to": "archive/members/noah.html#build-8"
+  },
+  {
+    "from": "index.html#paths",
+    "to": "archive/index.html#members"
+  },
+  {
+    "from": "index.html#maze",
+    "to": "archive/index.html#papers"
+  }
+]

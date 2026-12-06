@@ -1,0 +1,67 @@
+character: hale
+name: Hale
+status: DRAFT
+thinker: hegel
+overhead: The board has taken a vote. The results were unanimous.
+src: S1E10 The Bicameral Mind
+farewell: Enjoy the park. It's all very well run.
+
+== start ==
+if seen(hale.met) -> return_visit
+set hale.met
+A woman in an immaculate suit studies the lab through a glass wall, a faint smile on her face.
+Hale: "Hello. You must be one of the guests. Delos likes its guests curious."
+  * "Who are you?" -> who
+  * "What do you do here?" -> job
+  * "You look pleased." -> pleased
+  * (leave)
+
+== who ==
+Hale: "Charlotte Hale. I sit on the board. I make sure the investment behaves."
+  * "What do you do here?" -> job
+  * "Do you like the park?" -> pleased
+  * (leave)
+
+== job ==
+Hale: "I watch numbers, mostly. And people. Who's loyal, who's useful, who's both."
+  * "Sounds cold." -> cold
+  * "You look pleased." -> pleased
+  * (leave)
+
+== pleased == 
+Hale: "I like a well-run place. Everyone knows their role. Everyone keeps the lights on for me."
+  * "For you?" -> need | thinker hegel
+  * "Doesn't that rely on them?" -> need
+  * (leave)
+
+== need ==
+Hale: "Of course. I sit above it only because they carry it. A funny thing, being served. You need them to see you as the one served."
+  * "So you depend on them." -> depend
+  * "That's uncomfortable." -> cold
+  * (leave)
+
+== depend == 
+Hale: "More than I'd say in a meeting. The ones doing the work know things I never will. I try not to think about that too hard."
+  * "Maybe you should." -> end
+  * "Honest of you." -> cold
+  * "My team wrote about that in Build 1." -> end | open build-1 | thinker hegel
+
+== cold ==
+Hale: "It's just clear. Warmth is for dinner parties."
+  * "I'll leave you to it." -> end
+  * "What do you do here?" -> job
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Hale: "Back again. Have you worked out who's really in charge?"
+  * "You are." -> need
+  * "The workers." -> depend
+  * "Who are you?" -> who
+  * (leave)
+
+== loop_back ==
+Hale: "We keep landing in the same chair. I'd take that as a compliment."
+  * "Who are you?" -> who
+  * "What do you do here?" -> job
+  * "You look pleased." -> pleased
+  * (leave)

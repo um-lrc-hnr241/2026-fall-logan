@@ -1,0 +1,381 @@
+{
+ "v": 1,
+ "id": "pickett",
+ "name": "Sheriff Pickett",
+ "status": "draft",
+ "thinker": "gita",
+ "overhead": "You'd be better asking \"what\" than \"who,\" ma'am.",
+ "overheadSrc": "S1E3 The Stray",
+ "farewell": "Stay out of trouble, now.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "pickett.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A heavy man in a tin star sits in the shade of the jailhouse porch, boots up on the rail."
+    },
+    {
+     "kind": "say",
+     "who": "Pickett",
+     "text": "Morning. If you're here to report something, I'm the man. If you're here to cause something, I'm the man for that too.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you like being sheriff?",
+     "to": "like",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Anything going on in town?",
+     "to": "town",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you, really?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "pickett.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "like": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Pickett",
+     "text": "It's the job. Somebody has to hold the star. I do it right and I don't lie awake over how it turns out.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "You don't care how it turns out?",
+     "to": "duty",
+     "open": null,
+     "thinker": "gita",
+     "set": []
+    },
+    {
+     "text": "Fair.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "duty": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Pickett",
+     "text": "Course I care. I just can't steer it. I can do my part, and the rest belongs to somebody else. That's about the only peace a lawman gets.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Does that work?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Sounds like an excuse.",
+     "to": "excuse",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "work": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Pickett",
+     "text": "Most days. The days it doesn't, I sit here and watch the road. It keeps on being a road.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Fair enough.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What's your part, then?",
+     "to": "like",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "excuse": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Pickett",
+     "text": "Could be. But a man who waits on results never does a thing. I'd rather do the thing and let the results find me.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "I can respect that.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Even if it goes badly?",
+     "to": "duty",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "town": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Pickett",
+     "text": "Same as always. Drunks, horses, a stray now and then. Nothing a star can't handle.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you ever get tired of it?",
+     "to": "like",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Good to hear.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "who": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Pickett",
+     "text": "Ah. That's a funny thing to ask a man with a badge. Ask me what I do, I'll answer you straight.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Then what do you do?",
+     "to": "like",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Fair.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Pickett",
+     "text": "Back again. Lost, or just keeping an eye on me?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you ever worry how it ends?",
+     "to": "duty",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Anything new in town?",
+     "to": "town",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you like being sheriff?",
+     "to": "like",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Pickett",
+     "text": "Same porch, same road, same star. I'd say the town and I are about even.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you like being sheriff?",
+     "to": "like",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Anything going on in town?",
+     "to": "town",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you, really?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

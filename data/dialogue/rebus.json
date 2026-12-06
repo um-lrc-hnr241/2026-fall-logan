@@ -1,0 +1,388 @@
+{
+ "v": 1,
+ "id": "rebus",
+ "name": "Rebus",
+ "status": "draft",
+ "thinker": "fanon",
+ "overhead": "Got some sand after all, I see.",
+ "overheadSrc": "S1E3 The Stray",
+ "farewell": "Keep your hands where I can see them. Safe road.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "rebus.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A lean man in a dusty coat sits on a boulder where the south road bends, rifle across his knees."
+    },
+    {
+     "kind": "say",
+     "who": "Rebus",
+     "text": "That's far enough. Let me look at you. Folks always want to be looked at, one way or the other.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you rob everyone who comes through?",
+     "to": "rob",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What are you looking at?",
+     "to": "look",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "I'm just passing through.",
+     "to": "pass",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "rebus.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "rob": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rebus",
+     "text": "Only the ones who stand like they own the road. You'd be surprised how much a man gives up just for being stared at.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Being stared at changes people.",
+     "to": "gaze",
+     "open": null,
+     "thinker": "fanon",
+     "set": []
+    },
+    {
+     "text": "Fair.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "gaze": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rebus",
+     "text": "It does. You walk up here, I see a mark, and you feel it. Before I say a word you've already shrunk into what I think you are.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is that what you want?",
+     "to": "want",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "You do it to them.",
+     "to": "them",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "want": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rebus",
+     "text": "Want has little to do with it. A man in my spot gets seen the same way. Folks hear 'bandit' and stop looking for anything else.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That must wear on you.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Then who are you?",
+     "to": "look",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "them": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rebus",
+     "text": "Sure do. And I know it. Doesn't mean I stop. Everybody out here is handing somebody a name, and most of them stick.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Even to you?",
+     "to": "want",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "That's bleak.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Some of my team argued back at their own claims.",
+     "to": "end",
+     "open": "build-4",
+     "thinker": "fanon",
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "look": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rebus",
+     "text": "Your hands, your boots, how you hold your chin. A road teaches you to read a stranger quick. Mostly I read wrong.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "How do you know?",
+     "to": "rob",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Good luck with that.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "pass": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rebus",
+     "text": "Everybody's passing through. Go on, then. I'll just sit here and be what you took me for.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What did I take you for?",
+     "to": "gaze",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Thanks.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rebus",
+     "text": "You again. Come to be looked at some more?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What do you see now?",
+     "to": "look",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "About that name they give you.",
+     "to": "gaze",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you rob everyone who comes through?",
+     "to": "rob",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Rebus",
+     "text": "Same rock, same road. I couldn't tell you which one of us is waiting on the other.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you rob everyone who comes through?",
+     "to": "rob",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What are you looking at?",
+     "to": "look",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Where do I go from here?",
+     "to": "pass",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

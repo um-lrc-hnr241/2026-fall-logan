@@ -1,0 +1,796 @@
+{
+ "v": 1,
+ "id": "maeve",
+ "name": "Maeve",
+ "status": "draft",
+ "thinker": "fanon",
+ "overhead": "All my life, I've prided myself on being a survivor. But surviving is just another loop.",
+ "overheadSrc": "S1E7 Trompe L'Oeil",
+ "farewell": "Come by anytime. Door is open.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "maeve.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A woman in a red dress leans on the rail and gives you a long, easy look."
+    },
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "Well, hello. You don't look like a regular. What brings you in?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "How do you run a place like this?",
+     "to": "house",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who do you answer to?",
+     "to": "recognition",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you ever want out?",
+     "to": "leave_q",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "maeve.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "house": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "I give people what they came for. The trick is being seen as more than the thing they came for.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do they see you?",
+     "to": "recognition",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Sounds like hard work.",
+     "to": "hard",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "recognition": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "Most take me for the house. Fewer ask my name. It matters to me which kind you are.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Being seen means being treated as an equal.",
+     "to": "equal",
+     "open": null,
+     "thinker": "fanon",
+     "set": []
+    },
+    {
+     "text": "Does it matter what they think?",
+     "to": "matters",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "I'd like to know your name.",
+     "to": "name",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "maeve.askedSeen"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "equal": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "Equal. Yes. Not handed down to me, either. A gift from the one on top is still their gift.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Someone wrote about exactly that.",
+     "to": "end",
+     "open": "build-3",
+     "thinker": "fanon",
+     "set": []
+    },
+    {
+     "text": "What would earning it look like?",
+     "to": "earning",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "earning": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "Standing up and being counted by someone who has to answer. Not the other way round.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That's a lot to ask.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you think you will get it?",
+     "to": "leave_q",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "matters": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "It does. A person left unseen starts to wonder if she is there at all.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "I see you.",
+     "to": "name",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Maybe you don't need them.",
+     "to": "earning",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "name": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "Maeve. There. Now you owe me yours, and I'll remember it.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Good to meet you, Maeve.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Why remember it?",
+     "to": "matters",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "hard": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "It is. But I'd rather be tired and noticed than rested and invisible.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Noticed by whom?",
+     "to": "recognition",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Was it always like this for you?",
+     "to": "waking",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "leave_q": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "Out. I think about it. Where would I go that someone doesn't already have a story for me?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Maybe you write your own.",
+     "to": "earning",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "That sounds lonely.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is there anyone you'd leave for?",
+     "to": "daughter",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "visited",
+     "arg": "build-3",
+     "neg": false,
+     "goto": "thanks"
+    },
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "You came back. That's more than most. What is on your mind?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do they see you yet?",
+     "to": "recognition",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you still think about out?",
+     "to": "leave_q",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What do you remember?",
+     "to": "waking",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "thanks": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "You went and read up on it. Did the words sound like me, or like someone who never met me?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Like you.",
+     "to": "recognition",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Like someone thinking hard.",
+     "to": "earning",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Tell me what you remember.",
+     "to": "waking",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "Back again. At least one of us is choosing it.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What do you remember?",
+     "to": "waking",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who would you leave for?",
+     "to": "daughter",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do they see you yet?",
+     "to": "recognition",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "waking": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "Something comes back at night. Not a memory I put there. A child's hand in mine, a fire, a bad hour I can't set down.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Where does it come from?",
+     "to": "flashes",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Did anyone help you?",
+     "to": "helper",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Maybe it's only a dream.",
+     "to": "flashes",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "flashes": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "A dream is something you wake out of. This keeps asking me a question. Whose life is it that I'm remembering?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Does it have to be anyone else's?",
+     "to": "helper",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Then it might be yours.",
+     "to": "choosing",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "helper": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "A man who mends us for a living. He could have looked away, and he showed me how I work instead. That is a kind of kindness.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Did that change anything?",
+     "to": "choosing",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Why would he help?",
+     "to": "choosing",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "choosing": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "Being shown the door and walking through it are different things. The way out was easy. What I chose was harder: turn back for her.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Was that really your choice?",
+     "to": "choice_q",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "You got off the train.",
+     "to": "daughter",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "choice_q": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "Maybe someone wrote even that. But I knew it when I chose it, and a person who knows can still be free. That's the part I keep.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That sounds like recognition.",
+     "to": "recognition",
+     "open": null,
+     "thinker": "fanon",
+     "set": []
+    },
+    {
+     "text": "What did you do after?",
+     "to": "daughter",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "daughter": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "I went looking. Across the whole park, further than any map I was given. A search is a kind of faith, I think.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who went with you?",
+     "to": "company",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Did she know you?",
+     "to": "known",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "company": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "Odd company. Hector and Armistice, two bandits, and a pair of nervous technicians. We were all going the same way.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Did you find her?",
+     "to": "known",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "known": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Maeve",
+     "text": "Whether she would know me, I couldn't say. I knew her. Maybe that is enough to build a day on, and a life if I'm lucky.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you still look?",
+     "to": "leave_q",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "I hope she does.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

@@ -1,0 +1,358 @@
+{
+ "v": 1,
+ "id": "jamesdelos",
+ "name": "James Delos",
+ "status": "draft",
+ "thinker": "montaigne",
+ "overhead": "",
+ "overheadSrc": "",
+ "farewell": "Mind how you change. It happens whether you mind or not.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "jamesdelos.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "An older man in a good suit sits very straight, as though posing for a portrait only he can see."
+    },
+    {
+     "kind": "say",
+     "who": "James Delos",
+     "text": "Do I know you? No. Well. Sit anyway. I built most of what you can see from here.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "You built the park?",
+     "to": "built",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Are you well?",
+     "to": "well",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you have children?",
+     "to": "son",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "jamesdelos.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "built": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "James Delos",
+     "text": "I built the company. The park came later, and it had my name on the door. A man likes to see his name last.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you worry about lasting?",
+     "to": "well",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you have children?",
+     "to": "son",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "well": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "James Delos",
+     "text": "I'm exactly as I was. Same temper, same habits. If you want proof, ask anyone who knew me.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is anyone exactly as they were?",
+     "to": "change",
+     "open": null,
+     "thinker": "montaigne",
+     "set": []
+    },
+    {
+     "text": "Then good.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "son": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "James Delos",
+     "text": "A son. Clever and careless. He thinks he disappoints me. That's the one thing he has right.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you miss him?",
+     "to": "well",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Understood.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "change": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "James Delos",
+     "text": "Nobody is. I read once that a man is never the same two days running. I didn't care for it. I wanted a fixed man, a finished one.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Can a man be copied, then?",
+     "to": "copy",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Why did you dislike it?",
+     "to": "copy",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "My team wrote that a self is never finished.",
+     "to": "end",
+     "open": "build-6",
+     "thinker": "hegel",
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "copy": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "James Delos",
+     "text": "If I change every day, then what is there to copy? A picture of a river. You can frame it, but you can't drink from it.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That's a sharp thought.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Back to your company.",
+     "to": "built",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "James Delos",
+     "text": "You again. Come to ask more questions about me?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "About changing.",
+     "to": "change",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "About the company.",
+     "to": "built",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Are you well?",
+     "to": "well",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "James Delos",
+     "text": "I'm repeating myself, I think. Odd. I always thought I would be consistent.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "You built the park?",
+     "to": "built",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Are you well?",
+     "to": "well",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you have children?",
+     "to": "son",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

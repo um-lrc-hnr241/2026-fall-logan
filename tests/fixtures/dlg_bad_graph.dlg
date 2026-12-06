@@ -1,0 +1,23 @@
+# BAD on purpose: dead target, orphan node, dead end, 5 replies, bad Milton link
+character: _bad
+name: Bad Graph
+status: DRAFT
+thinker: milton
+overhead: Hello there.
+src: S1E1 Test
+farewell: Bye.
+
+== start ==
+Bad: "Hi."
+  * "a" -> nowhere
+  * "b" -> end
+  * "c" -> end
+  * "d" -> end
+  * "e" -> end
+
+== island ==
+Bad: "Nobody can reach me."
+
+== linky ==
+Bad: "Link."
+  * "x" -> end | open build-1

@@ -1,0 +1,66 @@
+character: logan
+name: Logan
+status: APPROVED
+thinker: elias
+overhead: Your world was built for me and people like me. Not for you.
+src: S1E9 The Well-Tempered Clavier
+farewell: Off you go. Try to have fun. Or don't.
+
+== start ==
+if seen(logan.met) -> return_visit
+set logan.met
+A man in a dark vest and red cravat leans on a post and swigs from a small silver flask.
+Logan: "Tell me you're not a tourist who files complaints."
+  * "Do manners matter here?" -> manners
+  * "Why are you so rude?" -> rude
+  * "Is William your friend?" -> friend
+  * (leave)
+
+== manners ==
+Logan: "Back home I bow, I eat with the right fork, I hold my tongue. Here? Nobody's watching."
+  * "Who watches at home?" -> watch
+  * "Maybe that's the point of manners." -> point | thinker elias
+  * (leave)
+
+== point ==
+Logan: "Huh. So you learn the restraint with an audience, and it sticks around after they leave. Annoying, if true."
+  * "Is it true?" -> true
+  * "It's how people get civil." -> end
+  * (leave)
+
+== true ==
+Logan: "Mostly. Look at me. I can't even swear in a church without hearing my mother. Sad, really."
+  * "That's the point." -> end
+  * "Do you want to stop?" -> watch
+
+== watch ==
+Logan: "Everyone. My father, the club, the neighbours. Some days it feels like the whole country is staring at my elbows."
+  * "And here?" -> manners
+  * "Sounds tiring." -> end
+
+== rude ==
+Logan: "Rude is honest with the volume up. I'd call it a service. Folks always know where they stand with me."
+  * "Is that all it is?" -> manners
+  * "Sure." -> end
+  * (leave)
+
+== friend ==
+Logan: "William? He's the one man here who looks at me like he expects better. Exhausting."
+  * "Does it work?" -> watch
+  * "Good for him." -> end
+  * (leave)
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Logan: "Still sober? Disappointing."
+  * "Do manners matter?" -> manners
+  * "How's William?" -> friend
+  * "Why are you so rude?" -> rude
+  * (leave)
+
+== loop_back ==
+Logan: "Logan, huh? Great name. Terrible team."
+  * "Do manners matter here?" -> manners
+  * "Why are you so rude?" -> rude
+  * "Is William your friend?" -> friend
+  * (leave)

@@ -1,0 +1,66 @@
+character: hector
+name: Hector
+status: APPROVED
+thinker: lucretius
+overhead: No one will be saved.
+src: S1E4 Dissonance Theory
+farewell: Ride safe, friend. The road's long and it won't wait.
+
+== start ==
+if seen(hector.met) -> return_visit
+set hector.met
+A man in a wide-brim hat leans on a hitching post and grins at you.
+Hector: "Morning, friend. The horses are tied out back. They always want the road."
+  * "Are you afraid of anything?" -> afraid
+  * "Where are you riding?" -> ride
+  * "Is this town yours?" -> town
+  * (leave)
+
+== afraid ==
+Hector: "Of ending, sure. Then I think on it. I wasn't here before I was born, and that never bothered me one bit."
+  * "That's a comfort." -> comfort | thinker lucretius
+  * "Not a good enough one." -> enough
+  * (leave)
+
+== comfort ==
+Hector: "Funny thing. An old poet made that same case. The long dark after is just the long dark before. Nothing in it to feel."
+  * "Does it help at night?" -> night
+  * "So why fear it?" -> end
+  * (leave)
+
+== night ==
+Hector: "Some nights. Other nights I just ride faster. A man can know a thing and still keep a spare plan."
+  * "Fair." -> end
+  * "Tell me about the riding." -> ride
+
+== enough ==
+Hector: "Ha. No, it isn't, not at three in the morning. Saying a thing and feeling it are different animals."
+  * "Then why say it?" -> comfort
+  * "Sounds honest." -> end
+
+== ride ==
+Hector: "Wherever there's dust and a story. Mostly dust. I never plan past the next water."
+  * "Doesn't that worry you?" -> afraid
+  * "Sounds free." -> end
+  * (leave)
+
+== town ==
+Hector: "Mine? I take what's loose. Not today, though. Today I'm a polite man on foot."
+  * "And tomorrow?" -> afraid
+  * "Good." -> end
+  * (leave)
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Hector: "Back again. Has the fear got any easier?"
+  * "A little." -> afraid
+  * "Where to now?" -> ride
+  * "Is this town yours?" -> town
+  * (leave)
+
+== loop_back ==
+Hector: "Same dust, same road. I'd say that frightens me more than the other thing."
+  * "Are you afraid of anything?" -> afraid
+  * "Where are you riding?" -> ride
+  * "Is this town yours?" -> town
+  * (leave)

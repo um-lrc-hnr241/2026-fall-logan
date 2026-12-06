@@ -1,0 +1,70 @@
+character: william
+name: William
+status: APPROVED
+thinker: larmore
+overhead: Are you real?
+src: S1E2 Chestnut
+farewell: Take care. I'm still working it out.
+
+== start ==
+if seen(william.met) -> return_visit
+set william.met
+A young man in a spotless white hat adjusts the brim and looks around, a little unsure.
+William: "Forgive me. I'm still learning how to be here."
+  * "Are you enjoying yourself?" -> enjoy
+  * "Who do you want to be here?" -> who
+  * "Is that a costume?" -> hat
+  * (leave)
+
+== enjoy ==
+William: "More than I thought I would. That's what bothers me. I'm not sure it's me enjoying it."
+  * "Who else would it be?" -> who
+  * "Just let it be fun." -> fun
+  * (leave)
+
+== who ==
+William: "At home I know exactly who I am. It's a long list. Here I wonder who's left once the list stops."
+  * "That's the interesting part." -> relate | thinker larmore
+  * "It might be a relief." -> relief
+  * (leave)
+
+== relate ==
+William: "I read once that a self isn't a thing you have. It's a way you stand toward yourself. Some days I like the view."
+  * "And today?" -> today
+  * "Which way do you stand?" -> today
+  * (leave)
+
+== today ==
+William: "Curious. A bit ashamed. Mostly curious. I think that counts for something."
+  * "It does." -> end
+  * "Be careful." -> end
+
+== relief ==
+William: "It is, in a way. Then I wonder if the relief is the real me, or the thing I'm hiding behind."
+  * "Maybe neither." -> relate
+  * "Hm." -> end
+
+== fun ==
+William: "You're right. I'll try. Though I keep catching myself watching myself have it."
+  * "Everyone does." -> who
+  * "Try harder." -> end
+
+== hat ==
+William: "The white hat? Everyone says it makes me look honest. I'm hoping it's contagious."
+  * "Is it?" -> who
+  * "Suits you." -> end
+
+== return_visit ==
+if loop >= 2 -> loop_back
+William: "Back again. I might actually be getting the hang of it."
+  * "Who are you now?" -> who
+  * "Still enjoying it?" -> enjoy
+  * "Is that a costume?" -> hat
+  * (leave)
+
+== loop_back ==
+William: "Funny. The more times I walk this street, the less sure I am of the man doing the walking."
+  * "Are you enjoying yourself?" -> enjoy
+  * "Who do you want to be here?" -> who
+  * "Is that a costume?" -> hat
+  * (leave)

@@ -1,0 +1,381 @@
+{
+ "v": 1,
+ "id": "clementine",
+ "name": "Clementine",
+ "status": "approved",
+ "thinker": "plutarch",
+ "overhead": "Oh, you're new.",
+ "overheadSrc": "S1E3 The Stray",
+ "farewell": "Mind the step on your way out.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "clementine.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A woman in a rose gown is pinning a pale shawl over her shoulders."
+    },
+    {
+     "kind": "say",
+     "who": "Clementine",
+     "text": "Welcome. Mind the step. Everyone does mind the step, in the end.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Are you the same woman you were yesterday?",
+     "to": "same",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Can I help with that?",
+     "to": "help",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What do you do here?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "clementine.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "same": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Clementine",
+     "text": "I mend this shawl a little every week. A thread here, a thread there. Some days my hand just stops, like something in me said no.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you ever hear a voice that stops you?",
+     "to": "job",
+     "open": null,
+     "thinker": "plutarch",
+     "set": []
+    },
+    {
+     "text": "Does anything stop you mid-stitch?",
+     "to": "gone",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "job": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Clementine",
+     "text": "Funny you ask. A small voice in me does just that. It never says what to do. It only says 'not that one' when my hand reaches wrong.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What do you think it is?",
+     "to": "think",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Sounds like good advice.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "think": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Clementine",
+     "text": "I don't know. I just stop, and the thread stays where it was. Hasn't been wrong yet. Ask me again when I've mended more.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Fair enough.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "And you? Do you listen to it?",
+     "to": "same",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "gone": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Clementine",
+     "text": "Maybe so. But some days my hand stops over a stitch before I know why. Something in me is looking out for the shawl.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What stops it?",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Hm.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "help": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Clementine",
+     "text": "You're kind. Hold this corner, would you? There. Folks here don't always stop to help.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Why not?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Happy to.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "work": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Clementine",
+     "text": "I keep the door and I keep the place tidy. It's quiet work, but quiet suits me. Most days I'm just the one folks wave to.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Does that bother you?",
+     "to": "same",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Quiet sounds nice.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Clementine",
+     "text": "You look the same as when you left. I like that in a person.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Are you the same, though?",
+     "to": "same",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Need a hand again?",
+     "to": "help",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What do you do here?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Clementine",
+     "text": "You keep coming round, don't you? I can't tell if I'm the one who's changed, or just the shawl.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Are you the same woman you were yesterday?",
+     "to": "same",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Can I help with that?",
+     "to": "help",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What do you do here?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

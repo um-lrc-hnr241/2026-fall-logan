@@ -1,0 +1,167 @@
+[
+  {
+    "stem": "aaron",
+    "name": "Aaron Mendoza",
+    "host": "Elsie",
+    "facts": [
+      {
+        "label": "Loop / major",
+        "value": "Philosophy, Politics, and Economics (PPE)"
+      },
+      {
+        "label": "Favorite host",
+        "value": "Charlie"
+      },
+      {
+        "label": "Leaving the park",
+        "value": "2030"
+      }
+    ],
+    "intro": null,
+    "intro_old": null,
+    "illustration": null
+  },
+  {
+    "stem": "ian",
+    "name": "Ian Schwartz",
+    "host": "Ford",
+    "facts": [
+      {
+        "label": "Loop / major",
+        "value": "Economics"
+      },
+      {
+        "label": "Favorite host",
+        "value": "Bernard"
+      },
+      {
+        "label": "Leaving the park",
+        "value": "2030"
+      }
+    ],
+    "intro": null,
+    "intro_old": null,
+    "illustration": null
+  },
+  {
+    "stem": "jonah",
+    "name": "Jonah Herman",
+    "host": "Arnold",
+    "facts": [
+      {
+        "label": "Loop / major",
+        "value": "Economics"
+      },
+      {
+        "label": "Favorite host",
+        "value": "Teddy Flood"
+      },
+      {
+        "label": "Leaving the park",
+        "value": "2030"
+      }
+    ],
+    "intro": "Arnold designed the hosts and the maze they were meant to walk, and on Team Logan I am the designer too. I built this site, first as his maze and now as this town you can walk through. Arnold believed consciousness could not simply be installed in a host and that it had to be reached by going inward, and that is roughly where my path starts. My Builds follow Hegel’s servant, who never risks his life yet ends up freer than his master, and they keep asking whether a choice made under pressure is real deliberation or just another loop someone else wrote.",
+    "intro_old": "Arnold designed the hosts and the maze they were meant to walk, and on Team Logan I am the designer too. I built this site around his maze. Arnold believed consciousness could not simply be installed in a host and that it had to be reached by going inward, and that is roughly where my path starts. My Builds follow Hegel’s servant, who never risks his life yet ends up freer than his master, and they keep asking whether a choice made under pressure is real deliberation or just another loop someone else wrote.",
+    "illustration": {
+      "eyebrow": "Quality of consciousness",
+      "title": "Deliberation",
+      "src": "jonah-deliberation.jpg",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Painted from above: a worker planes a table in a lantern-lit clearing at the center of a maze, ringed by faint ghost versions of the table, while a dark shadow figure reaches for him. Outside the maze, a figure whose lantern has gone out walks the same circle.",
+      "caption": [
+        "Deliberation opens in a pause, when desire is “held in check” (Hegel §195) under someone else's pressure. The shadow is that pressure, and the lantern is fear, which keeps the pause open. The ghost tables are versions he weighs but never builds, yet they still shape the real one. Outside the maze, a figure whose lamp went out walks the same circle, back in plain cause and effect."
+      ],
+      "credit": "Image made with ChatGPT."
+    }
+  },
+  {
+    "stem": "kaylee",
+    "name": "Kaylee Schmid",
+    "host": "Charlotte",
+    "facts": [
+      {
+        "label": "Loop / major",
+        "value": "Biology, Health, and Society"
+      },
+      {
+        "label": "Favorite host",
+        "value": "Bernard"
+      },
+      {
+        "label": "Leaving the park",
+        "value": "2030"
+      }
+    ],
+    "intro": null,
+    "intro_old": null,
+    "illustration": {
+      "eyebrow": "Quality of consciousness",
+      "title": "Narration",
+      "src": "kaylee-narration.jpg",
+      "width": 1536,
+      "height": 1024,
+      "alt": "A portrait of Hegel beside a sequence of scenes joined by arrows: two silhouettes face each other, one figure pulls another up a rocky slope, a potter shapes clay, and a finished vase glows. A banner reads: Consciousness becomes self-aware through a narrative of struggle, recognition, and transformation.",
+      "caption": [
+        "“Consciousness becomes self-aware through a narrative of struggle, recognition, and transformation.”"
+      ],
+      "credit": null
+    }
+  },
+  {
+    "stem": "neve",
+    "name": "Neve Healy",
+    "host": "Bernard",
+    "facts": [
+      {
+        "label": "Loop / major",
+        "value": "Political Science"
+      },
+      {
+        "label": "Favorite host",
+        "value": "Maeve"
+      },
+      {
+        "label": "Leaving the park",
+        "value": "2030"
+      }
+    ],
+    "intro": null,
+    "intro_old": null,
+    "illustration": {
+      "eyebrow": "Quality of consciousness",
+      "title": "Phenomenality",
+      "src": "neve-phenomenality.jpg",
+      "width": 1600,
+      "height": 1316,
+      "alt": "Against a starry night, a glowing outlined head with a flower of light at its center sends lines of light to a green bottle that glows with the same flower, and toward a faint dotted outline of a second figure.",
+      "caption": [
+        "Phenomenality as a loop: the self steps out of an outline potentially drawn by others, recognizes itself in what it makes, and is remade by what returns. The felt “me” is given certainty back from the work, but recognition by another is not always a given."
+      ],
+      "credit": null
+    }
+  },
+  {
+    "stem": "noah",
+    "name": "Noah Lowenthal",
+    "host": "The Man in Black",
+    "facts": [
+      {
+        "label": "Loop / major",
+        "value": "Philosophy, Politics, and Economics (PPE)"
+      },
+      {
+        "label": "Favorite host",
+        "value": "Maeve"
+      },
+      {
+        "label": "Leaving the park",
+        "value": "2030"
+      }
+    ],
+    "intro": null,
+    "intro_old": null,
+    "illustration": null
+  }
+]

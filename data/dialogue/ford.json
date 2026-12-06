@@ -1,0 +1,418 @@
+{
+ "v": 1,
+ "id": "ford",
+ "name": "Dr. Ford",
+ "status": "draft",
+ "thinker": "milton",
+ "overhead": "Evolution forged the entirety of sentient life on this planet using only one tool... The mistake.",
+ "overheadSrc": "S1E1 The Original",
+ "farewell": "Mind the doors on your way out. I built most of them.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "ford.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "An old man in a gray suit stands in the lab doorway, watching you with mild interest."
+    },
+    {
+     "kind": "say",
+     "who": "Dr. Ford",
+     "text": "Ah, a guest who wandered inside. Good. Most never look past the porch.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What is this place?",
+     "to": "place",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Why build all this?",
+     "to": "why",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "ford.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "who": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dr. Ford",
+     "text": "I started the park. Wrote a lot of it, too. Some days I think I'm only the man who keeps the lights on.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That's a lot of power.",
+     "to": "power",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What do you want from it?",
+     "to": "why",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "place": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dr. Ford",
+     "text": "A workshop. The town outside is the shop window. In here we mend what the window can't show.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Mend what?",
+     "to": "why",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Can I look around?",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "why": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dr. Ford",
+     "text": "Because stories matter. And because a made thing can be given more than it asks for. That's the part people forget about making.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Did you give them a choice?",
+     "to": "power",
+     "open": null,
+     "thinker": "milton",
+     "set": []
+    },
+    {
+     "text": "Sounds lonely.",
+     "to": "lonely",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "power": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dr. Ford",
+     "text": "Oh, I gave them the freedom to fall. That was the whole idea. A maker who forbids every fall has only built a cage with nicer paint.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "And if they fall?",
+     "to": "fall",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Isn't that cruel?",
+     "to": "cruel",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "fall": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dr. Ford",
+     "text": "Then it was theirs, not mine. An old poet wrote a creator who knew his children might fall, and made them free anyway. Brave idea.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you regret it?",
+     "to": "cruel",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "I see.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "cruel": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dr. Ford",
+     "text": "Cruel, or honest. I haven't decided. A being made only to obey never really lived. I'd rather risk the other thing.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That's a heavy bet.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Why say it to me?",
+     "to": "lonely",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "lonely": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dr. Ford",
+     "text": "Sometimes. The old ones leave and the new ones don't ask. So I talk to whoever walks in.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "I'll listen.",
+     "to": "why",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Take care.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Ian wrote about choices a person does not make.",
+     "to": "end",
+     "open": "host-ian",
+     "thinker": "hegel",
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dr. Ford",
+     "text": "Back again. Good. Have you decided whether freedom is a gift or a risk?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "A gift.",
+     "to": "power",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "A risk.",
+     "to": "cruel",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dr. Ford",
+     "text": "We keep circling the same garden, you and I. I don't mind. Gardens are for that.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What is this place?",
+     "to": "place",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Why build all this?",
+     "to": "why",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

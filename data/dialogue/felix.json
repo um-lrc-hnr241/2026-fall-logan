@@ -1,0 +1,425 @@
+{
+ "v": 1,
+ "id": "felix",
+ "name": "Felix Lutz",
+ "status": "draft",
+ "thinker": "lucretius",
+ "overhead": "Where would you go? You don't know anything about the world out there.",
+ "overheadSrc": "S1E8 Trace Decay",
+ "farewell": "Mind the floor, it's slick in here.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "felix.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A thin man in lab whites wipes his hands on a rag. He keeps one eye on a table of parts."
+    },
+    {
+     "kind": "say",
+     "who": "Felix",
+     "text": "Oh. You're not on my schedule. Fine. Don't touch anything that's still warm.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What do you do here?",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do they feel it when you fix them?",
+     "to": "feel",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is it ever strange, this work?",
+     "to": "strange",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "felix.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "job": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Felix",
+     "text": "I repair hosts. Wrists, hips, the odd jaw. Bring one in broken, send it out walking. That's the whole trade.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "You make it sound simple.",
+     "to": "feel",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is it strange, though?",
+     "to": "strange",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "My team made a painting that dreams. Come look.",
+     "to": "end",
+     "open": "dreams",
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "feel": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Felix",
+     "text": "Not the way you'd think. Most of them are switched down. I'm a mechanic. I just can't help noticing the parts look like us.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Like us how?",
+     "to": "strange",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "I'll leave you to it.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "strange": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Felix",
+     "text": "I open a chest and it's all small stuff fitted together. Nothing in there but pieces. Same as me, if you took a look.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "So the mind is just pieces too?",
+     "to": "atoms",
+     "open": null,
+     "thinker": "lucretius",
+     "set": []
+    },
+    {
+     "text": "That's a cold way to see it.",
+     "to": "cold",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "atoms": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Felix",
+     "text": "That's where I land. Whatever thinks in there is made of the same bits as the rest. It isn't a spirit sitting on top.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Does that bother you?",
+     "to": "bother",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "And when it stops?",
+     "to": "stops",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "bother": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Felix",
+     "text": "Less than it should. If the thinking is only matter, then the matter just comes apart. Nobody's left to mind it.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That's a comfort?",
+     "to": "stops",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Back to work for you.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "stops": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Felix",
+     "text": "When it stops, it stops. You don't feel the dark any more than you felt the dark before you were born. I try to remember that.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you remember it?",
+     "to": "cold",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Fair enough.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "cold": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Felix",
+     "text": "Cold, maybe. I sleep fine, though. The ones I worry about are the ones who think there's somewhere else to go.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Tell me about the job.",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Take care, Felix.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Felix",
+     "text": "You again. Still thinking about the parts?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "A bit.",
+     "to": "strange",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What do you fix most?",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do they feel it when you fix them?",
+     "to": "feel",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Felix",
+     "text": "Round and round. Like a good bearing, I suppose. Go on, I've got a wrist waiting.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What do you do here?",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do they feel it when you fix them?",
+     "to": "feel",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is it ever strange, this work?",
+     "to": "strange",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

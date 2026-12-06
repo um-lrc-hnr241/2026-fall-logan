@@ -1,0 +1,74 @@
+character: felix
+name: Felix Lutz
+status: DRAFT
+thinker: lucretius
+overhead: Where would you go? You don't know anything about the world out there.
+src: S1E8 Trace Decay
+farewell: Mind the floor, it's slick in here.
+
+== start ==
+if seen(felix.met) -> return_visit
+set felix.met
+A thin man in lab whites wipes his hands on a rag. He keeps one eye on a table of parts.
+Felix: "Oh. You're not on my schedule. Fine. Don't touch anything that's still warm."
+  * "What do you do here?" -> job
+  * "Do they feel it when you fix them?" -> feel
+  * "Is it ever strange, this work?" -> strange
+  * (leave)
+
+== job ==
+Felix: "I repair hosts. Wrists, hips, the odd jaw. Bring one in broken, send it out walking. That's the whole trade."
+  * "You make it sound simple." -> feel
+  * "Is it strange, though?" -> strange
+  * "My team made a painting that dreams. Come look." -> end | open dreams
+  * (leave)
+
+== feel ==
+Felix: "Not the way you'd think. Most of them are switched down. I'm a mechanic. I just can't help noticing the parts look like us."
+  * "Like us how?" -> strange
+  * "I'll leave you to it." -> end
+  * (leave)
+
+== strange ==
+Felix: "I open a chest and it's all small stuff fitted together. Nothing in there but pieces. Same as me, if you took a look."
+  * "So the mind is just pieces too?" -> atoms | thinker lucretius
+  * "That's a cold way to see it." -> cold
+  * (leave)
+
+== atoms ==
+Felix: "That's where I land. Whatever thinks in there is made of the same bits as the rest. It isn't a spirit sitting on top."
+  * "Does that bother you?" -> bother
+  * "And when it stops?" -> stops
+  * (leave)
+
+== bother ==
+Felix: "Less than it should. If the thinking is only matter, then the matter just comes apart. Nobody's left to mind it."
+  * "That's a comfort?" -> stops
+  * "Back to work for you." -> end
+
+== stops == 
+Felix: "When it stops, it stops. You don't feel the dark any more than you felt the dark before you were born. I try to remember that."
+  * "Do you remember it?" -> cold
+  * "Fair enough." -> end
+  * (leave)
+
+== cold ==
+Felix: "Cold, maybe. I sleep fine, though. The ones I worry about are the ones who think there's somewhere else to go."
+  * "Tell me about the job." -> job
+  * "Take care, Felix." -> end
+  * (leave)
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Felix: "You again. Still thinking about the parts?"
+  * "A bit." -> strange
+  * "What do you fix most?" -> job
+  * "Do they feel it when you fix them?" -> feel
+  * (leave)
+
+== loop_back ==
+Felix: "Round and round. Like a good bearing, I suppose. Go on, I've got a wrist waiting."
+  * "What do you do here?" -> job
+  * "Do they feel it when you fix them?" -> feel
+  * "Is it ever strange, this work?" -> strange
+  * (leave)

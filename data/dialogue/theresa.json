@@ -1,0 +1,374 @@
+{
+ "v": 1,
+ "id": "theresa",
+ "name": "Theresa",
+ "status": "draft",
+ "thinker": "elias",
+ "overhead": "No more second chances.",
+ "overheadSrc": "S1E4 Dissonance Theory",
+ "farewell": "Keep it professional out there.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "theresa.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A woman in a sharp jacket stands at the head of the lab floor, a tablet held like a ledger. She gives you a measured nod."
+    },
+    {
+     "kind": "say",
+     "who": "Theresa",
+     "text": "Good morning. You're not on my list, which means you're either lost or important.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Just looking around.",
+     "to": "looking",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who runs this floor?",
+     "to": "runs",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "You seem stern.",
+     "to": "stern",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "theresa.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "looking": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Theresa",
+     "text": "Then look carefully. Everything here is watched, and everyone is watching each other. It keeps us honest.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That sounds tense.",
+     "to": "stern",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who runs this floor?",
+     "to": "runs",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "runs": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Theresa",
+     "text": "I do operations and quality. If it breaks, it lands on my desk. If it works, nobody mentions it.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Thankless.",
+     "to": "stern",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "How do you manage it?",
+     "to": "manners",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "stern": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Theresa",
+     "text": "Stern is a tool. Raise your voice and you've lost. Keep it level, and a room leans toward you.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is that all it takes?",
+     "to": "manners",
+     "open": null,
+     "thinker": "elias",
+     "set": []
+    },
+    {
+     "text": "I'd rather be warm.",
+     "to": "warm",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "manners": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Theresa",
+     "text": "Nearly. Who bows first, who speaks last, who gets the corner chair. Half of power is a seating chart. The rest is never showing you want it.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Isn't that exhausting?",
+     "to": "warm",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you enjoy it?",
+     "to": "enjoy",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "warm": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Theresa",
+     "text": "Be warm on your own time. Here, restraint gets things done.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Understood.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you enjoy it?",
+     "to": "enjoy",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "enjoy": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Theresa",
+     "text": "Some days. It's a game, but the stakes are real. I just don't let it show.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Good luck.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who runs this floor?",
+     "to": "runs",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Theresa",
+     "text": "Back so soon. Still not on my list, but I'll allow it.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "How's the floor?",
+     "to": "runs",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Teach me the rules.",
+     "to": "manners",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Can I look around the floor?",
+     "to": "looking",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Theresa",
+     "text": "We've covered this. Posture, patience, and a good seating chart.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Can I look around the floor?",
+     "to": "looking",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who runs this floor?",
+     "to": "runs",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "You seem stern.",
+     "to": "stern",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

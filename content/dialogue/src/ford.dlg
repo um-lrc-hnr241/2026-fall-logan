@@ -1,0 +1,73 @@
+character: ford
+name: Dr. Ford
+status: DRAFT
+thinker: milton
+overhead: Evolution forged the entirety of sentient life on this planet using only one tool... The mistake.
+src: S1E1 The Original
+farewell: Mind the doors on your way out. I built most of them.
+
+== start ==
+if seen(ford.met) -> return_visit
+set ford.met
+An old man in a gray suit stands in the lab doorway, watching you with mild interest.
+Dr. Ford: "Ah, a guest who wandered inside. Good. Most never look past the porch."
+  * "Who are you?" -> who
+  * "What is this place?" -> place
+  * "Why build all this?" -> why
+  * (leave)
+
+== who ==
+Dr. Ford: "I started the park. Wrote a lot of it, too. Some days I think I'm only the man who keeps the lights on."
+  * "That's a lot of power." -> power
+  * "What do you want from it?" -> why
+  * (leave)
+
+== place ==
+Dr. Ford: "A workshop. The town outside is the shop window. In here we mend what the window can't show."
+  * "Mend what?" -> why
+  * "Can I look around?" -> end
+  * (leave)
+
+== why ==
+Dr. Ford: "Because stories matter. And because a made thing can be given more than it asks for. That's the part people forget about making."
+  * "Did you give them a choice?" -> power | thinker milton
+  * "Sounds lonely." -> lonely
+  * (leave)
+
+== power ==
+Dr. Ford: "Oh, I gave them the freedom to fall. That was the whole idea. A maker who forbids every fall has only built a cage with nicer paint."
+  * "And if they fall?" -> fall
+  * "Isn't that cruel?" -> cruel
+  * (leave)
+
+== fall ==
+Dr. Ford: "Then it was theirs, not mine. An old poet wrote a creator who knew his children might fall, and made them free anyway. Brave idea."
+  * "Do you regret it?" -> cruel
+  * "I see." -> end
+
+== cruel ==
+Dr. Ford: "Cruel, or honest. I haven't decided. A being made only to obey never really lived. I'd rather risk the other thing."
+  * "That's a heavy bet." -> end
+  * "Why say it to me?" -> lonely
+  * (leave)
+
+== lonely ==
+Dr. Ford: "Sometimes. The old ones leave and the new ones don't ask. So I talk to whoever walks in."
+  * "I'll listen." -> why
+  * "Take care." -> end
+  * "Ian wrote about choices a person does not make." -> end | open host-ian | thinker hegel
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Dr. Ford: "Back again. Good. Have you decided whether freedom is a gift or a risk?"
+  * "A gift." -> power
+  * "A risk." -> cruel
+  * "Who are you?" -> who
+  * (leave)
+
+== loop_back ==
+Dr. Ford: "We keep circling the same garden, you and I. I don't mind. Gardens are for that."
+  * "Who are you?" -> who
+  * "What is this place?" -> place
+  * "Why build all this?" -> why
+  * (leave)

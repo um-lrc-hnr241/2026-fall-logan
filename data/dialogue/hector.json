@@ -1,0 +1,374 @@
+{
+ "v": 1,
+ "id": "hector",
+ "name": "Hector",
+ "status": "approved",
+ "thinker": "lucretius",
+ "overhead": "No one will be saved.",
+ "overheadSrc": "S1E4 Dissonance Theory",
+ "farewell": "Ride safe, friend. The road's long and it won't wait.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "hector.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A man in a wide-brim hat leans on a hitching post and grins at you."
+    },
+    {
+     "kind": "say",
+     "who": "Hector",
+     "text": "Morning, friend. The horses are tied out back. They always want the road.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Are you afraid of anything?",
+     "to": "afraid",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Where are you riding?",
+     "to": "ride",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is this town yours?",
+     "to": "town",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "hector.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "afraid": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hector",
+     "text": "Of ending, sure. Then I think on it. I wasn't here before I was born, and that never bothered me one bit.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That's a comfort.",
+     "to": "comfort",
+     "open": null,
+     "thinker": "lucretius",
+     "set": []
+    },
+    {
+     "text": "Not a good enough one.",
+     "to": "enough",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "comfort": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hector",
+     "text": "Funny thing. An old poet made that same case. The long dark after is just the long dark before. Nothing in it to feel.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Does it help at night?",
+     "to": "night",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "So why fear it?",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "night": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hector",
+     "text": "Some nights. Other nights I just ride faster. A man can know a thing and still keep a spare plan.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Fair.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Tell me about the riding.",
+     "to": "ride",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "enough": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hector",
+     "text": "Ha. No, it isn't, not at three in the morning. Saying a thing and feeling it are different animals.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Then why say it?",
+     "to": "comfort",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Sounds honest.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "ride": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hector",
+     "text": "Wherever there's dust and a story. Mostly dust. I never plan past the next water.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Doesn't that worry you?",
+     "to": "afraid",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Sounds free.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "town": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hector",
+     "text": "Mine? I take what's loose. Not today, though. Today I'm a polite man on foot.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "And tomorrow?",
+     "to": "afraid",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Good.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hector",
+     "text": "Back again. Has the fear got any easier?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "A little.",
+     "to": "afraid",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Where to now?",
+     "to": "ride",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is this town yours?",
+     "to": "town",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hector",
+     "text": "Same dust, same road. I'd say that frightens me more than the other thing.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Are you afraid of anything?",
+     "to": "afraid",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Where are you riding?",
+     "to": "ride",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is this town yours?",
+     "to": "town",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

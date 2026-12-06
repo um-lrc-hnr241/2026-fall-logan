@@ -1,0 +1,63 @@
+character: juliet
+name: Juliet
+status: DRAFT
+thinker: augustine
+overhead: Is this real? Are you real?
+src: S2E9 Vanishing Point
+farewell: Be gentle with your memories. They are not always kind.
+
+== start ==
+if seen(juliet.met) -> return_visit
+set juliet.met
+A woman in a neat dress stands at the edge of the lab, hands folded, looking at her own reflection in the glass.
+Juliet: "Hello. Forgive me. I'm trying to remember whether I came here on purpose."
+  * "Are you all right?" -> alright
+  * "Who are you?" -> who
+  * "Do you work here?" -> work
+  * (leave)
+
+== alright ==
+Juliet: "I think so. Some days I'm not sure which of my memories are mine and which were handed to me. They all feel equally close."
+  * "How do you tell them apart?" -> memory | thinker augustine
+  * "Who are you?" -> who
+  * (leave)
+
+== who ==
+Juliet: "I'm someone's wife. That's the easy answer. The longer one I'm still working on."
+  * "Do you work here?" -> work
+  * "That's a lot to carry." -> alright
+  * (leave)
+
+== work ==
+Juliet: "Not exactly. I wait. I watch the people pass. It's a good place for it, quiet and clean."
+  * "Are you all right?" -> alright
+  * "Take care." -> end
+  * (leave)
+
+== memory == 
+Juliet: "I can't, always. Memory is like a house with more rooms than I can visit. Some doors open. Some I'm afraid to try."
+  * "What is behind the doors?" -> doors
+  * "That sounds lonely." -> doors
+  * "Noah wrote about old memories being reread and changed." -> end | open host-noah | thinker hegel
+  * (leave)
+
+== doors ==
+Juliet: "Things I wanted and things I did. They don't agree with each other. I want to forgive myself and I want to hold on, both at once."
+  * "Two minds in one." -> end
+  * "I hope you find peace." -> end
+  * (leave)
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Juliet: "You came back. How kind. I was thinking about the rooms again."
+  * "Tell me about them." -> memory
+  * "Who are you?" -> who
+  * "Are you all right?" -> alright
+  * (leave)
+
+== loop_back ==
+Juliet: "I keep walking the same hallway. It's a comfort, in a way. Goodbye."
+  * "Are you all right?" -> alright
+  * "Who are you?" -> who
+  * "Do you work here?" -> work
+  * (leave)

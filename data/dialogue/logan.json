@@ -1,0 +1,374 @@
+{
+ "v": 1,
+ "id": "logan",
+ "name": "Logan",
+ "status": "approved",
+ "thinker": "elias",
+ "overhead": "Your world was built for me and people like me. Not for you.",
+ "overheadSrc": "S1E9 The Well-Tempered Clavier",
+ "farewell": "Off you go. Try to have fun. Or don't.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "logan.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A man in a dark vest and red cravat leans on a post and swigs from a small silver flask."
+    },
+    {
+     "kind": "say",
+     "who": "Logan",
+     "text": "Tell me you're not a tourist who files complaints.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do manners matter here?",
+     "to": "manners",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Why are you so rude?",
+     "to": "rude",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is William your friend?",
+     "to": "friend",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "logan.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "manners": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Logan",
+     "text": "Back home I bow, I eat with the right fork, I hold my tongue. Here? Nobody's watching.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who watches at home?",
+     "to": "watch",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Maybe that's the point of manners.",
+     "to": "point",
+     "open": null,
+     "thinker": "elias",
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "point": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Logan",
+     "text": "Huh. So you learn the restraint with an audience, and it sticks around after they leave. Annoying, if true.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is it true?",
+     "to": "true",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "It's how people get civil.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "true": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Logan",
+     "text": "Mostly. Look at me. I can't even swear in a church without hearing my mother. Sad, really.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That's the point.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you want to stop?",
+     "to": "watch",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "watch": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Logan",
+     "text": "Everyone. My father, the club, the neighbours. Some days it feels like the whole country is staring at my elbows.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "And here?",
+     "to": "manners",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Sounds tiring.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "rude": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Logan",
+     "text": "Rude is honest with the volume up. I'd call it a service. Folks always know where they stand with me.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is that all it is?",
+     "to": "manners",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Sure.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "friend": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Logan",
+     "text": "William? He's the one man here who looks at me like he expects better. Exhausting.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Does it work?",
+     "to": "watch",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Good for him.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Logan",
+     "text": "Still sober? Disappointing.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do manners matter?",
+     "to": "manners",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "How's William?",
+     "to": "friend",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Why are you so rude?",
+     "to": "rude",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Logan",
+     "text": "Logan, huh? Great name. Terrible team.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do manners matter here?",
+     "to": "manners",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Why are you so rude?",
+     "to": "rude",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is William your friend?",
+     "to": "friend",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

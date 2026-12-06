@@ -1,0 +1,64 @@
+character: wyatt
+name: Wyatt
+status: DRAFT
+thinker: jaynes
+overhead: Call me Wyatt.
+src: S2E3 Virtù e Fortuna
+by: Wyatt
+farewell: Go. I will not ask twice.
+
+== start ==
+if seen(wyatt.met) -> return_visit
+set wyatt.met
+A rider in a dusty coat sits his horse at the edge of the town. He does not look at you at first. When he does, it lands hard.
+Wyatt: "You shouldn't be walking up on me. Most who do don't walk off."
+  * "Who are you?" -> who
+  * "Are you here to hurt people?" -> hurt
+  * "Do you give the orders?" -> orders
+  * (leave)
+
+== who ==
+Wyatt: "They tell stories about me. Every camp, every saloon. I let them. A story does half my work before I arrive."
+  * "Do you give the orders?" -> orders
+  * "Is any of it true?" -> hurt
+  * (leave)
+
+== hurt ==
+Wyatt: "I do what has to be done. I don't enjoy it and I don't apologize. Ask the ones still standing."
+  * "Who tells you what to do?" -> orders
+  * "I'll keep my distance." -> end
+  * (leave)
+
+== orders ==
+Wyatt: "A voice. Quiet, and sure of itself. I don't argue with it. I just hear it and I move."
+  * "A voice in your head?" -> voice | thinker jaynes
+  * "That sounds like a god." -> voice
+  * (leave)
+
+== voice ==
+Wyatt: "Call it what you like. Men used to hear it and march. Nobody asked where it came from. The asking is what makes men weak."
+  * "And if the voice stops?" -> stops
+  * "Maybe asking is the point." -> stops
+  * "My team wrote about that voice together." -> end | open build-2 | thinker jaynes
+  * (leave)
+
+== stops ==
+Wyatt: "Then I would be a man alone with his own thoughts. I have seen what that does. I would sooner listen."
+  * "Understood." -> end
+  * "Who are you, really?" -> who
+  * (leave)
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Wyatt: "You came back to me. Brave, or foolish. Say what you want."
+  * "The voice." -> orders
+  * "Who you are." -> who
+  * "Are you here to hurt people?" -> hurt
+  * (leave)
+
+== loop_back ==
+Wyatt: "Enough. Talk wears a man thin. Move along."
+  * "Who are you?" -> who
+  * "Are you here to hurt people?" -> hurt
+  * "Do you give the orders?" -> orders
+  * (leave)

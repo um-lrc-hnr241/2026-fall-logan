@@ -1,0 +1,351 @@
+{
+ "v": 1,
+ "id": "emily",
+ "name": "Emily",
+ "status": "draft",
+ "thinker": "larmore",
+ "overhead": "I want to know why she did it.",
+ "overheadSrc": "S2E9 Vanishing Point",
+ "farewell": "Take care. I'm still sorting some things out.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "emily.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A young woman in a travel coat stands near the ranch fence, watching the house like she is waiting for it to speak."
+    },
+    {
+     "kind": "say",
+     "who": "Emily",
+     "text": "Sorry. I didn't mean to stare. I'm just looking for something I can't name.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Are you from around here?",
+     "to": "from",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What are you looking for?",
+     "to": "looking",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is this place hard for you?",
+     "to": "hard",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "emily.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "from": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Emily",
+     "text": "No. I came a long way. My family's tangled up in this place, and I'd rather understand it than guess.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What are you looking for?",
+     "to": "looking",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "That sounds heavy.",
+     "to": "hard",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "hard": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Emily",
+     "text": "It is. People tell me who I should be because of whose daughter I am. I'm tired of being handed my own life.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who do you want to be?",
+     "to": "self",
+     "open": null,
+     "thinker": "larmore",
+     "set": []
+    },
+    {
+     "text": "What are you looking for?",
+     "to": "looking",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "looking": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Emily",
+     "text": "Answers. I keep wanting someone to explain a thing that happened. I'm not sure there's an explanation that would satisfy me.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Would any answer be enough?",
+     "to": "self",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "I hope you find it.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "self": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Emily",
+     "text": "I think the answer has to be mine. Not what I inherited. I have to check my reasons and decide if I'd stand behind them.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That sounds like work.",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "And if you can't?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "work": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Emily",
+     "text": "It is. You hold yourself up to your own light and ask, do I mean this? Then you act as though you do. That's how you become someone.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "I'll remember that.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Tell me where you're from.",
+     "to": "from",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Emily",
+     "text": "Oh, hello again. I'm still working it out.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who do you want to be?",
+     "to": "self",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What are you after?",
+     "to": "looking",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Are you from around here?",
+     "to": "from",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Emily",
+     "text": "I keep going in circles. Maybe that's part of it. Thanks for listening.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Are you from around here?",
+     "to": "from",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What are you looking for?",
+     "to": "looking",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is this place hard for you?",
+     "to": "hard",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

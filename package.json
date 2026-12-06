@@ -1,0 +1,10 @@
+{
+  "name": "logan-3d",
+  "private": true,
+  "type": "module",
+  "description": "Team Logan walkable town (static site, no build step)",
+  "scripts": {
+    "validate": "python3 -I tools/validate_town.py",
+    "test": "node --import ./tests/contract/register.mjs --test \"tests/contract/*.test.mjs\" \"tests/unit/*.test.mjs\""
+  }
+}

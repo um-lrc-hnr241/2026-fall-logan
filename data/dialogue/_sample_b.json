@@ -1,0 +1,156 @@
+{
+ "v": 1,
+ "id": "_sample_b",
+ "name": "Sample Traveller",
+ "status": "reviewed",
+ "thinker": "milton",
+ "overhead": "The road is long and the coin is light.",
+ "overheadSrc": "S1E2 Chestnut",
+ "farewell": "Safe roads.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "_sample_b.first",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "He turns a coin over in his fingers."
+    },
+    {
+     "kind": "say",
+     "who": "Traveller",
+     "text": "You look like someone with questions.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What are you carrying?",
+     "to": "coin",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you choose where you go?",
+     "to": "choice",
+     "open": null,
+     "thinker": "milton",
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "_sample_b.first"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "coin": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Traveller",
+     "text": "A coin. It lands the same way when I want it to.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Then do you choose?",
+     "to": "choice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "choice": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Traveller",
+     "text": "A fall, a garden, a long road after. People keep saying it was chosen.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Where did we write about this?",
+     "to": "end",
+     "open": "build-5",
+     "thinker": "milton",
+     "set": []
+    },
+    {
+     "text": "Hm.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "_sample_b.askedChoice"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Traveller",
+     "text": "You again. The coin still has not decided.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Ask it for me.",
+     "to": "coin",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

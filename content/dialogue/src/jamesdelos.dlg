@@ -1,0 +1,63 @@
+character: jamesdelos
+name: James Delos
+status: DRAFT
+thinker: montaigne
+overhead: none
+src: none
+farewell: Mind how you change. It happens whether you mind or not.
+
+== start ==
+if seen(jamesdelos.met) -> return_visit
+set jamesdelos.met
+An older man in a good suit sits very straight, as though posing for a portrait only he can see.
+James Delos: "Do I know you? No. Well. Sit anyway. I built most of what you can see from here."
+  * "You built the park?" -> built
+  * "Are you well?" -> well
+  * "Do you have children?" -> son
+  * (leave)
+
+== built ==
+James Delos: "I built the company. The park came later, and it had my name on the door. A man likes to see his name last."
+  * "Do you worry about lasting?" -> well
+  * "Do you have children?" -> son
+  * (leave)
+
+== well ==
+James Delos: "I'm exactly as I was. Same temper, same habits. If you want proof, ask anyone who knew me."
+  * "Is anyone exactly as they were?" -> change | thinker montaigne
+  * "Then good." -> end
+  * (leave)
+
+== son ==
+James Delos: "A son. Clever and careless. He thinks he disappoints me. That's the one thing he has right."
+  * "Do you miss him?" -> well
+  * "Understood." -> end
+  * (leave)
+
+== change ==
+James Delos: "Nobody is. I read once that a man is never the same two days running. I didn't care for it. I wanted a fixed man, a finished one."
+  * "Can a man be copied, then?" -> copy
+  * "Why did you dislike it?" -> copy
+  * "My team wrote that a self is never finished." -> end | open build-6 | thinker hegel
+  * (leave)
+
+== copy ==
+James Delos: "If I change every day, then what is there to copy? A picture of a river. You can frame it, but you can't drink from it."
+  * "That's a sharp thought." -> end
+  * "Back to your company." -> built
+  * (leave)
+
+== return_visit ==
+if loop >= 2 -> loop_back
+James Delos: "You again. Come to ask more questions about me?"
+  * "About changing." -> change
+  * "About the company." -> built
+  * "Are you well?" -> well
+  * (leave)
+
+== loop_back ==
+James Delos: "I'm repeating myself, I think. Odd. I always thought I would be consistent."
+  * "You built the park?" -> built
+  * "Are you well?" -> well
+  * "Do you have children?" -> son
+  * (leave)

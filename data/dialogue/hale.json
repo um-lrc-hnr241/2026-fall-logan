@@ -1,0 +1,381 @@
+{
+ "v": 1,
+ "id": "hale",
+ "name": "Hale",
+ "status": "draft",
+ "thinker": "hegel",
+ "overhead": "The board has taken a vote. The results were unanimous.",
+ "overheadSrc": "S1E10 The Bicameral Mind",
+ "farewell": "Enjoy the park. It's all very well run.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "hale.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A woman in an immaculate suit studies the lab through a glass wall, a faint smile on her face."
+    },
+    {
+     "kind": "say",
+     "who": "Hale",
+     "text": "Hello. You must be one of the guests. Delos likes its guests curious.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What do you do here?",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "You look pleased.",
+     "to": "pleased",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "hale.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "who": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hale",
+     "text": "Charlotte Hale. I sit on the board. I make sure the investment behaves.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What do you do here?",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you like the park?",
+     "to": "pleased",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "job": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hale",
+     "text": "I watch numbers, mostly. And people. Who's loyal, who's useful, who's both.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Sounds cold.",
+     "to": "cold",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "You look pleased.",
+     "to": "pleased",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "pleased": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hale",
+     "text": "I like a well-run place. Everyone knows their role. Everyone keeps the lights on for me.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "For you?",
+     "to": "need",
+     "open": null,
+     "thinker": "hegel",
+     "set": []
+    },
+    {
+     "text": "Doesn't that rely on them?",
+     "to": "need",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "need": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hale",
+     "text": "Of course. I sit above it only because they carry it. A funny thing, being served. You need them to see you as the one served.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "So you depend on them.",
+     "to": "depend",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "That's uncomfortable.",
+     "to": "cold",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "depend": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hale",
+     "text": "More than I'd say in a meeting. The ones doing the work know things I never will. I try not to think about that too hard.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Maybe you should.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Honest of you.",
+     "to": "cold",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "My team wrote about that in Build 1.",
+     "to": "end",
+     "open": "build-1",
+     "thinker": "hegel",
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "cold": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hale",
+     "text": "It's just clear. Warmth is for dinner parties.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "I'll leave you to it.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What do you do here?",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hale",
+     "text": "Back again. Have you worked out who's really in charge?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "You are.",
+     "to": "need",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "The workers.",
+     "to": "depend",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Hale",
+     "text": "We keep landing in the same chair. I'd take that as a compliment.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What do you do here?",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "You look pleased.",
+     "to": "pleased",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

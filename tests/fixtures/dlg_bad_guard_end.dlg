@@ -1,0 +1,14 @@
+# BAD on purpose: guard jumps to 'end' (only replies may use -> end)
+character: _bad
+name: Bad Guard End
+status: DRAFT
+thinker: milton
+overhead: Hello there.
+src: S1E1 Test
+farewell: Bye.
+
+== start ==
+Bad: "Hi."
+  if seen(x) -> end
+  * "a" -> end
+  * "b" -> end

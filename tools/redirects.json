@@ -1,0 +1,165 @@
+{
+  "about": "Old Maze-site URLs on the school site -> archive pages (master 3.4). release.py writes one static stub per entry in `stubs` at the old root URL: meta refresh + an inline script that maps location.hash through `fragments` (unknown fragments are appended as they are) + a plain link (no JS: page kept, fragment dropped).",
+  "derived_by": "python3 tools/release.py redirects --old-site <school clone at maze-prelaunch>",
+  "source": "school repo um-lrc-hnr241/2026-fall-logan at 4366581 (read only)",
+  "stubs": {
+    "aaron.html": {
+      "to": "archive/members/aaron.html",
+      "fragments": {
+        "build-1": "archive/members/aaron.html#build-1",
+        "build-2": "archive/team.html#build-2",
+        "build-3": "archive/members/aaron.html#build-3",
+        "build-4": "archive/members/aaron.html#build-4",
+        "build-5": "archive/members/aaron.html#build-5",
+        "build-6": "archive/team.html#build-6",
+        "build-7": "archive/members/aaron.html#build-7",
+        "build-8": "archive/members/aaron.html#build-8",
+        "builds-heading": "archive/members/aaron.html#builds",
+        "journal-heading": "archive/members/aaron.html#journal",
+        "main": "archive/members/aaron.html#main"
+      }
+    },
+    "cornerstone.html": {
+      "to": "archive/cornerstone.html",
+      "fragments": {
+        "bib": "archive/cornerstone.html#bib",
+        "bib-count": "archive/cornerstone.html#bib",
+        "bib-heading": "archive/cornerstone.html#bib",
+        "bib-list": "archive/cornerstone.html#bib",
+        "bib-none": "archive/cornerstone.html#bib",
+        "bib-q": "archive/cornerstone.html#bib",
+        "main": "archive/cornerstone.html#main",
+        "map": "archive/cornerstone.html#units",
+        "map-heading": "archive/cornerstone.html#units",
+        "map-list": "archive/cornerstone.html#units",
+        "map-sec": "archive/cornerstone.html#units",
+        "panel": "archive/cornerstone.html#units",
+        "unit-augustine": "archive/cornerstone.html#unit-augustine",
+        "unit-dennett": "archive/cornerstone.html#unit-dennett",
+        "unit-descartes": "archive/cornerstone.html#unit-descartes",
+        "unit-elias": "archive/cornerstone.html#unit-elias",
+        "unit-gell": "archive/cornerstone.html#unit-gell",
+        "unit-hegel": "archive/cornerstone.html#unit-hegel",
+        "unit-jaynes": "archive/cornerstone.html#unit-jaynes",
+        "unit-larmore": "archive/cornerstone.html#unit-larmore",
+        "unit-milton": "archive/cornerstone.html#unit-milton",
+        "unit-plutarch": "archive/cornerstone.html#unit-plutarch",
+        "unit-scarry": "archive/cornerstone.html#unit-scarry",
+        "unit-time": "archive/cornerstone.html#unit-time"
+      }
+    },
+    "dreams.html": {
+      "to": "archive/dreams.html",
+      "fragments": {
+        "d1-heading": "archive/dreams.html#dream-1",
+        "d2-heading": "archive/dreams.html#dream-2",
+        "dream-1": "archive/dreams.html#dream-1",
+        "dream-2": "archive/dreams.html#dream-2",
+        "dream-3": "archive/dreams.html",
+        "main": "archive/dreams.html#main"
+      }
+    },
+    "ian.html": {
+      "to": "archive/members/ian.html",
+      "fragments": {
+        "build-1": "archive/members/ian.html#build-1",
+        "build-2": "archive/team.html#build-2",
+        "build-3": "archive/members/ian.html#build-3",
+        "build-4": "archive/members/ian.html#build-4",
+        "build-5": "archive/members/ian.html#build-5",
+        "build-6": "archive/team.html#build-6",
+        "build-7": "archive/members/ian.html#build-7",
+        "build-8": "archive/members/ian.html#build-8",
+        "builds-heading": "archive/members/ian.html#builds",
+        "journal-heading": "archive/members/ian.html#journal",
+        "main": "archive/members/ian.html#main"
+      }
+    },
+    "jonah.html": {
+      "to": "archive/members/jonah.html",
+      "fragments": {
+        "build-1": "archive/members/jonah.html#build-1",
+        "build-2": "archive/team.html#build-2",
+        "build-3": "archive/members/jonah.html#build-3",
+        "build-4": "archive/members/jonah.html#build-4",
+        "build-5": "archive/members/jonah.html#build-5",
+        "build-6": "archive/team.html#build-6",
+        "build-7": "archive/members/jonah.html#build-7",
+        "build-8": "archive/members/jonah.html#build-8",
+        "builds-heading": "archive/members/jonah.html#builds",
+        "illustration-heading": "archive/members/jonah.html#illustration",
+        "journal-heading": "archive/members/jonah.html#journal",
+        "main": "archive/members/jonah.html#main"
+      }
+    },
+    "kaylee.html": {
+      "to": "archive/members/kaylee.html",
+      "fragments": {
+        "build-1": "archive/members/kaylee.html#build-1",
+        "build-2": "archive/team.html#build-2",
+        "build-3": "archive/members/kaylee.html#build-3",
+        "build-4": "archive/members/kaylee.html#build-4",
+        "build-5": "archive/members/kaylee.html#build-5",
+        "build-6": "archive/team.html#build-6",
+        "build-7": "archive/members/kaylee.html#build-7",
+        "build-8": "archive/members/kaylee.html#build-8",
+        "builds-heading": "archive/members/kaylee.html#builds",
+        "illustration-heading": "archive/members/kaylee.html#illustration",
+        "journal-heading": "archive/members/kaylee.html#journal",
+        "main": "archive/members/kaylee.html#main"
+      }
+    },
+    "neve.html": {
+      "to": "archive/members/neve.html",
+      "fragments": {
+        "build-1": "archive/members/neve.html#build-1",
+        "build-2": "archive/team.html#build-2",
+        "build-3": "archive/members/neve.html#build-3",
+        "build-4": "archive/members/neve.html#build-4",
+        "build-5": "archive/members/neve.html#build-5",
+        "build-6": "archive/team.html#build-6",
+        "build-7": "archive/members/neve.html#build-7",
+        "build-8": "archive/members/neve.html#build-8",
+        "builds-heading": "archive/members/neve.html#builds",
+        "illustration-heading": "archive/members/neve.html#illustration",
+        "journal-heading": "archive/members/neve.html#journal",
+        "main": "archive/members/neve.html#main"
+      }
+    },
+    "noah.html": {
+      "to": "archive/members/noah.html",
+      "fragments": {
+        "build-1": "archive/members/noah.html#build-1",
+        "build-2": "archive/team.html#build-2",
+        "build-3": "archive/members/noah.html#build-3",
+        "build-4": "archive/members/noah.html#build-4",
+        "build-5": "archive/members/noah.html#build-5",
+        "build-6": "archive/team.html#build-6",
+        "build-7": "archive/members/noah.html#build-7",
+        "build-8": "archive/members/noah.html#build-8",
+        "builds-heading": "archive/members/noah.html#builds",
+        "journal-heading": "archive/members/noah.html#journal",
+        "main": "archive/members/noah.html#main"
+      }
+    },
+    "team.html": {
+      "to": "archive/team.html",
+      "fragments": {
+        "b2-heading": "archive/team.html#build-2",
+        "b6-heading": "archive/team.html#build-6",
+        "build-2": "archive/team.html#build-2",
+        "build-6": "archive/team.html#build-6",
+        "main": "archive/team.html#main"
+      }
+    }
+  },
+  "not_stubbed": {
+    "index.html": {
+      "why": "the 3D landing page replaces the old home page at the same URL, so it gets no stub",
+      "fragments": {
+        "maze": "archive/index.html#papers",
+        "paths": "archive/index.html#members"
+      }
+    }
+  }
+}

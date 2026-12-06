@@ -1,0 +1,411 @@
+{
+ "v": 1,
+ "id": "elsie",
+ "name": "Elsie",
+ "status": "draft",
+ "thinker": "gell",
+ "overhead": "So instead of our hosts going insane, they are being used for industrial espionage.",
+ "overheadSrc": "S1E6 The Adversary",
+ "farewell": "Bye. If something in the lab hums, don't touch it.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "elsie.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A woman with a headlamp pushed up in her hair looks up from an open host, a tablet in one hand."
+    },
+    {
+     "kind": "say",
+     "who": "Elsie",
+     "text": "Oh, hi. Don't mind the mess. I'm mid-debug and there's a wrist in my lap.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What are you doing?",
+     "to": "doing",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is that a person?",
+     "to": "person",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "elsie.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "doing": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Elsie",
+     "text": "Chasing glitches. A host says something odd or twitches wrong, and I find out why. It's usually a bug. Sometimes it's weirder.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Weirder how?",
+     "to": "weird",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is that a person?",
+     "to": "person",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "who": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Elsie",
+     "text": "Elsie. I do behavior. Think mechanic, but for how someone reacts when you say hello.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What are you doing?",
+     "to": "doing",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do they feel real to you?",
+     "to": "person",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "person": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Elsie",
+     "text": "Ha. I know it's a machine. I opened it. And still I say sorry when I bump its arm. Everybody does.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Why do you think that is?",
+     "to": "why",
+     "open": null,
+     "thinker": "gell",
+     "set": []
+    },
+    {
+     "text": "That's a bit silly.",
+     "to": "silly",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "why": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Elsie",
+     "text": "Someone made it to look back at us. A made thing carries its maker's intent around, so we treat it like it has its own. Like a doll.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "So it's the makers talking?",
+     "to": "makers",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Does that bother you?",
+     "to": "silly",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "makers": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Elsie",
+     "text": "Kind of. Their choices, frozen in a shape that moves. I read those choices like handwriting.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Can you read yours?",
+     "to": "silly",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Neat.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Aaron wrote about identity as a tree with one trunk.",
+     "to": "end",
+     "open": "host-aaron",
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "silly": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Elsie",
+     "text": "Probably. I still do it. Leave a tool in the wrong drawer and I'll feel guilty.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Fair.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Weirder how?",
+     "to": "weird",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "weird": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Elsie",
+     "text": "Like a line nobody wrote. Those I keep in a notebook. Don't tell anyone.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Your secret's safe.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What are you doing?",
+     "to": "doing",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Elsie",
+     "text": "Hey, you again. Seen anything that blinks wrong?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Not yet.",
+     "to": "doing",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Everything blinks wrong.",
+     "to": "why",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is that a person?",
+     "to": "person",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Elsie",
+     "text": "I keep saying sorry to the arm. Don't judge.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What are you doing?",
+     "to": "doing",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is that a person?",
+     "to": "person",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

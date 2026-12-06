@@ -1,0 +1,404 @@
+{
+ "v": 1,
+ "id": "lawrence",
+ "name": "Lawrence",
+ "status": "approved",
+ "thinker": "plato",
+ "overhead": "See, now that's why I never learned to read.",
+ "overheadSrc": "S1E4 Dissonance Theory",
+ "farewell": "Go on, then. Heads or tails, it's all the same road.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "lawrence.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A man in a faded green coat sits on a crate, flipping a coin without looking at it."
+    },
+    {
+     "kind": "say",
+     "who": "Lawrence",
+     "text": "You read? Good for you. Me, I never learned. Saves me being fooled by what's written.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is not reading really an advantage?",
+     "to": "read",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Where does this road go?",
+     "to": "road",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Can I buy a coin from you?",
+     "to": "coin",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "lawrence.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "read": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Lawrence",
+     "text": "Most folks only know what they're shown. Paper, pictures, a story somebody tells them. Me, I only trust what's in front of me.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Maybe you only see shadows anyway.",
+     "to": "plato",
+     "open": null,
+     "thinker": "plato",
+     "set": []
+    },
+    {
+     "text": "Then why write anything down?",
+     "to": "why",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "plato": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Lawrence",
+     "text": "Shadows? Like folks chained in a cave, swearing the shapes on the wall are real? I can't read, so I trust my eyes. Same mistake, maybe.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "How would you know?",
+     "to": "talk",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "So trust nothing?",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "talk": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Lawrence",
+     "text": "I wouldn't. Unless somebody dragged me out into the sun. It'd hurt my eyes first. Then I'd see the thing that threw the shadow.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Fair point.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "And going back in?",
+     "to": "shadows",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "shadows": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Lawrence",
+     "text": "Ha. Then I'm a man in a cave telling you about the weather outside. Don't take my word for it. Go look.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "I will.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "why": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Lawrence",
+     "text": "So folks who weren't there can still find out. I'll give it that. Doesn't mean they'll understand it.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Like a map.",
+     "to": "shadows",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Fair.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "road": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Lawrence",
+     "text": "Out past the crossing. It goes where the money does. I just sit where it passes.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Anything worth reading out there?",
+     "to": "read",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Thanks.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "coin": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Lawrence",
+     "text": "This one? It's not for sale. Everything else is. Funny how a man gets attached to what he can't spend.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What does it say on it?",
+     "to": "read",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Fair.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Lawrence",
+     "text": "Heads again. Told you.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "About reading again.",
+     "to": "read",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Where's the road go?",
+     "to": "road",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Can I buy a coin from you?",
+     "to": "coin",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Lawrence",
+     "text": "Same crate, same coin. I'm the one thing around here that stays put.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is not reading really an advantage?",
+     "to": "read",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Where does this road go?",
+     "to": "road",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Can I buy a coin from you?",
+     "to": "coin",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

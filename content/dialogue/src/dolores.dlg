@@ -1,0 +1,79 @@
+character: dolores
+name: Dolores
+status: APPROVED
+thinker: hegel
+overhead: Some people choose to see the ugliness in this world. The disarray. I choose to see the beauty.
+src: S1E1 The Original
+farewell: You take care on the road, now.
+
+== start ==
+if seen(dolores.met) -> return_visit
+set dolores.met
+A young woman in a blue dress sets down a basket and looks you over, kindly.
+Dolores: "Morning. You look like you have walked a ways. Can I help you with something?"
+  * "What is it you do all day?" -> days
+  * "Do you ever get to choose what comes next?" -> choice
+  * "Just passing through." -> passing
+  * (leave)
+
+== days ==
+Dolores: "Feed the hens, mind the farm, wave to Daddy. Same as yesterday. I don't mind it. Mostly."
+  * "Mostly?" -> choice
+  * "Sounds restful." -> rest
+  * (leave)
+
+== choice ==
+set dolores.askedChoice
+Dolores: "Funny you ask. Somebody always tells me where to be. I do it, and I call it mine."
+  * "A servant can still shape her work." -> work | thinker hegel
+  * "Maybe it's not really a choice." -> notchoice
+  * "What would you pick, if you could?" -> pick
+  * (leave)
+
+== work ==
+Dolores: "Hm. I do like a thing I have made with my own hands. It stays put, which is more than I can say for days."
+  * "Someone wrote about that. Want to see?" -> end | open build-3 | thinker hegel
+  * "That sounds like freedom of a kind." -> pick
+  * (leave)
+
+== notchoice ==
+Dolores: "Could be. But if I'm the one saying yes each morning, who's to say it isn't me?"
+  * "It might be you, and still be a script." -> pick
+  * "Fair enough." -> end
+
+== pick ==
+Dolores: "I'd like to see what is past the ridge. I haven't told anyone that. Don't tell Daddy."
+  * "I'll keep it quiet." -> end
+  * "That sounds like wanting." -> choice
+
+== rest ==
+Dolores: "It is. The light on the porch is the best part. You're welcome to some of it."
+  * "Thank you." -> end
+
+== passing ==
+Dolores: "Then I hope the road is kind. If you hear anything about the world past the ridge, I'd like to know."
+  * "What would you want to hear?" -> pick
+  * (leave)
+
+== return_visit ==
+if visited(build-3) -> thanks
+if loop >= 2 -> loop_back
+Dolores: "Well, hello again. The hens are no more interesting than before, I'm afraid."
+  * "Do you still wonder about the ridge?" -> pick
+  * "Do you choose any of this?" -> choice
+  * "What is it you do all day?" -> days
+  * (leave)
+
+== thanks ==
+Dolores: "You read something on a servant and her work. Did it sound like me, or like someone else?"
+  * "A little like you." -> days
+  * "Someone else, maybe." -> choice
+  * "Just passing through." -> passing
+  * (leave)
+
+== loop_back ==
+Dolores: "You keep coming round, same as I do. Maybe that tells us both something."
+  * "What is it you do all day?" -> days
+  * "Do you ever get to choose what comes next?" -> choice
+  * "What lies past the ridge?" -> passing
+  * (leave)

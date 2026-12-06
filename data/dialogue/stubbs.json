@@ -1,0 +1,351 @@
+{
+ "v": 1,
+ "id": "stubbs",
+ "name": "Ashley Stubbs",
+ "status": "draft",
+ "thinker": "montaigne",
+ "overhead": "Let's give them something to shoot at.",
+ "overheadSrc": "S1E4 Dissonance Theory",
+ "farewell": "Keep your badge visible and your head down.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "stubbs.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A man in a dark security jacket checks a tablet at the edge of the street, an earpiece in one ear."
+    },
+    {
+     "kind": "say",
+     "who": "Stubbs",
+     "text": "Staff only past this line. Unless you're lost, in which case I've got a minute.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What does park security do?",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you trust the hosts?",
+     "to": "hosts",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Are you ever sure of anything?",
+     "to": "sure",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "stubbs.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "job": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Stubbs",
+     "text": "Keep the guests safe and the hosts on script. Mostly the first. The second is the lab's headache.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Does it go well?",
+     "to": "sure",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Sounds tough.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "hosts": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Stubbs",
+     "text": "I know what's inside them. I've seen the specs. Then one of them looks at me a certain way and I forget I know.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "So what do you know?",
+     "to": "sure",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "That sounds tiring.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "sure": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Stubbs",
+     "text": "Not much. Ten years in this job and I've been wrong about people more than I've been right. Myself included.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "You've changed your mind a lot?",
+     "to": "change",
+     "open": null,
+     "thinker": "montaigne",
+     "set": []
+    },
+    {
+     "text": "Fair.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "change": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Stubbs",
+     "text": "Every year. I used to think I'd settled into who I am. Turns out I just stopped checking for a while.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Does that bother you?",
+     "to": "bother",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Everybody does that.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "bother": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Stubbs",
+     "text": "Less than it should. The man I was last spring would've written me up for saying it. Can't say he was right either.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Then who's in charge?",
+     "to": "sure",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "I'll leave you to it.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Stubbs",
+     "text": "Still here? Lost, or curious?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Still unsure about everything?",
+     "to": "sure",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "How are the hosts today?",
+     "to": "hosts",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What does park security do?",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Stubbs",
+     "text": "Same shift, same tablet. I'd say I was the same man, but that's not been my experience.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What does park security do?",
+     "to": "job",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you trust the hosts?",
+     "to": "hosts",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Are you ever sure of anything?",
+     "to": "sure",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

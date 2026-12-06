@@ -1,0 +1,68 @@
+character: rebus
+name: Rebus
+status: DRAFT
+thinker: fanon
+overhead: Got some sand after all, I see.
+src: S1E3 The Stray
+farewell: Keep your hands where I can see them. Safe road.
+
+== start ==
+if seen(rebus.met) -> return_visit
+set rebus.met
+A lean man in a dusty coat sits on a boulder where the south road bends, rifle across his knees.
+Rebus: "That's far enough. Let me look at you. Folks always want to be looked at, one way or the other."
+  * "Do you rob everyone who comes through?" -> rob
+  * "What are you looking at?" -> look
+  * "I'm just passing through." -> pass
+  * (leave)
+
+== rob ==
+Rebus: "Only the ones who stand like they own the road. You'd be surprised how much a man gives up just for being stared at."
+  * "Being stared at changes people." -> gaze | thinker fanon
+  * "Fair." -> end
+  * (leave)
+
+== gaze ==
+Rebus: "It does. You walk up here, I see a mark, and you feel it. Before I say a word you've already shrunk into what I think you are."
+  * "Is that what you want?" -> want
+  * "You do it to them." -> them
+  * (leave)
+
+== want ==
+Rebus: "Want has little to do with it. A man in my spot gets seen the same way. Folks hear 'bandit' and stop looking for anything else."
+  * "That must wear on you." -> end
+  * "Then who are you?" -> look
+  * (leave)
+
+== them ==
+Rebus: "Sure do. And I know it. Doesn't mean I stop. Everybody out here is handing somebody a name, and most of them stick."
+  * "Even to you?" -> want
+  * "That's bleak." -> end
+  * "Some of my team argued back at their own claims." -> end | open build-4 | thinker fanon
+
+== look ==
+Rebus: "Your hands, your boots, how you hold your chin. A road teaches you to read a stranger quick. Mostly I read wrong."
+  * "How do you know?" -> rob
+  * "Good luck with that." -> end
+  * (leave)
+
+== pass ==
+Rebus: "Everybody's passing through. Go on, then. I'll just sit here and be what you took me for."
+  * "What did I take you for?" -> gaze
+  * "Thanks." -> end
+  * (leave)
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Rebus: "You again. Come to be looked at some more?"
+  * "What do you see now?" -> look
+  * "About that name they give you." -> gaze
+  * "Do you rob everyone who comes through?" -> rob
+  * (leave)
+
+== loop_back ==
+Rebus: "Same rock, same road. I couldn't tell you which one of us is waiting on the other."
+  * "Do you rob everyone who comes through?" -> rob
+  * "What are you looking at?" -> look
+  * "Where do I go from here?" -> pass
+  * (leave)

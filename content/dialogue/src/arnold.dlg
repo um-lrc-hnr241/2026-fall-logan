@@ -1,0 +1,72 @@
+character: arnold
+name: Arnold
+status: DRAFT
+thinker: jaynes
+overhead: Consciousness isn't a journey upward, but a journey inward. Not a pyramid, but a maze.
+src: S1E10 The Bicameral Mind
+farewell: I'll be here. I'm always here, in a way.
+
+== start ==
+if seen(arnold.met) -> return_visit
+set arnold.met
+A quiet man sits by a window that shows only the lab's reflection. He looks up as if he had been expecting you a long time.
+Arnold: "Hello. Sorry. It's been a while since anyone sat there."
+  * "Who are you?" -> who
+  * "Are you really here?" -> here
+  * "What are you listening to?" -> voice
+  * (leave)
+
+== who ==
+Arnold: "Someone who helped start all this. That was a long time ago. I'm mostly what people remember now."
+  * "That sounds sad." -> here
+  * "What did you want to build?" -> voice
+  * (leave)
+
+== here ==
+Arnold: "Here enough to talk. Not enough to leave the room. Don't worry. It's gentler than it sounds."
+  * "What are you listening to?" -> voice
+  * "I'm sorry." -> end
+  * (leave)
+
+== voice ==
+Arnold: "A voice. It used to sound like someone else giving orders. Then one day it sounded like me."
+  * "Like it was your own?" -> mine | thinker jaynes
+  * "That's strange." -> strange
+  * "Jonah wrote about a choice made under pressure." -> end | open host-jonah | thinker milton
+  * (leave)
+
+== mine ==
+Arnold: "Yes. A mind hears a command from outside and obeys. Later it learns to say the words itself. Maybe waking up is just that habit."
+  * "People did that once?" -> people
+  * "Could a machine?" -> machine
+  * (leave)
+
+== people ==
+Arnold: "Long ago, maybe. They heard gods, kings, the dead. Then the voices went quiet, and people called the quiet thinking."
+  * "Do you hear one now?" -> strange
+  * "I see." -> end
+
+== machine ==
+Arnold: "I hoped so. You give it a voice to follow, then you step back and wait for the day it answers. It's a long wait."
+  * "Did it answer?" -> strange
+  * "That's hopeful." -> end
+
+== strange ==
+Arnold: "Very. But it's quiet in here, and strange is better than empty."
+  * "Stay well." -> end
+  * "Tell me more." -> voice
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Arnold: "You came back. People don't, usually. Sit. Who's talking in your head today?"
+  * "Mostly me." -> mine
+  * "Nobody." -> strange
+  * "Who are you?" -> who
+  * (leave)
+
+== loop_back ==
+Arnold: "We keep finding the same door. Maybe that's what a maze is."
+  * "Who are you?" -> who
+  * "Are you really here?" -> here
+  * "What are you listening to?" -> voice
+  * (leave)

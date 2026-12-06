@@ -1,0 +1,64 @@
+character: armistice
+name: Armistice
+status: DRAFT
+thinker: gita
+overhead: Go to hell.
+src: S1E9 The Well-Tempered Clavier
+farewell: Good day.
+
+== start ==
+if seen(armistice.met) -> return_visit
+set armistice.met
+A woman with pale hair and a dark red stripe down one arm stands at Hector's shoulder and looks at you for a moment.
+Armistice: "Hector says be polite. So: good day."
+  * "Do you always do what Hector says?" -> duty
+  * "Where's your horse?" -> horse
+  * "Where did you get that tattoo?" -> ink
+  * (leave)
+
+== duty ==
+Armistice: "A role is a role. You act. You don't count the winnings."
+  * "Is that freedom, or a rope?" -> rope | thinker gita
+  * "I'd rather choose the role myself." -> choice
+  * (leave)
+
+== rope ==
+Armistice: "Both. An old text I know says do the work in front of you, and let go of what it earns you. Hard to do. Easy to say."
+  * "What's the work in front of you?" -> work
+  * "That sounds lonely." -> end
+  * (leave)
+
+== work ==
+Armistice: "Ride. Watch his back. Keep my mouth shut when it helps. I'm good at all three."
+  * "Is that enough?" -> duty
+  * "Good for you." -> end
+
+== choice ==
+Armistice: "So would I, some days. But somebody picked mine before I got here. I can still do it well. That part's mine."
+  * "That's fair." -> rope
+  * "Is it, though?" -> end
+
+== horse ==
+Armistice: "Tied up out back. She's patient. Better company than most. Don't stand behind her."
+  * "Noted." -> end
+  * "Do you do everything in order?" -> duty
+
+== ink ==
+Armistice: "It came with the job. I stopped asking where a long time ago."
+  * "Did you want it?" -> duty
+  * "Fair." -> end
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Armistice: "Told you. Hector says be polite."
+  * "Still doing the job?" -> duty
+  * "How's the horse?" -> horse
+  * "Where did you get that tattoo?" -> ink
+  * (leave)
+
+== loop_back ==
+Armistice: "Same road again. Doesn't matter. The work's the same either way."
+  * "Do you always do what Hector says?" -> duty
+  * "Where's your horse?" -> horse
+  * "Where did you get that tattoo?" -> ink
+  * (leave)

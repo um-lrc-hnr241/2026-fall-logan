@@ -1,0 +1,71 @@
+character: lawrence
+name: Lawrence
+status: APPROVED
+thinker: plato
+overhead: See, now that's why I never learned to read.
+src: S1E4 Dissonance Theory
+farewell: Go on, then. Heads or tails, it's all the same road.
+
+== start ==
+if seen(lawrence.met) -> return_visit
+set lawrence.met
+A man in a faded green coat sits on a crate, flipping a coin without looking at it.
+Lawrence: "You read? Good for you. Me, I never learned. Saves me being fooled by what's written."
+  * "Is not reading really an advantage?" -> read
+  * "Where does this road go?" -> road
+  * "Can I buy a coin from you?" -> coin
+  * (leave)
+
+== read ==
+Lawrence: "Most folks only know what they're shown. Paper, pictures, a story somebody tells them. Me, I only trust what's in front of me."
+  * "Maybe you only see shadows anyway." -> plato | thinker plato
+  * "Then why write anything down?" -> why
+  * (leave)
+
+== plato ==
+Lawrence: "Shadows? Like folks chained in a cave, swearing the shapes on the wall are real? I can't read, so I trust my eyes. Same mistake, maybe."
+  * "How would you know?" -> talk
+  * "So trust nothing?" -> end
+  * (leave)
+
+== talk ==
+Lawrence: "I wouldn't. Unless somebody dragged me out into the sun. It'd hurt my eyes first. Then I'd see the thing that threw the shadow."
+  * "Fair point." -> end
+  * "And going back in?" -> shadows
+
+== shadows ==
+Lawrence: "Ha. Then I'm a man in a cave telling you about the weather outside. Don't take my word for it. Go look."
+  * "I will." -> end
+  * (leave)
+
+== why ==
+Lawrence: "So folks who weren't there can still find out. I'll give it that. Doesn't mean they'll understand it."
+  * "Like a map." -> shadows
+  * "Fair." -> end
+
+== road ==
+Lawrence: "Out past the crossing. It goes where the money does. I just sit where it passes."
+  * "Anything worth reading out there?" -> read
+  * "Thanks." -> end
+  * (leave)
+
+== coin ==
+Lawrence: "This one? It's not for sale. Everything else is. Funny how a man gets attached to what he can't spend."
+  * "What does it say on it?" -> read
+  * "Fair." -> end
+  * (leave)
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Lawrence: "Heads again. Told you."
+  * "About reading again." -> read
+  * "Where's the road go?" -> road
+  * "Can I buy a coin from you?" -> coin
+  * (leave)
+
+== loop_back ==
+Lawrence: "Same crate, same coin. I'm the one thing around here that stays put."
+  * "Is not reading really an advantage?" -> read
+  * "Where does this road go?" -> road
+  * "Can I buy a coin from you?" -> coin
+  * (leave)

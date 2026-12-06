@@ -1,174 +1,345 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Logan — The Maze</title>
-  <meta name="description" content="Team Logan's HP 241 portfolio: a maze of eight builds, from the outer ring to the center.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="maze.css">
-  <link rel="stylesheet" href="paths.css">
-  <link rel="stylesheet" href="dreams.css">
-  <link rel="stylesheet" href="fx.css?v=12">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logan</title>
+<!-- gate.js: classic script, first, no defer. Routes phones / no-WebGL / low-memory machines to archive/ -->
+<script src="js/perf/gate.js?v=3a5b1403"></script>
+<!-- boot guard (BUG-3): inline classic script, so it cannot 404 or go stale apart from this page. A Pages deploy can leave
+     a cached index.html whose ?v= modules are old while data/town.json is new (boot throws at 30%), or a module can 404 (the
+     graph never runs). On a hard failure (main.js boot-failed, a module script error, a module SyntaxError) or no progress
+     for 20 s before main.js starts / 60 s after, reload ONCE with ?_b=<time> (a URL no cache holds); if that fails too, say
+     so and open the archive. Off in test mode (the test flag) and when gate.js is already leaving for the archive. -->
+<script id="boot-guard">
+(function (w, d) {
+  var q = new URLSearchParams(w.location.search), KEY = "logan3d.bootRetry", root = d.documentElement;
+  if (q.get("test") === "1" || (w.LOGAN_CAPS && w.LOGAN_CAPS.route)) return;
+  function ss(op, v) { try { return op === "get" ? w.sessionStorage.getItem(KEY) : op === "set" ? w.sessionStorage.setItem(KEY, v) : w.sessionStorage.removeItem(KEY); } catch (e) { return null; } }
+  var t = +ss("get"), retried = q.has("_b") || (t > 0 && Date.now() - t < 600000), done = false, last = Date.now(), seen = "";
+  function bump() { last = Date.now(); }
+  try { new PerformanceObserver(function (l) { if (l.getEntries().length) bump(); }).observe({ type: "resource", buffered: true }); } catch (e) { /* old browser: --p still counts */ }
+  function fail(why) {
+    if (done || root.classList.contains("ready")) return;
+    done = true;
+    if (!retried) {
+      ss("set", String(Date.now()));
+      q.set("_b", String(Date.now()));
+      w.location.replace(w.location.pathname + "?" + q.toString() + w.location.hash);
+      return;
+    }
+    ss("del");
+    root.classList.add("boot-failed");
+    var bar = d.getElementById("bar"), f = d.getElementById("fail");
+    if (bar) bar.style.display = "none";
+    if (f) {
+      f.setAttribute("role", "alert");
+      f.style.cssText = "max-width:34rem;margin:0;padding:.7rem .9rem;background:rgba(11,16,32,.92);border:1px solid #ffd98a;border-radius:6px;line-height:1.4";
+      f.innerHTML = "The town could not load (the site may be updating). Opening the archive in a few seconds. " +
+        '<a href="archive/index.html?why=boot">Open the archive now</a>';
+    }
+    w.LOGAN_BOOT_FAIL = why;
+    setTimeout(function () { w.location.replace("archive/index.html?why=boot"); }, 6000);
+  }
+  w.addEventListener("error", function (e) {
+    var el = e.target;
+    if (el && el.tagName === "SCRIPT" && el.type === "module") return fail("module-load");
+    var err = e.error, msg = String(e.message || "");
+    if ((err && err.name === "SyntaxError") || /SyntaxError/.test(msg)) fail("module-syntax");
+  }, true);
+  var iv;
+  function booted() { // booted: forget the retry and drop _b from the address bar
+    if (done) return;
+    clearInterval(iv); done = true; ss("del");
+    if (q.has("_b")) { q.delete("_b"); var s = q.toString(); try { w.history.replaceState(w.history.state, "", w.location.pathname + (s ? "?" + s : "") + w.location.hash); } catch (e) { /* ignore */ } }
+  }
+  // Clean up the moment main.js adds "ready" (a microtask), not on the next 250 ms tick: the post-ready work (lazy modules,
+  // chunk builds) can starve timers for a while, leaving ?_b= in the bar and the retry marker set.
+  try { new MutationObserver(function () { if (root.classList.contains("ready")) booted(); }).observe(root, { attributes: true, attributeFilter: ["class"] }); } catch (e) { /* the interval still does it */ }
+  iv = setInterval(function () {
+    if (done) return clearInterval(iv);
+    if (root.classList.contains("ready")) return booted();
+    if (root.classList.contains("boot-failed")) return fail("boot");
+    var p = d.getElementById("progress"), cur = p ? p.style.getPropertyValue("--p") : "";
+    if (cur !== seen) { seen = cur; bump(); }
+    if (d.hidden) bump(); // background tabs load slowly; never count that as a stall
+    if (Date.now() - last > (seen ? 60000 : 20000)) fail("stall");
+  }, 250);
+})(window, document);
+</script>
+<!-- importmap:start written by tools/stamp.py; do not edit by hand -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.js?v=104f5614",
+    "three/addons/utils/BufferGeometryUtils.js": "./vendor/three/addons/utils/BufferGeometryUtils.js?v=7bda2a8b",
+    "three/addons/": "./vendor/three/addons/",
+    "./js/app.js": "./js/app.js?v=d8b92c41",
+    "./js/bus.js": "./js/bus.js?v=d606beda",
+    "./js/controls/collide.js": "./js/controls/collide.js?v=b4caa689",
+    "./js/controls/controller.js": "./js/controls/controller.js?v=2d210443",
+    "./js/controls/index.js": "./js/controls/index.js?v=cd6b1d27",
+    "./js/controls/input.js": "./js/controls/input.js?v=a2f4e92d",
+    "./js/controls/jump.js": "./js/controls/jump.js?v=69e0c1e8",
+    "./js/controls/marker.js": "./js/controls/marker.js?v=cf31da55",
+    "./js/controls/path.js": "./js/controls/path.js?v=93446815",
+    "./js/controls/pointer.js": "./js/controls/pointer.js?v=feb23a0f",
+    "./js/data.js": "./js/data.js?v=e351ca0c",
+    "./js/dialogue/index.js": "./js/dialogue/index.js?v=f951aecd",
+    "./js/dialogue/panel.js": "./js/dialogue/panel.js?v=9660abcf",
+    "./js/dialogue/runtime.js": "./js/dialogue/runtime.js?v=424d3577",
+    "./js/dialogue/store.js": "./js/dialogue/store.js?v=517643ca",
+    "./js/dialogue/talkable.js": "./js/dialogue/talkable.js?v=09a79ba7",
+    "./js/hooks.js": "./js/hooks.js?v=98f63d5b",
+    "./js/interact/landmarks.js": "./js/interact/landmarks.js?v=1a26f401",
+    "./js/interact/pick.js": "./js/interact/pick.js?v=def36579",
+    "./js/interact/places.js": "./js/interact/places.js?v=eabccdae",
+    "./js/interact/prompt.js": "./js/interact/prompt.js?v=2ada40ff",
+    "./js/interact/reader.js": "./js/interact/reader.js?v=b612e981",
+    "./js/interact/strings.js": "./js/interact/strings.js?v=7c43c403",
+    "./js/interact/threshold.js": "./js/interact/threshold.js?v=dfcef590",
+    "./js/interact/visited.js": "./js/interact/visited.js?v=8607f425",
+    "./js/main.js": "./js/main.js?v=272c3e75",
+    "./js/map/diorama.js": "./js/map/diorama.js?v=74f5f0da",
+    "./js/map/flight.js": "./js/map/flight.js?v=ff3c2c43",
+    "./js/map/markers.js": "./js/map/markers.js?v=272897ca",
+    "./js/map/panel.js": "./js/map/panel.js?v=e5c74566",
+    "./js/map/people.js": "./js/map/people.js?v=be8250ed",
+    "./js/map/region.js": "./js/map/region.js?v=453e73e6",
+    "./js/map/strings.js": "./js/map/strings.js?v=6dead6a2",
+    "./js/map/table.js": "./js/map/table.js?v=9b113061",
+    "./js/mode.js": "./js/mode.js?v=3ef4253d",
+    "./js/perf/gate.js": "./js/perf/gate.js?v=3a5b1403",
+    "./js/perf/tiers.js": "./js/perf/tiers.js?v=ab75c685",
+    "./js/store.js": "./js/store.js?v=b06fe7f2",
+    "./js/style/crowd-shader.js": "./js/style/crowd-shader.js?v=f55cee31",
+    "./js/style/lighting.js": "./js/style/lighting.js?v=e786c649",
+    "./js/style/materials.js": "./js/style/materials.js?v=c633546d",
+    "./js/style/outline.js": "./js/style/outline.js?v=1ee3c265",
+    "./js/style/signs.js": "./js/style/signs.js?v=1aa70c94",
+    "./js/style/sky.js": "./js/style/sky.js?v=1ed33c1c",
+    "./js/train/controller.js": "./js/train/controller.js?v=98a81de9",
+    "./js/train/halts.js": "./js/train/halts.js?v=57ae2416",
+    "./js/train/index.js": "./js/train/index.js?v=69b6e3c1",
+    "./js/train/ride.js": "./js/train/ride.js?v=559d9b63",
+    "./js/train/route.js": "./js/train/route.js?v=9737e875",
+    "./js/train/station.js": "./js/train/station.js?v=11ed3a99",
+    "./js/train/train.js": "./js/train/train.js?v=2f179126",
+    "./js/ui/card.js": "./js/ui/card.js?v=b516388e",
+    "./js/ui/compass.js": "./js/ui/compass.js?v=b9fa20cb",
+    "./js/ui/entry.js": "./js/ui/entry.js?v=8894a2cb",
+    "./js/ui/help.js": "./js/ui/help.js?v=0c4b2328",
+    "./js/ui/hud.js": "./js/ui/hud.js?v=89974256",
+    "./js/ui/layers.js": "./js/ui/layers.js?v=5bb060d7",
+    "./js/ui/locations.js": "./js/ui/locations.js?v=70361fa0",
+    "./js/ui/nametags.js": "./js/ui/nametags.js?v=5ff2e2a3",
+    "./js/ui/open-classes.js": "./js/ui/open-classes.js?v=a80585f9",
+    "./js/ui/ridehud.js": "./js/ui/ridehud.js?v=83f3d3f7",
+    "./js/ui/sound-dock.js": "./js/ui/sound-dock.js?v=f6a61ef6",
+    "./js/ui/sound.js": "./js/ui/sound.js?v=20195547",
+    "./js/version.js": "./js/version.js?v=36937d26",
+    "./js/world/ambient.js": "./js/world/ambient.js?v=d3d2ee98",
+    "./js/world/biome-data.js": "./js/world/biome-data.js?v=6bd09e9c",
+    "./js/world/biome-kit.js": "./js/world/biome-kit.js?v=d7044d1e",
+    "./js/world/biome.js": "./js/world/biome.js?v=e3b308e5",
+    "./js/world/buildings.js": "./js/world/buildings.js?v=749613d3",
+    "./js/world/chunks.js": "./js/world/chunks.js?v=735c1239",
+    "./js/world/crowd-looks-folk.js": "./js/world/crowd-looks-folk.js?v=2abcb690",
+    "./js/world/crowd-looks-named.js": "./js/world/crowd-looks-named.js?v=5a174e1f",
+    "./js/world/crowd-sim.js": "./js/world/crowd-sim.js?v=518a7509",
+    "./js/world/crowd.js": "./js/world/crowd.js?v=a97dc8a4",
+    "./js/world/height.js": "./js/world/height.js?v=bc61b40d",
+    "./js/world/hosts.js": "./js/world/hosts.js?v=4629f3d3",
+    "./js/world/landmarks/cemetery.js": "./js/world/landmarks/cemetery.js?v=8dafc18f",
+    "./js/world/landmarks/escalante.js": "./js/world/landmarks/escalante.js?v=acb468e7",
+    "./js/world/landmarks/index.js": "./js/world/landmarks/index.js?v=cea1ac4e",
+    "./js/world/landmarks/maze-hill.js": "./js/world/landmarks/maze-hill.js?v=8421559f",
+    "./js/world/landmarks/mesa-plan.js": "./js/world/landmarks/mesa-plan.js?v=46ef098a",
+    "./js/world/landmarks/mesa.js": "./js/world/landmarks/mesa.js?v=4617aa31",
+    "./js/world/landmarks/parts.js": "./js/world/landmarks/parts.js?v=57245d97",
+    "./js/world/landmarks/scenes.js": "./js/world/landmarks/scenes.js?v=c9b6540c",
+    "./js/world/landmarks/wave2-data.js": "./js/world/landmarks/wave2-data.js?v=14d10396",
+    "./js/world/landmarks/wave2.js": "./js/world/landmarks/wave2.js?v=59a4afaa",
+    "./js/world/layout.js": "./js/world/layout.js?v=125befed",
+    "./js/world/merge.js": "./js/world/merge.js?v=dde9d1cd",
+    "./js/world/pools.js": "./js/world/pools.js?v=934ec597",
+    "./js/world/props.js": "./js/world/props.js?v=0c89a428",
+    "./js/world/solids.js": "./js/world/solids.js?v=bd5a5a57",
+    "./js/world/terrain.js": "./js/world/terrain.js?v=7b973689",
+    "./js/world/town.js": "./js/world/town.js?v=136b7d63",
+    "./js/world/trails.js": "./js/world/trails.js?v=8e2c36e3",
+    "./vendor/three/addons/utils/BufferGeometryUtils.js": "./vendor/three/addons/utils/BufferGeometryUtils.js?v=7bda2a8b",
+    "./vendor/three/three.core.js": "./vendor/three/three.core.js?v=613e370f",
+    "./vendor/three/three.module.js": "./vendor/three/three.module.js?v=104f5614"
+  }
+}
+</script>
+<link rel="modulepreload" href="./js/main.js?v=272c3e75">
+<link rel="modulepreload" href="./vendor/three/three.module.js?v=104f5614">
+<link rel="modulepreload" href="./js/bus.js?v=d606beda">
+<link rel="modulepreload" href="./js/store.js?v=b06fe7f2">
+<link rel="modulepreload" href="./js/mode.js?v=3ef4253d">
+<link rel="modulepreload" href="./js/world/layout.js?v=125befed">
+<link rel="modulepreload" href="./js/controls/index.js?v=cd6b1d27">
+<link rel="modulepreload" href="./js/app.js?v=d8b92c41">
+<link rel="modulepreload" href="./js/world/biome-data.js?v=6bd09e9c">
+<link rel="modulepreload" href="./js/hooks.js?v=98f63d5b">
+<link rel="modulepreload" href="./js/perf/tiers.js?v=ab75c685">
+<link rel="modulepreload" href="./vendor/three/three.core.js?v=613e370f">
+<link rel="modulepreload" href="./js/world/height.js?v=bc61b40d">
+<link rel="modulepreload" href="./js/controls/controller.js?v=2d210443">
+<link rel="modulepreload" href="./js/world/town.js?v=136b7d63">
+<link rel="modulepreload" href="./js/interact/places.js?v=eabccdae">
+<link rel="modulepreload" href="./js/map/diorama.js?v=74f5f0da">
+<link rel="modulepreload" href="./js/ui/sound.js?v=20195547">
+<link rel="modulepreload" href="./js/ui/entry.js?v=8894a2cb">
+<link rel="modulepreload" href="./js/ui/hud.js?v=89974256">
+<link rel="modulepreload" href="./js/style/signs.js?v=1aa70c94">
+<link rel="modulepreload" href="./js/controls/input.js?v=a2f4e92d">
+<link rel="modulepreload" href="./js/controls/collide.js?v=b4caa689">
+<link rel="modulepreload" href="./js/controls/jump.js?v=69e0c1e8">
+<link rel="modulepreload" href="./js/controls/pointer.js?v=feb23a0f">
+<link rel="modulepreload" href="./js/controls/path.js?v=93446815">
+<link rel="modulepreload" href="./js/controls/marker.js?v=cf31da55">
+<link rel="modulepreload" href="./js/world/buildings.js?v=749613d3">
+<link rel="modulepreload" href="./js/world/hosts.js?v=4629f3d3">
+<link rel="modulepreload" href="./js/world/props.js?v=0c89a428">
+<link rel="modulepreload" href="./js/world/pools.js?v=934ec597">
+<link rel="modulepreload" href="./js/world/merge.js?v=dde9d1cd">
+<link rel="modulepreload" href="./js/style/outline.js?v=1ee3c265">
+<link rel="modulepreload" href="./js/style/materials.js?v=c633546d">
+<link rel="modulepreload" href="./js/style/lighting.js?v=e786c649">
+<link rel="modulepreload" href="./js/style/sky.js?v=1ed33c1c">
+<link rel="modulepreload" href="./js/world/biome.js?v=e3b308e5">
+<link rel="modulepreload" href="./js/world/crowd.js?v=a97dc8a4">
+<link rel="modulepreload" href="./js/interact/visited.js?v=8607f425">
+<link rel="modulepreload" href="./js/interact/prompt.js?v=2ada40ff">
+<link rel="modulepreload" href="./js/interact/reader.js?v=b612e981">
+<link rel="modulepreload" href="./js/interact/strings.js?v=7c43c403">
+<link rel="modulepreload" href="./js/interact/threshold.js?v=dfcef590">
+<link rel="modulepreload" href="./js/ui/layers.js?v=5bb060d7">
+<link rel="modulepreload" href="./js/map/flight.js?v=ff3c2c43">
+<link rel="modulepreload" href="./js/map/table.js?v=9b113061">
+<link rel="modulepreload" href="./js/map/markers.js?v=272897ca">
+<link rel="modulepreload" href="./js/map/panel.js?v=e5c74566">
+<link rel="modulepreload" href="./js/ui/sound-dock.js?v=f6a61ef6">
+<link rel="modulepreload" href="./vendor/three/addons/utils/BufferGeometryUtils.js?v=7bda2a8b">
+<link rel="modulepreload" href="./js/world/terrain.js?v=7b973689">
+<link rel="modulepreload" href="./js/world/biome-kit.js?v=d7044d1e">
+<link rel="modulepreload" href="./js/world/crowd-sim.js?v=518a7509">
+<link rel="modulepreload" href="./js/world/crowd-looks-folk.js?v=2abcb690">
+<link rel="modulepreload" href="./js/world/crowd-looks-named.js?v=5a174e1f">
+<link rel="modulepreload" href="./js/style/crowd-shader.js?v=f55cee31">
+<link rel="modulepreload" href="./js/interact/pick.js?v=def36579">
+<link rel="modulepreload" href="./js/map/strings.js?v=6dead6a2">
+<link rel="modulepreload" href="./js/ui/nametags.js?v=5ff2e2a3" fetchpriority="low">
+<link rel="modulepreload" href="./js/ui/help.js?v=0c4b2328" fetchpriority="low">
+<link rel="modulepreload" href="./js/interact/landmarks.js?v=1a26f401" fetchpriority="low">
+<link rel="modulepreload" href="./js/world/landmarks/index.js?v=cea1ac4e" fetchpriority="low">
+<link rel="modulepreload" href="./js/world/ambient.js?v=d3d2ee98" fetchpriority="low">
+<link rel="modulepreload" href="./js/train/index.js?v=69b6e3c1" fetchpriority="low">
+<link rel="modulepreload" href="./js/map/region.js?v=453e73e6" fetchpriority="low">
+<link rel="modulepreload" href="./js/dialogue/index.js?v=f951aecd" fetchpriority="low">
+<link rel="modulepreload" href="./js/world/chunks.js?v=735c1239" fetchpriority="low">
+<link rel="modulepreload" href="./js/world/solids.js?v=bd5a5a57" fetchpriority="low">
+<link rel="modulepreload" href="./js/ui/locations.js?v=70361fa0" fetchpriority="low">
+<link rel="modulepreload" href="./js/data.js?v=e351ca0c" fetchpriority="low">
+<link rel="modulepreload" href="./js/world/landmarks/wave2-data.js?v=14d10396" fetchpriority="low">
+<link rel="modulepreload" href="./js/world/landmarks/mesa-plan.js?v=46ef098a" fetchpriority="low">
+<link rel="modulepreload" href="./js/ui/open-classes.js?v=a80585f9" fetchpriority="low">
+<link rel="modulepreload" href="./js/ui/card.js?v=b516388e" fetchpriority="low">
+<link rel="modulepreload" href="./js/ui/compass.js?v=b9fa20cb" fetchpriority="low">
+<link rel="modulepreload" href="./js/world/landmarks/escalante.js?v=acb468e7" fetchpriority="low">
+<link rel="modulepreload" href="./js/world/landmarks/maze-hill.js?v=8421559f" fetchpriority="low">
+<link rel="modulepreload" href="./js/world/landmarks/cemetery.js?v=8dafc18f" fetchpriority="low">
+<link rel="modulepreload" href="./js/world/landmarks/wave2.js?v=59a4afaa" fetchpriority="low">
+<link rel="modulepreload" href="./js/world/landmarks/scenes.js?v=c9b6540c" fetchpriority="low">
+<link rel="modulepreload" href="./js/world/landmarks/mesa.js?v=4617aa31" fetchpriority="low">
+<link rel="modulepreload" href="./js/world/landmarks/parts.js?v=57245d97" fetchpriority="low">
+<link rel="modulepreload" href="./js/world/trails.js?v=8e2c36e3" fetchpriority="low">
+<link rel="modulepreload" href="./js/train/controller.js?v=98a81de9" fetchpriority="low">
+<link rel="modulepreload" href="./js/train/train.js?v=2f179126" fetchpriority="low">
+<link rel="modulepreload" href="./js/train/route.js?v=9737e875" fetchpriority="low">
+<link rel="modulepreload" href="./js/train/ride.js?v=559d9b63" fetchpriority="low">
+<link rel="modulepreload" href="./js/train/halts.js?v=57ae2416" fetchpriority="low">
+<link rel="modulepreload" href="./js/ui/ridehud.js?v=83f3d3f7" fetchpriority="low">
+<link rel="modulepreload" href="./js/train/station.js?v=11ed3a99" fetchpriority="low">
+<link rel="modulepreload" href="./js/map/people.js?v=be8250ed" fetchpriority="low">
+<link rel="modulepreload" href="./js/dialogue/runtime.js?v=424d3577" fetchpriority="low">
+<link rel="modulepreload" href="./js/dialogue/store.js?v=517643ca" fetchpriority="low">
+<link rel="modulepreload" href="./js/dialogue/panel.js?v=9660abcf" fetchpriority="low">
+<link rel="modulepreload" href="./js/dialogue/talkable.js?v=09a79ba7" fetchpriority="low">
+<!-- importmap:end -->
+<style>
+  :root { --p: 0%; color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #0b1020; color: #e8e4d8; font-family: Georgia, "Times New Roman", serif; }
+  #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  /* static landing: title + Skip, visible with no JS at all */
+  #landing { position: fixed; left: 0; right: 0; top: 0; padding: 1.25rem 1.5rem; display: flex; align-items: baseline; gap: 1.5rem; flex-wrap: wrap; pointer-events: none; }
+  /* wordmark on its own opaque dark plate (same family as #skip): cream on navy is >= 4.5:1 over any scene, day or night,
+     and the cream moon never shows through or tints it (glitch issue 6) */
+  #landing h1 { margin: 0; font-size: 1.6rem; letter-spacing: .18em; font-weight: 600; text-transform: uppercase; color: #f5ead2; background: rgba(11,16,32,1); padding: .1rem .6rem .1rem .75rem; border-radius: 4px; box-shadow: 0 0 0 4px #0b1020, 0 0 16px 8px rgba(11,16,32,.55); }
+  /* the reader owns the whole viewport: its bar sits at the very top, the strip is hidden (display:none also drops the Skip link from the tab order) */
+  html[data-reader-open] #landing { display: none; }
+  #skip { pointer-events: auto; color: #ffd98a; font-size: 1rem; padding: .35rem .6rem; border: 1px solid #ffd98a; border-radius: 4px; background: rgba(11,16,32,.75); text-decoration: none; position: relative; z-index: 100; }
+  #skip:hover, #skip:focus-visible { background: #ffd98a; color: #0b1020; outline: 2px solid #fff; outline-offset: 2px; }
+  /* CSS progress bar: indeterminate with no JS, determinate once main.js sets --p */
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.1); z-index: 50; }
+  #progress { height: 100%; width: var(--p); background: #ffd98a; transition: width .25s ease; }
+  html:not(.js-on) #progress { width: 30%; animation: sweep 1.6s ease-in-out infinite alternate; }
+  @keyframes sweep { from { margin-left: 0; } to { margin-left: 70%; } }
+  html.ready #bar { opacity: 0; transition: opacity .6s ease .3s; }
+  @media (prefers-reduced-motion: reduce) { html:not(.js-on) #progress { animation: none; } #progress { transition: none; } }
+  #fail { display: none; position: fixed; left: 1.5rem; bottom: 1.5rem; }
+  html.boot-failed #fail { display: block; }
+  #fail a { color: #ffd98a; }
+  /* M map (WP11): Places panel, place card, "You are here" label. Warm paper on the daytime diorama. */
+  #map { position: fixed; inset: 0; pointer-events: none; z-index: 40; font-family: Georgia, "Times New Roman", serif; color: #3a2216; }
+  #map[hidden], #map [hidden] { display: none !important; }
+  #map-panel { pointer-events: auto; position: absolute; left: 1rem; top: 5.2rem; width: 14.5rem; max-height: calc(100% - 9rem); overflow: auto; box-sizing: border-box;
+    padding: .7rem .8rem .8rem; background: rgba(245,234,210,.94); border: 1px solid #7a1f1a; border-radius: 6px; box-shadow: 0 10px 28px -14px rgba(58,34,22,.6); }
+  #map-panel .map-head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+  #map-heading { margin: 0; font-size: .82rem; letter-spacing: .22em; text-transform: uppercase; color: #7a1f1a; }
+  #map-heading:focus { outline: none; } #map-heading:focus-visible { outline: 2px solid #7a1f1a; outline-offset: 3px; }
+  #map-list { list-style: none; margin: .5rem 0 .6rem; padding: 0; }
+  #map-list li + li { margin-top: 2px; }
+  #map-panel button { font: inherit; color: inherit; cursor: pointer; }
+  #map-list button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: .4rem; text-align: left; padding: .28rem .45rem;
+    font-size: .88rem; background: transparent; border: 1px solid transparent; border-radius: 4px; }
+  #map-list button:hover, #map-list button[aria-current="true"] { background: #ead9b6; border-color: #c49456; }
+  #map-list button[data-status="coming"] { color: #6a5040; font-style: italic; }
+  #map-list .map-tick { flex: none; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: #7a1f1a; padding: .05rem .35rem; border-radius: 3px; }
+  #map-panel button:focus-visible, #map-card button:focus-visible { outline: 2px solid #7a1f1a; outline-offset: 2px; }
+  .map-toggle { font-size: .75rem !important; padding: .1rem .4rem; background: transparent; border: 1px solid #c49456; border-radius: 3px; }
+  .map-back { width: 100%; padding: .45rem .6rem; font-weight: 600 !important; color: #f5ead2 !important; background: #7a1f1a; border: 0; border-radius: 4px; }
+  .map-back:hover { background: #8f2a22; }
+  .map-hint { margin: .5rem 0 0; font-size: .74rem; font-style: italic; color: #6a5040; }
+  #map-card { pointer-events: auto; position: absolute; width: 15rem; box-sizing: border-box; padding: .75rem .9rem .8rem; background: #f5ead2; border: 2px solid #7a1f1a;
+    border-radius: 6px; box-shadow: 0 14px 30px -12px rgba(58,34,22,.65); }
+  #map-card h3 { margin: 0 1.4rem 0 0; font-size: 1.05rem; color: #7a1f1a; }
+  #map-card p { margin: .25rem 0 0; font-size: .85rem; }
+  #map-card .map-card-detail { font-style: italic; color: #5a4030; }
+  #map-card .map-card-state { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #7a1f1a; }
+  #map-card .map-card-acts { display: flex; gap: .5rem; margin-top: .7rem; flex-wrap: wrap; }
+  #map-card .map-card-acts button { font: 600 .9rem Georgia, "Times New Roman", serif; padding: .38rem .8rem; border-radius: 4px; cursor: pointer; border: 1px solid #7a1f1a; background: #fff8ea; color: #7a1f1a; }
+  #map-card .map-card-acts button[data-act="read"] { background: #7a1f1a; color: #f5ead2; }
+  .map-card-x { position: absolute; top: .3rem; right: .35rem; width: 1.6rem; height: 1.6rem; font: 1.1rem/1 Georgia, serif; color: #7a1f1a; background: transparent; border: 0; cursor: pointer; }
+  #map-here { position: absolute; left: 0; top: 0; padding: .15rem .45rem; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+    color: #f5ead2; background: #7a1f1a; border-radius: 3px; pointer-events: none; }
+  @media (max-width: 700px), (max-height: 520px) { #skip { display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; } #map-panel button, #map-card button { min-height: 40px; } #landing { padding: .75rem 1rem; gap: .75rem; } #landing h1 { font-size: 1.2rem; letter-spacing: .1em; } #skip { font-size: .85rem; padding: .35rem .5rem; } }
+  @media (max-width: 700px) { #map-panel { top: auto; bottom: 4.4rem; width: calc(100% - 2rem); max-height: 40%; } }
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="top">
-    <div class="wrap top-in">
-      <a class="brand" href="index.html">TEAM LOGAN</a>
-      <nav aria-label="Main"><ul><li><a href="index.html#maze" aria-current="page">The Maze</a></li><li><a href="index.html#paths">Paths</a></li><li><a href="team.html">Rings</a></li><li><a href="dreams.html">Dreams</a></li><li><a href="cornerstone.html">Cornerstone</a></li></ul></nav>
-    </div>
-  </header>
-  <main id="main">
-    <section class="hero">
-      <div class="wrap hero-in">
-        <div>
-          <p class="eyebrow">HP 241 · Philosophy of Mind through Westworld · Fall 2026</p>
-          <h1>TEAM LOGAN</h1>
-          <p class="epi">“Consciousness isn’t a journey upward, but a journey inward.”</p>
-          <p class="epi-by">Robert Ford · Westworld, “The Bicameral Mind”</p>
-          <p class="team-intro">In Westworld, Arnold built the maze as a path inward, and a host reaches the center when she realizes the voice guiding her is her own. We chose the maze because this class has worked the same way for us. Each ring is one of our eight Builds, and each one takes us a little further into Hegel’s question of how a consciousness becomes a self. We haven’t reached the center yet, but our Builds keep pointing toward the same idea, that nobody gets there alone. Hegel’s servant needs the master and his work, and Dolores needs Arnold’s maze.</p>
-        </div>
-        <figure class="plate">
-          <img src="images/deepdream.jpg" width="1150" height="521" alt="DeepDream version of Michelangelo’s Creation of Adam, the figures overgrown with swirling green, pink and red patterns.">
-          <figcaption>Dream I · The Creation, through DeepDream</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="maze-sec" id="maze" aria-labelledby="maze-heading">
-      <div class="wrap">
-        <p class="eyebrow">The Maze</p>
-        <h2 id="maze-heading">Eight builds. One way in.</h2>
-        <p class="lede">Each ring is a build. Walk the lamp inward through the gaps in the walls, or click a ring to see where we are. The rings fill in as the semester moves toward the center.</p>
-        <div class="maze-grid">
-        <div class="maze-wrap">
-        <svg viewBox="0 0 400 400" class="maze-svg" id="maze-svg" tabindex="0" role="application" aria-label="The maze. Build 1 is the outer ring, Build 8 is the center. Use the arrow keys or W A S D to walk the lamp around a ring and through the gaps in the walls.">
-        <circle class="ring" data-ring="1" cx="200" cy="200" r="190" fill="#efe3c8" tabindex="0" role="button" aria-label="Ring 1: Build 1"/>
-        <circle class="ring" data-ring="2" cx="200" cy="200" r="169" fill="#cfb48a" tabindex="0" role="button" aria-label="Ring 2: Build 2"/>
-        <circle class="ring" data-ring="3" cx="200" cy="200" r="148" fill="#b07a3e" tabindex="0" role="button" aria-label="Ring 3: Build 3"/>
-        <circle class="ring" data-ring="4" cx="200" cy="200" r="127" fill="#7d5a3c" tabindex="0" role="button" aria-label="Ring 4: Build 4"/>
-        <circle class="ring" data-ring="5" cx="200" cy="200" r="106" fill="#5a3f2c" tabindex="0" role="button" aria-label="Ring 5: Build 5"/>
-        <circle class="ring" data-ring="6" cx="200" cy="200" r="85" fill="#3e2c1f" tabindex="0" role="button" aria-label="Ring 6: Build 6"/>
-        <circle class="ring" data-ring="7" cx="200" cy="200" r="64" fill="#271c14" tabindex="0" role="button" aria-label="Ring 7: Build 7"/>
-        <circle class="ring" data-ring="8" cx="200" cy="200" r="34" fill="#140d08" tabindex="0" role="button" aria-label="Ring 8: Build 8"/>
-        <path d="M34.1,167.8 A169,169 0 1 1 38.4,249.4" class="wall"/>
-        <line x1="368.8" y1="191.2" x2="389.7" y2="190.1" class="wall"/>
-        <path d="M325.5,121.6 A148,148 0 1 1 274.0,71.8" class="wall"/>
-        <line x1="97.2" y1="306.5" x2="82.6" y2="321.6" class="wall"/>
-        <path d="M167.1,322.7 A127,127 0 1 1 228.6,323.7" class="wall"/>
-        <line x1="298.7" y1="120.1" x2="315.0" y2="106.9" class="wall"/>
-        <path d="M150.2,106.4 A106,106 0 1 1 112.1,140.7" class="wall"/>
-        <line x1="270.9" y1="278.8" x2="285.0" y2="294.4" class="wall"/>
-        <path d="M280.4,227.7 A85,85 0 1 1 284.0,186.7" class="wall"/>
-        <line x1="115.3" y1="192.6" x2="94.4" y2="190.8" class="wall"/>
-        <path d="M141.5,226.0 A64,64 0 1 1 160.6,250.4" class="wall"/>
-        <line x1="250.4" y1="160.6" x2="267.0" y2="147.7" class="wall"/>
-        <path d="M213.3,168.7 A34,34 0 1 1 197.0,166.1" class="wall"/>
-        <line x1="194.7" y1="233.6" x2="190.0" y2="263.2" class="wall"/>
-        <circle cx="200" cy="200" r="190" class="wall"/>
-        <text x="200" y="24.5" text-anchor="middle" class="rn" fill="#140d08">1</text>
-        <text x="200" y="45.5" text-anchor="middle" class="rn" fill="#140d08">2</text>
-        <text x="200" y="66.5" text-anchor="middle" class="rn" fill="#140d08">3</text>
-        <text x="200" y="87.5" text-anchor="middle" class="rn" fill="#efe3c8">4</text>
-        <text x="200" y="108.5" text-anchor="middle" class="rn" fill="#efe3c8">5</text>
-        <text x="200" y="129.5" text-anchor="middle" class="rn" fill="#efe3c8">6</text>
-        <text x="200" y="150.5" text-anchor="middle" class="rn" fill="#efe3c8">7</text>
-        <text x="200" y="206" text-anchor="middle" class="rn rn-center">8</text>
-        </svg>
-        <p class="maze-hint" id="maze-hint">Use the arrow keys to walk the lamp inward</p>
-        <div class="maze-tools"><button type="button" class="maze-reset" id="maze-reset">Reset to the entrance</button><span class="maze-preview" id="maze-preview" hidden></span></div>
-        <div class="sr-only" id="maze-live" role="status" aria-live="polite"></div>
-        </div>
-          <div>
-            <div class="ring-info" aria-live="polite">
-              <span class="rnum" id="ri-num">Ring 2</span>
-              <h3 id="ri-name">Build 2</h3>
-              <p class="kind" id="ri-kind">Team · Recognition</p>
-              <p class="note" id="ri-note">Hegel and Fanon on why consciousness needs another.</p>
-              <div class="ri-row"><span class="badge reached" id="ri-badge">Reached</span><span id="ri-due">Due Sep 25</span><a class="btn" id="ri-link" href="team.html#build-2">Enter this ring</a><button class="btn btn-papers" id="ri-papers" type="button">Read the papers</button></div>
-            </div>
-            <p class="legend"><span class="lg-reached">Reached</span><span class="lg-near">Approaching</span><span class="lg-locked">Not yet reached</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="recog dark" aria-labelledby="recog-heading">
-      <div class="wrap recog-in">
-        <div>
-          <p class="eyebrow">Ring 2 · Recognition · Team Build 2</p>
-          <h2 id="recog-heading">Consciousness needs another.</h2>
-          <blockquote class="pull">Hegel and Fanon reject this and assert that consciousness is relational - it cannot be simply installed like one’s private property.</blockquote>
-          <p data-thinkers="Hegel §187; Hegel §167; Descartes; Fanon">The book Phenomenology of Spirit by Hegel, as well as Fanon’s critique of it, Black Skin, White Masks, examine the master-slave relationship within consciousness’s evolution. Throughout Westworld, the central question the show poses is whether the hosts can become truly conscious. Hegel and Fanon reject this and assert that consciousness is relational - it cannot be simply installed like one's private property. Hegel states that it’s "solely by staking one's life that freedom is won" (Section 187). The park shuts this down completely. The hosts die constantly but risk nothing, reset, and are barred from harming guests. Take Teddy, for example, who dies over and over in the same gunfight narratives, only to wake up the next “day” with no recollection of it. This then also raises questions about what freedom truly is. Fanon proposes that freedom handed down by a master leaves the former slave restrictively free. So, what does acquiring consciousness require? While the hosts appear to possess the Cartesian inner "I", as described by Descartes, Hegel treats their self-identity as "the motionless tautology of 'I am I'" (Section 167), which is the thinnest moment of consciousness, rather than achievement. Fanon explores this further. This tension between an inner “I” versus an earned self-consciousness begs the question of who, if anyone, can grant recognition to the hosts.</p>
-          <a class="more" href="team.html#build-2">Read all of Build 2 →</a>
-        </div>
-        <figure class="plate plate-dark">
-          <img src="images/hegel-consciousness.jpg" width="260" height="604" alt="Engraving-style spiral tower: figures wrestle, labor and sit in chains as the spiral climbs toward a large human head.">
-          <figcaption>Dream II · Hegel’s Representation of Consciousness</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="paths dark" id="paths" aria-labelledby="paths-heading">
-      <div class="wrap">
-        <p class="eyebrow">Paths</p>
-        <h2 id="paths-heading">Six paths through the maze</h2>
-        <p class="narrow">Each of us walks in alone. Every Path holds that person’s builds and their Reveries, the journal entries that carry over from loop to loop.</p>
-        <div class="path-grid">
-        <a class="path-card" data-member="ian" href="ian.html"><span class="host">Ford</span><span class="who">Ian Schwartz</span><span class="go">Walk this path →</span></a>
-        <a class="path-card" data-member="kaylee" href="kaylee.html"><span class="host">Charlotte</span><span class="who">Kaylee Schmid</span><span class="go">Walk this path →</span></a>
-        <a class="path-card" data-member="neve" href="neve.html"><span class="host">Bernard</span><span class="who">Neve Healy</span><span class="go">Walk this path →</span></a>
-        <a class="path-card" data-member="aaron" href="aaron.html"><span class="host">Elsie</span><span class="who">Aaron Mendoza</span><span class="go">Walk this path →</span></a>
-        <a class="path-card" data-member="noah" href="noah.html"><span class="host">The Man in Black</span><span class="who">Noah Lowenthal</span><span class="go">Walk this path →</span></a>
-        <a class="path-card" data-member="jonah" href="jonah.html"><span class="host">Arnold</span><span class="who">Jonah Herman</span><span class="go">Walk this path →</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="ahead dark" aria-labelledby="ahead-heading">
-      <div class="wrap">
-        <p class="eyebrow">Further in</p>
-        <h2 id="ahead-heading">Rings not yet reached</h2>
-        <div class="locks" id="locks" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section class="center dark" aria-labelledby="center-heading">
-      <div class="wrap">
-        <div class="lamp" aria-hidden="true"></div>
-        <p class="eyebrow">Ring 8 · Build 8 · December 18</p>
-        <h2 id="center-heading">The center of the maze</h2>
-        <p class="center-note" id="center-note">Not yet reached.</p>
-      </div>
-    </section>
-    <dialog class="papers-dlg" id="papers-dlg" aria-labelledby="pd-heading">
-      <div class="pd-sheet">
-        <div class="pd-top">
-          <div>
-            <p class="eyebrow" id="pd-eyebrow">Ring</p>
-            <h2 id="pd-heading">The papers</h2>
-          </div>
-          <button class="pd-close" id="pd-close" type="button" aria-label="Close the papers">Close</button>
-        </div>
-        <div class="pd-list" id="pd-list"></div>
-        <p class="pd-missing" id="pd-missing" hidden></p>
-      </div>
-    </dialog>
-  </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <p class="foot-paths">Paths: <a href="ian.html">Ian</a> · <a href="kaylee.html">Kaylee</a> · <a href="neve.html">Neve</a> · <a href="aaron.html">Aaron</a> · <a href="noah.html">Noah</a> · <a href="jonah.html">Jonah</a></p>
-      <p>Team Logan · HP 241: Philosophy of Mind through Westworld · Fall 2026</p>
-    </div>
-  </footer>
-  <script src="rings.js"></script>
-  <script src="maze.js"></script>
-  <script src="papers.js"></script>
-  <script src="papers-panel.js"></script>
-  <script src="fx.js?v=12"></script>
+<canvas id="view" aria-hidden="true"></canvas>
+<header id="landing">
+  <h1>Logan</h1>
+  <a id="skip" data-skip href="archive/index.html">Skip to the archive</a>
+</header>
+<div id="bar" role="presentation"><div id="progress"></div></div>
+<p id="fail"><a href="archive/index.html">Open the archive</a></p>
+<noscript><p style="position:fixed;left:1.5rem;bottom:1.5rem;margin:0"><a style="color:#ffd98a" href="archive/index.html">Open the archive</a></p></noscript>
+<script>document.documentElement.classList.add("js-on");</script>
+<script type="module" src="js/main.js?v=272c3e75"></script>
 </body>
 </html>

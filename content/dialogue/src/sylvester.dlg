@@ -1,0 +1,68 @@
+character: sylvester
+name: Sylvester
+status: DRAFT
+thinker: scarry
+overhead: Talk to her.
+src: S1E7 Trompe L'Oeil
+farewell: Close the door on your way out.
+
+== start ==
+if seen(sylvester.met) -> return_visit
+set sylvester.met
+A technician in grey scrubs looks you over, unimpressed, and does not put down the tool in their hand.
+Sylvester: "Visitors. Wonderful. If you're lost, the exit's that way. If you're not, make it quick."
+  * "What do you do down here?" -> job
+  * "You don't like company much." -> company
+  * "Do the hosts hurt?" -> hurt
+  * (leave)
+
+== job ==
+Sylvester: "I rebuild them. Bodies come in wrecked, I put them back together. It's neater than it sounds and uglier than you'd guess."
+  * "Do they hurt?" -> hurt
+  * "Sounds like a hard job." -> company
+  * (leave)
+
+== company ==
+Sylvester: "Company wants conversation. Conversation wastes my time. I have a very long shift and a very short temper."
+  * "Fair. One question." -> hurt
+  * "I'll go." -> end
+  * (leave)
+
+== hurt ==
+Sylvester: "They cry out. We say it's a routine. But you can't hear someone else's pain, not really. Words don't carry it across."
+  * "Why not?" -> pain | thinker scarry
+  * "Then how do you know it's real?" -> real
+  * (leave)
+
+== pain ==
+Sylvester: "Because when it's your own, there's nothing else in the room. The world shrinks to that one spot. Try describing it and you get nowhere."
+  * "So pain wrecks the world?" -> wreck
+  * "And a host's pain?" -> real
+  * (leave)
+
+== wreck ==
+Sylvester: "Sort of. Everything you built, your plans, your talk, it all goes quiet. Pain is the loudest thing and the hardest to say."
+  * "That's grim." -> real
+  * "Thanks, Sylvester." -> end
+
+== real == 
+Sylvester: "I don't know that it's real. I know I stopped looking away. That's as much as I'm giving you."
+  * "That's honest." -> end
+  * "Tell me about the work." -> job
+  * "Two of my team read Scarry on that." -> end | open build-5 | thinker scarry
+  * (leave)
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Sylvester: "Back. What now?"
+  * "More about pain." -> hurt
+  * "About the job." -> job
+  * "You don't like company much." -> company
+  * (leave)
+
+== loop_back ==
+Sylvester: "We've done this loop. I have wiring to fix. Go."
+  * "What do you do down here?" -> job
+  * "You don't like company much." -> company
+  * "Do the hosts hurt?" -> hurt
+  * (leave)

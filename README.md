@@ -1,45 +1,30 @@
-# Portfolio site template
+# Team Logan: the town (Logan-3D)
+Walkable night-time frontier town portfolio (three.js, static, GitHub Pages). Plans: `../plans/00-MASTER-PLAN.md`. State: `../STATE.md`.
 
-Starter site for HNR 241 group portfolio sites. The group-provisioning
-workflow generates each group's repo from this template and turns on GitHub
-Pages for it; the site-builder agent then edits the files in response to
-`@agent build` comments in the group's planning Doc.
+## WP1 foundation (what is here)
+- `index.html` static title + always-visible `a#skip` (Skip to the archive), noscript link, CSS progress bar, import map (`three`, `three/addons/`).
+- `js/perf/gate.js` (classic script): `window.LOGAN_CAPS`, routes phones / no WebGL2 / software GL / low memory / `?archive=1` to `archive/index.html?why=<reason>`; `?force3d=1` skips every check.
+- `js/main.js` skeleton, `js/app.js` (the master 3.2 init order), `js/mode.js` (mode machine skeleton), `js/bus.js`, `js/store.js`, `js/hooks.js` (`?obs=1`, `?test=1`).
+- Stub modules with the pinned `init*(app)` signatures (replace, do not move): `js/world/town.js` (initWorld, draws gray boxes), `js/controls/index.js`, `js/interact/places.js`, `js/map/diorama.js`, `js/ui/{sound,entry,hud}.js`.
+- `data/town.json` + `js/world/layout.js` (the only adapter) + `tools/validate_town.py`.
+- `vendor/three/` three.js r187 unminified (+ `addons/utils/BufferGeometryUtils.js`), `assets/audio/main-title.mp3`.
 
-- `index.html` — placeholder home page.
-- `styles.css` — one shared stylesheet, linked from every page.
-- `.nojekyll` — tells GitHub Pages to serve the files as-is.
-- `images/`, `videos/` — empty to start. The agent copies files here from the
-  group's Drive Assets folder. (The `.gitkeep` files only exist so Git keeps
-  the empty folders.)
+Checks: `npm test` (contract + unit, node), `python3 tools/validate_town.py`, `python3 -P tests/contract/t11_boot.py` (Playwright: boot, hooks, T11 routing; uses a throwaway archive placeholder).
+Test URLs always add `force3d=1` (SwiftShader is otherwise routed to the archive).
 
-Changes to this template only affect repos generated afterward.
+## Preview push
+The preview (https://joherm96.github.io/team-logan-3d/) is served from a stamped `gh-pages` branch, not from main: Pages
+caches for 10 minutes and unstamped module URLs let a returning browser keep old modules after a push.
+`tools/preview.py` builds it like a release (clean `git archive`, validator, pipeline, `tools/stamp.py`, audit), so every
+own module, script and stylesheet URL carries `?v=<hash8>` and `version.json` records the source commit. Unlike a
+release it keeps the `?test=1` / `?obs=1` hooks for the deploy suite. It never pushes.
 
-## Member journals
+    python3 tools/preview.py build --out /tmp/logan-preview --ref main     # --out must be new or empty
+    heavy python3 -P tests/run.py deploy --root /tmp/logan-preview         # optional local check (opens a browser)
+    python3 tools/preview.py publish --out /tmp/logan-preview              # gh must be joherm96; commits local gh-pages
+    git push origin gh-pages                                               # by hand
 
-Journals are written in `journals/<name>.md` and built into each member page
-with `python3 tools/build_journals.py`. See `journals/README.md` for the steps
-and format.
-
-## The Maze design (Oct 2026)
-
-The site is built as a maze: each ring is a build (Build 1 outside, Build 8 at
-the center), in the "Lamplight" palette.
-
-- `rings.js` — the ring list. When a build is posted, set its `status` to
-  `"reached"` (others: `"near"`, `"locked"`) and give it a `link`. The maze
-  panel and the "Rings not yet reached" tiles update from this one list.
-- `team.html` — "The Rings": team builds (Build 2, Build 6) and the
-  Cornerstone bibliography.
-- `<name>.html` — each member's Path: intro, builds, and Reveries (journals,
-  built from `journals/<name>.md`).
-- Text in `[square brackets]` is a placeholder for the team to write.
-
-## Music
-
-`audio/main-title.mp3` is the Westworld main title (Ramin Djawadi), trimmed to loop.
-`fx.js` plays it on every page: on by default, starting at the visitor's first click or key
-press (browsers block sound before that), and it keeps playing across pages because links
-inside the site swap the page in place instead of reloading. The Mute button is remembered.
-
-Backup: the earlier piano version is tagged `backup-piano-version-2026-11-12`, and a full
-copy of the repo is in `../backups/` on Jonah's Mac (git bundle + original audio).
+One-time Pages setting (source = branch `gh-pages`, folder `/`), by hand:
+`gh api -X PUT repos/joherm96/team-logan-3d/pages -f build_type=legacy -f 'source[branch]=gh-pages' -f 'source[path]=/'`.
+After that, pushes to main no longer change the preview until the three commands above run again.
+Test: `python3 -P -m unittest discover -s tests/pipeline -p test_preview.py`.

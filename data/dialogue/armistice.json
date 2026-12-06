@@ -1,0 +1,360 @@
+{
+ "v": 1,
+ "id": "armistice",
+ "name": "Armistice",
+ "status": "draft",
+ "thinker": "gita",
+ "overhead": "Go to hell.",
+ "overheadSrc": "S1E9 The Well-Tempered Clavier",
+ "farewell": "Good day.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "armistice.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A woman with pale hair and a dark red stripe down one arm stands at Hector's shoulder and looks at you for a moment."
+    },
+    {
+     "kind": "say",
+     "who": "Armistice",
+     "text": "Hector says be polite. So: good day.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you always do what Hector says?",
+     "to": "duty",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Where's your horse?",
+     "to": "horse",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Where did you get that tattoo?",
+     "to": "ink",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "armistice.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "duty": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Armistice",
+     "text": "A role is a role. You act. You don't count the winnings.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is that freedom, or a rope?",
+     "to": "rope",
+     "open": null,
+     "thinker": "gita",
+     "set": []
+    },
+    {
+     "text": "I'd rather choose the role myself.",
+     "to": "choice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "rope": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Armistice",
+     "text": "Both. An old text I know says do the work in front of you, and let go of what it earns you. Hard to do. Easy to say.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What's the work in front of you?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "That sounds lonely.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "work": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Armistice",
+     "text": "Ride. Watch his back. Keep my mouth shut when it helps. I'm good at all three.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is that enough?",
+     "to": "duty",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Good for you.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "choice": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Armistice",
+     "text": "So would I, some days. But somebody picked mine before I got here. I can still do it well. That part's mine.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That's fair.",
+     "to": "rope",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is it, though?",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "horse": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Armistice",
+     "text": "Tied up out back. She's patient. Better company than most. Don't stand behind her.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Noted.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you do everything in order?",
+     "to": "duty",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "ink": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Armistice",
+     "text": "It came with the job. I stopped asking where a long time ago.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Did you want it?",
+     "to": "duty",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Fair.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Armistice",
+     "text": "Told you. Hector says be polite.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Still doing the job?",
+     "to": "duty",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "How's the horse?",
+     "to": "horse",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Where did you get that tattoo?",
+     "to": "ink",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Armistice",
+     "text": "Same road again. Doesn't matter. The work's the same either way.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you always do what Hector says?",
+     "to": "duty",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Where's your horse?",
+     "to": "horse",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Where did you get that tattoo?",
+     "to": "ink",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

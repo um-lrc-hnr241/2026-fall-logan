@@ -1,0 +1,381 @@
+{
+ "v": 1,
+ "id": "bernard",
+ "name": "Bernard",
+ "status": "draft",
+ "thinker": "descartes",
+ "overhead": "It's the human beings who confuse me.",
+ "overheadSrc": "S1E7 Trompe L'Oeil",
+ "farewell": "Careful out there. Check the door twice.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "bernard.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A tidy man in glasses sits at a bench, a half-open host face beside his coffee. He doesn't look up right away."
+    },
+    {
+     "kind": "say",
+     "who": "Bernard",
+     "text": "Sorry. Long shift. Can I help you?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What are you working on?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "You look tired.",
+     "to": "tired",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "bernard.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "work": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Bernard",
+     "text": "Tuning. Small adjustments to how they speak, how they pause. Most of it's patience.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do they know what they are?",
+     "to": "know",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Sounds dull.",
+     "to": "tired",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "who": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Bernard",
+     "text": "Bernard. I run programming. I write the part of them you never see.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you trust what you see?",
+     "to": "know",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What are you working on?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "tired": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Bernard",
+     "text": "A little. When your job is making people feel real, you start to wonder how you'd tell. Funny thing to carry around.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "How would you tell?",
+     "to": "know",
+     "open": null,
+     "thinker": "descartes",
+     "set": []
+    },
+    {
+     "text": "Get some rest.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "know": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Bernard",
+     "text": "You can't, from outside. Anything I see could be staged by someone clever. All I'm sure of is that I'm doubting it. That much is mine.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "And your body?",
+     "to": "body",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "That's thin comfort.",
+     "to": "thin",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Neve wrote about what it feels like to be me.",
+     "to": "end",
+     "open": "host-neve",
+     "thinker": "scarry",
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "body": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Bernard",
+     "text": "A separate question. Mind first, then whatever it's wearing. I try not to look at my hands too long.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Why not?",
+     "to": "thin",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Fair.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "thin": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Bernard",
+     "text": "It is. But it holds. Everything else I take on trust, and I try to be careful whom I trust.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Good advice.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What are you working on?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Bernard",
+     "text": "Oh, hello again. Still doubting anything?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Everything.",
+     "to": "know",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Just you.",
+     "to": "thin",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What are you working on?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Bernard",
+     "text": "Same bench, same coffee. I'm almost sure that's real.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What are you working on?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "You look tired.",
+     "to": "tired",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

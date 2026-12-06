@@ -1,0 +1,67 @@
+character: bernard
+name: Bernard
+status: DRAFT
+thinker: descartes
+overhead: It's the human beings who confuse me.
+src: S1E7 Trompe L'Oeil
+farewell: Careful out there. Check the door twice.
+
+== start ==
+if seen(bernard.met) -> return_visit
+set bernard.met
+A tidy man in glasses sits at a bench, a half-open host face beside his coffee. He doesn't look up right away.
+Bernard: "Sorry. Long shift. Can I help you?"
+  * "What are you working on?" -> work
+  * "Who are you?" -> who
+  * "You look tired." -> tired
+  * (leave)
+
+== work ==
+Bernard: "Tuning. Small adjustments to how they speak, how they pause. Most of it's patience."
+  * "Do they know what they are?" -> know
+  * "Sounds dull." -> tired
+  * (leave)
+
+== who ==
+Bernard: "Bernard. I run programming. I write the part of them you never see."
+  * "Do you trust what you see?" -> know
+  * "What are you working on?" -> work
+  * (leave)
+
+== tired ==
+Bernard: "A little. When your job is making people feel real, you start to wonder how you'd tell. Funny thing to carry around."
+  * "How would you tell?" -> know | thinker descartes
+  * "Get some rest." -> end
+  * (leave)
+
+== know ==
+Bernard: "You can't, from outside. Anything I see could be staged by someone clever. All I'm sure of is that I'm doubting it. That much is mine."
+  * "And your body?" -> body
+  * "That's thin comfort." -> thin
+  * "Neve wrote about what it feels like to be me." -> end | open host-neve | thinker scarry
+  * (leave)
+
+== body ==
+Bernard: "A separate question. Mind first, then whatever it's wearing. I try not to look at my hands too long."
+  * "Why not?" -> thin
+  * "Fair." -> end
+
+== thin == 
+Bernard: "It is. But it holds. Everything else I take on trust, and I try to be careful whom I trust."
+  * "Good advice." -> end
+  * "What are you working on?" -> work
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Bernard: "Oh, hello again. Still doubting anything?"
+  * "Everything." -> know
+  * "Just you." -> thin
+  * "What are you working on?" -> work
+  * (leave)
+
+== loop_back ==
+Bernard: "Same bench, same coffee. I'm almost sure that's real."
+  * "What are you working on?" -> work
+  * "Who are you?" -> who
+  * "You look tired." -> tired
+  * (leave)

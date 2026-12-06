@@ -1,0 +1,456 @@
+{
+ "v": 1,
+ "id": "teddy",
+ "name": "Teddy",
+ "status": "approved",
+ "thinker": "hegel",
+ "overhead": "The maze itself is the sum of a man's life: choices he makes, dreams he hangs on to.",
+ "overheadSrc": "S1E6 The Adversary",
+ "farewell": "Be seeing you, friend.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "teddy.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A tall man in a worn hat touches the brim and lets his horse drink."
+    },
+    {
+     "kind": "say",
+     "who": "Teddy",
+     "text": "Morning, friend. Quiet road today. Do you need directions, or just company?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you work for anyone?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Tell me about a choice you made.",
+     "to": "choice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What is your plan?",
+     "to": "plan",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "teddy.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "work": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Teddy",
+     "text": "I keep an eye out for folks in trouble. Mostly the trouble finds me first. Is that working, or is that serving?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Serving can build a person up.",
+     "to": "serve",
+     "open": null,
+     "thinker": "hegel",
+     "set": []
+    },
+    {
+     "text": "Working for yourself is different.",
+     "to": "self",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "serve": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Teddy",
+     "text": "Huh. I figure a man learns who he is in the doing. The giving orders part never taught me much.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "There's a Build about that.",
+     "to": "end",
+     "open": "build-3",
+     "thinker": "hegel",
+     "set": []
+    },
+    {
+     "text": "What about the one who gives orders?",
+     "to": "master",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "master": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Teddy",
+     "text": "He keeps what he wants and never has to learn what it takes. That seems a thin sort of life.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you ever want to leave it all?",
+     "to": "plan",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Fair.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "self": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Teddy",
+     "text": "Maybe. Though I notice I never had to decide whether to work. Only how.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That's a real question.",
+     "to": "serve",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "choice": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Teddy",
+     "text": "There's an old story about a maze. It says a life is made of the choices a man makes, and what he will not let go.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Was it a good story to hear?",
+     "to": "maze",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What does the center of it look like?",
+     "to": "maze",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "teddy.askedChoice"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "maze": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Teddy",
+     "text": "I don't know. I think a maze isn't for finding the middle. It's for who you turn into on the way.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "I read something close to that.",
+     "to": "end",
+     "open": "build-5",
+     "thinker": "milton",
+     "set": []
+    },
+    {
+     "text": "Maybe the way out is the point.",
+     "to": "plan",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "plan": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Teddy",
+     "text": "Ride out with Dolores someday. Find a place with a porch and a good well. That's the whole plan.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That's a good plan.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is it yours, or one someone gave you?",
+     "to": "choice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "visited",
+     "arg": "build-5",
+     "neg": false,
+     "goto": "thanks"
+    },
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Teddy",
+     "text": "You're back. I was just thinking about that maze again.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Tell me about the maze.",
+     "to": "maze",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you work, or serve?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Tell me about a choice you made.",
+     "to": "choice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "thanks": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Teddy",
+     "text": "You went and read about it. Did it feel more like a plan, or a trap?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Both, a little.",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "A plan.",
+     "to": "choice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What is your plan?",
+     "to": "plan",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Teddy",
+     "text": "Same road, same hat. I keep wondering who decided that.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you work for anyone?",
+     "to": "work",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Tell me about a choice you made.",
+     "to": "choice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What is your plan?",
+     "to": "plan",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

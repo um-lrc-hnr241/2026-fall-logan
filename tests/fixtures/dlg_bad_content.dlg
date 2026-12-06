@@ -1,0 +1,14 @@
+# BAD on purpose: forbidden word, bad status, bad episode, long line
+character: _bad2
+name: Bad Content
+status: FINAL
+thinker: hegel
+overhead: Hello there.
+src: S3E1 Nope
+farewell: Bye.
+
+== start ==
+Bad: "This is an exam question."
+Bad: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  * "a" -> end
+  * "b" -> end

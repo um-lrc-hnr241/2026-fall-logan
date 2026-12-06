@@ -1,0 +1,359 @@
+{
+ "v": 1,
+ "id": "wyatt",
+ "name": "Wyatt",
+ "status": "draft",
+ "thinker": "jaynes",
+ "overhead": "Call me Wyatt.",
+ "overheadSrc": "S2E3 Virt\u00f9 e Fortuna",
+ "farewell": "Go. I will not ask twice.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "wyatt.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A rider in a dusty coat sits his horse at the edge of the town. He does not look at you at first. When he does, it lands hard."
+    },
+    {
+     "kind": "say",
+     "who": "Wyatt",
+     "text": "You shouldn't be walking up on me. Most who do don't walk off.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Are you here to hurt people?",
+     "to": "hurt",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you give the orders?",
+     "to": "orders",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "wyatt.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "who": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Wyatt",
+     "text": "They tell stories about me. Every camp, every saloon. I let them. A story does half my work before I arrive.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you give the orders?",
+     "to": "orders",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is any of it true?",
+     "to": "hurt",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "hurt": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Wyatt",
+     "text": "I do what has to be done. I don't enjoy it and I don't apologize. Ask the ones still standing.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who tells you what to do?",
+     "to": "orders",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "I'll keep my distance.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "orders": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Wyatt",
+     "text": "A voice. Quiet, and sure of itself. I don't argue with it. I just hear it and I move.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "A voice in your head?",
+     "to": "voice",
+     "open": null,
+     "thinker": "jaynes",
+     "set": []
+    },
+    {
+     "text": "That sounds like a god.",
+     "to": "voice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "voice": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Wyatt",
+     "text": "Call it what you like. Men used to hear it and march. Nobody asked where it came from. The asking is what makes men weak.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "And if the voice stops?",
+     "to": "stops",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Maybe asking is the point.",
+     "to": "stops",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "My team wrote about that voice together.",
+     "to": "end",
+     "open": "build-2",
+     "thinker": "jaynes",
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "stops": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Wyatt",
+     "text": "Then I would be a man alone with his own thoughts. I have seen what that does. I would sooner listen.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Understood.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you, really?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Wyatt",
+     "text": "You came back to me. Brave, or foolish. Say what you want.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "The voice.",
+     "to": "orders",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who you are.",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Are you here to hurt people?",
+     "to": "hurt",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Wyatt",
+     "text": "Enough. Talk wears a man thin. Move along.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Are you here to hurt people?",
+     "to": "hurt",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you give the orders?",
+     "to": "orders",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ },
+ "overheadBy": "Wyatt"
+}

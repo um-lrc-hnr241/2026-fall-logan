@@ -1,0 +1,411 @@
+{
+ "v": 1,
+ "id": "arnold",
+ "name": "Arnold",
+ "status": "draft",
+ "thinker": "jaynes",
+ "overhead": "Consciousness isn't a journey upward, but a journey inward. Not a pyramid, but a maze.",
+ "overheadSrc": "S1E10 The Bicameral Mind",
+ "farewell": "I'll be here. I'm always here, in a way.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "arnold.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A quiet man sits by a window that shows only the lab's reflection. He looks up as if he had been expecting you a long time."
+    },
+    {
+     "kind": "say",
+     "who": "Arnold",
+     "text": "Hello. Sorry. It's been a while since anyone sat there.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Are you really here?",
+     "to": "here",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What are you listening to?",
+     "to": "voice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "arnold.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "who": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Arnold",
+     "text": "Someone who helped start all this. That was a long time ago. I'm mostly what people remember now.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That sounds sad.",
+     "to": "here",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What did you want to build?",
+     "to": "voice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "here": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Arnold",
+     "text": "Here enough to talk. Not enough to leave the room. Don't worry. It's gentler than it sounds.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What are you listening to?",
+     "to": "voice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "I'm sorry.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "voice": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Arnold",
+     "text": "A voice. It used to sound like someone else giving orders. Then one day it sounded like me.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Like it was your own?",
+     "to": "mine",
+     "open": null,
+     "thinker": "jaynes",
+     "set": []
+    },
+    {
+     "text": "That's strange.",
+     "to": "strange",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Jonah wrote about a choice made under pressure.",
+     "to": "end",
+     "open": "host-jonah",
+     "thinker": "milton",
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "mine": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Arnold",
+     "text": "Yes. A mind hears a command from outside and obeys. Later it learns to say the words itself. Maybe waking up is just that habit.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "People did that once?",
+     "to": "people",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Could a machine?",
+     "to": "machine",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "people": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Arnold",
+     "text": "Long ago, maybe. They heard gods, kings, the dead. Then the voices went quiet, and people called the quiet thinking.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you hear one now?",
+     "to": "strange",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "I see.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "machine": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Arnold",
+     "text": "I hoped so. You give it a voice to follow, then you step back and wait for the day it answers. It's a long wait.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Did it answer?",
+     "to": "strange",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "That's hopeful.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "strange": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Arnold",
+     "text": "Very. But it's quiet in here, and strange is better than empty.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Stay well.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Tell me more.",
+     "to": "voice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Arnold",
+     "text": "You came back. People don't, usually. Sit. Who's talking in your head today?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Mostly me.",
+     "to": "mine",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Nobody.",
+     "to": "strange",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Arnold",
+     "text": "We keep finding the same door. Maybe that's what a maze is.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who are you?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Are you really here?",
+     "to": "here",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What are you listening to?",
+     "to": "voice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

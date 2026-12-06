@@ -1,0 +1,449 @@
+{
+ "v": 1,
+ "id": "dolores",
+ "name": "Dolores",
+ "status": "approved",
+ "thinker": "hegel",
+ "overhead": "Some people choose to see the ugliness in this world. The disarray. I choose to see the beauty.",
+ "overheadSrc": "S1E1 The Original",
+ "farewell": "You take care on the road, now.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "dolores.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A young woman in a blue dress sets down a basket and looks you over, kindly."
+    },
+    {
+     "kind": "say",
+     "who": "Dolores",
+     "text": "Morning. You look like you have walked a ways. Can I help you with something?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What is it you do all day?",
+     "to": "days",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you ever get to choose what comes next?",
+     "to": "choice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Just passing through.",
+     "to": "passing",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "dolores.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "days": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dolores",
+     "text": "Feed the hens, mind the farm, wave to Daddy. Same as yesterday. I don't mind it. Mostly.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Mostly?",
+     "to": "choice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Sounds restful.",
+     "to": "rest",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "choice": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dolores",
+     "text": "Funny you ask. Somebody always tells me where to be. I do it, and I call it mine.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "A servant can still shape her work.",
+     "to": "work",
+     "open": null,
+     "thinker": "hegel",
+     "set": []
+    },
+    {
+     "text": "Maybe it's not really a choice.",
+     "to": "notchoice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What would you pick, if you could?",
+     "to": "pick",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "dolores.askedChoice"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "work": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dolores",
+     "text": "Hm. I do like a thing I have made with my own hands. It stays put, which is more than I can say for days.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Someone wrote about that. Want to see?",
+     "to": "end",
+     "open": "build-3",
+     "thinker": "hegel",
+     "set": []
+    },
+    {
+     "text": "That sounds like freedom of a kind.",
+     "to": "pick",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "notchoice": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dolores",
+     "text": "Could be. But if I'm the one saying yes each morning, who's to say it isn't me?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "It might be you, and still be a script.",
+     "to": "pick",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Fair enough.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "pick": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dolores",
+     "text": "I'd like to see what is past the ridge. I haven't told anyone that. Don't tell Daddy.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "I'll keep it quiet.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "That sounds like wanting.",
+     "to": "choice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "rest": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dolores",
+     "text": "It is. The light on the porch is the best part. You're welcome to some of it.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Thank you.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "passing": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dolores",
+     "text": "Then I hope the road is kind. If you hear anything about the world past the ridge, I'd like to know.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What would you want to hear?",
+     "to": "pick",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "visited",
+     "arg": "build-3",
+     "neg": false,
+     "goto": "thanks"
+    },
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dolores",
+     "text": "Well, hello again. The hens are no more interesting than before, I'm afraid.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Do you still wonder about the ridge?",
+     "to": "pick",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you choose any of this?",
+     "to": "choice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What is it you do all day?",
+     "to": "days",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "thanks": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dolores",
+     "text": "You read something on a servant and her work. Did it sound like me, or like someone else?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "A little like you.",
+     "to": "days",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Someone else, maybe.",
+     "to": "choice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Just passing through.",
+     "to": "passing",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Dolores",
+     "text": "You keep coming round, same as I do. Maybe that tells us both something.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What is it you do all day?",
+     "to": "days",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Do you ever get to choose what comes next?",
+     "to": "choice",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What lies past the ridge?",
+     "to": "passing",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

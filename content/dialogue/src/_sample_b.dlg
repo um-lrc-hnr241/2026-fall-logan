@@ -1,0 +1,33 @@
+# FIXTURE ONLY: not a real character.
+character: _sample_b
+name: Sample Traveller
+status: REVIEWED
+thinker: milton
+overhead: The road is long and the coin is light.
+src: S1E2 Chestnut
+farewell: Safe roads.
+
+== start ==
+if seen(_sample_b.first) -> return_visit
+set _sample_b.first
+He turns a coin over in his fingers.
+Traveller: "You look like someone with questions."
+  * "What are you carrying?" -> coin
+  * "Do you choose where you go?" -> choice | thinker milton
+  * (leave)
+
+== coin ==
+Traveller: "A coin. It lands the same way when I want it to."
+  * "Then do you choose?" -> choice
+  * (leave)
+
+== choice ==
+set _sample_b.askedChoice
+Traveller: "A fall, a garden, a long road after. People keep saying it was chosen."
+  * "Where did we write about this?" -> end | open build-5 | thinker milton
+  * "Hm." -> end
+
+== return_visit ==
+Traveller: "You again. The coin still has not decided."
+  * "Ask it for me." -> coin
+  * (leave)

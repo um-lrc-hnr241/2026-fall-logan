@@ -1,0 +1,397 @@
+{
+ "v": 1,
+ "id": "william",
+ "name": "William",
+ "status": "approved",
+ "thinker": "larmore",
+ "overhead": "Are you real?",
+ "overheadSrc": "S1E2 Chestnut",
+ "farewell": "Take care. I'm still working it out.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "william.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "narr",
+     "text": "A young man in a spotless white hat adjusts the brim and looks around, a little unsure."
+    },
+    {
+     "kind": "say",
+     "who": "William",
+     "text": "Forgive me. I'm still learning how to be here.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Are you enjoying yourself?",
+     "to": "enjoy",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who do you want to be here?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is that a costume?",
+     "to": "hat",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "william.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "enjoy": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "William",
+     "text": "More than I thought I would. That's what bothers me. I'm not sure it's me enjoying it.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who else would it be?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Just let it be fun.",
+     "to": "fun",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "who": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "William",
+     "text": "At home I know exactly who I am. It's a long list. Here I wonder who's left once the list stops.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "That's the interesting part.",
+     "to": "relate",
+     "open": null,
+     "thinker": "larmore",
+     "set": []
+    },
+    {
+     "text": "It might be a relief.",
+     "to": "relief",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "relate": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "William",
+     "text": "I read once that a self isn't a thing you have. It's a way you stand toward yourself. Some days I like the view.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "And today?",
+     "to": "today",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Which way do you stand?",
+     "to": "today",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "today": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "William",
+     "text": "Curious. A bit ashamed. Mostly curious. I think that counts for something.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "It does.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Be careful.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "relief": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "William",
+     "text": "It is, in a way. Then I wonder if the relief is the real me, or the thing I'm hiding behind.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Maybe neither.",
+     "to": "relate",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Hm.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "fun": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "William",
+     "text": "You're right. I'll try. Though I keep catching myself watching myself have it.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Everyone does.",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Try harder.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "hat": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "William",
+     "text": "The white hat? Everyone says it makes me look honest. I'm hoping it's contagious.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Is it?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Suits you.",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [
+    {
+     "if": "loop",
+     "n": 2,
+     "neg": false,
+     "goto": "loop_back"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "William",
+     "text": "Back again. I might actually be getting the hang of it.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who are you now?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Still enjoying it?",
+     "to": "enjoy",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is that a costume?",
+     "to": "hat",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "loop_back": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "William",
+     "text": "Funny. The more times I walk this street, the less sure I am of the man doing the walking.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Are you enjoying yourself?",
+     "to": "enjoy",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who do you want to be here?",
+     "to": "who",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Is that a costume?",
+     "to": "hat",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

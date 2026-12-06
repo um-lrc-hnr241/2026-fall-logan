@@ -1,0 +1,66 @@
+character: theresa
+name: Theresa
+status: DRAFT
+thinker: elias
+overhead: No more second chances.
+src: S1E4 Dissonance Theory
+farewell: Keep it professional out there.
+
+== start ==
+if seen(theresa.met) -> return_visit
+set theresa.met
+A woman in a sharp jacket stands at the head of the lab floor, a tablet held like a ledger. She gives you a measured nod.
+Theresa: "Good morning. You're not on my list, which means you're either lost or important."
+  * "Just looking around." -> looking
+  * "Who runs this floor?" -> runs
+  * "You seem stern." -> stern
+  * (leave)
+
+== looking == 
+Theresa: "Then look carefully. Everything here is watched, and everyone is watching each other. It keeps us honest."
+  * "That sounds tense." -> stern
+  * "Who runs this floor?" -> runs
+  * (leave)
+
+== runs ==
+Theresa: "I do operations and quality. If it breaks, it lands on my desk. If it works, nobody mentions it."
+  * "Thankless." -> stern
+  * "How do you manage it?" -> manners
+  * (leave)
+
+== stern ==
+Theresa: "Stern is a tool. Raise your voice and you've lost. Keep it level, and a room leans toward you."
+  * "Is that all it takes?" -> manners | thinker elias
+  * "I'd rather be warm." -> warm
+  * (leave)
+
+== manners ==
+Theresa: "Nearly. Who bows first, who speaks last, who gets the corner chair. Half of power is a seating chart. The rest is never showing you want it."
+  * "Isn't that exhausting?" -> warm
+  * "Do you enjoy it?" -> enjoy
+  * (leave)
+
+== warm ==
+Theresa: "Be warm on your own time. Here, restraint gets things done."
+  * "Understood." -> end
+  * "Do you enjoy it?" -> enjoy
+
+== enjoy ==
+Theresa: "Some days. It's a game, but the stakes are real. I just don't let it show."
+  * "Good luck." -> end
+  * "Who runs this floor?" -> runs
+
+== return_visit ==
+if loop >= 2 -> loop_back
+Theresa: "Back so soon. Still not on my list, but I'll allow it."
+  * "How's the floor?" -> runs
+  * "Teach me the rules." -> manners
+  * "Can I look around the floor?" -> looking
+  * (leave)
+
+== loop_back ==
+Theresa: "We've covered this. Posture, patience, and a good seating chart."
+  * "Can I look around the floor?" -> looking
+  * "Who runs this floor?" -> runs
+  * "You seem stern." -> stern
+  * (leave)

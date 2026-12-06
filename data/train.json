@@ -1,0 +1,21 @@
+{
+ "stops": [
+  {"id":"forlorn","label":"Fort Forlorn Hope Halt","x":550,"z":-549},
+  {"id":"mudas","label":"Las Mudas Halt","x":278,"z":-362},
+  {"id":"sweetwater","label":"Sweetwater","x":63.5,"z":60,"platform":{"x":[55.5,59.6],"z":[42,78]}},
+  {"id":"pariah","label":"Pariah Halt","x":413,"z":305},
+  {"id":"endline","label":"End of the Line","x":620,"z":400},
+  {"id":"escalante","label":"Escalante Halt","x":-380,"z":-380}
+ ],
+ "legs": [
+  {"a":"forlorn","b":"mudas","pts":[[550,-549],[420,-470],[278,-362]]},
+  {"a":"mudas","b":"sweetwater","pts":[[278,-362],[200,-290],[90,-150],[63.5,-40],[63.5,60]]},
+  {"a":"sweetwater","b":"pariah","pts":[[63.5,60],[63.5,130],[75,187],[107,236],[154,266],[213,280],[310,291],[413,305]]},
+  {"a":"pariah","b":"endline","pts":[[413,305],[520,345],[620,400]]},
+  {"a":"sweetwater","b":"escalante","pts":[[63.5,60],[63.5,-60],[0,-130],[-100,-160],[-200,-190],[-290,-260],[-380,-380]]}
+ ],
+ "call": {"promptRadius":1.5,"dwell":60,"leave":40},
+ "far": {"passEvery":240,"passFar":150,"passNear":40,"speed":20},
+ "cues": {"captionRange":150},
+ "ride": {"mps":30,"minT":10,"maxT":20,"hold":1.5,"seatSide":1.2,"seatY":1.5,"limit":880}
+}
