@@ -1,9 +1,11 @@
 /* Team Logan archive. Pages work with JavaScript off; this file only adds the town embed contract.
  *
  * Embed contract (master plan conv. 13 / 3.2):
- *   - embed = "?embed=1" in the URL, or the page is inside a frame (window.top !== window).
- *   - in embed: <html class="embed"> hides the header, footer and sound dock (archive.css),
- *     Escape is forwarded to the parent with postMessage('logan:esc'),
+ *   - READER = "?embed=1" in the URL (the town reader always opens the archive that way).
+ *   - EMBED = READER or the page is inside a frame (window.top !== window): <html class="embed"> hides the
+ *     header, footer and sound dock (archive.css) and no audio is ever loaded or played.
+ *   - a page that is only framed (e.g. a gallery iframe) keeps plain links: "Back to the town" navigates to index.html.
+ *   - in READER: Escape is forwarded to the parent with postMessage('logan:esc'),
  *     "Back to the town" posts 'logan:close' to the parent instead of navigating,
  *     every internal link keeps embed=1 and navigates with location.replace (no frame history entries),
  *     and no audio is ever loaded or played.
@@ -12,9 +14,10 @@
 (function () {
   'use strict';
 
-  var EMBED = false;
+  var READER = /(?:^|[?&])embed=1(?:&|$)/.test(location.search);
+  var EMBED = READER;
   try {
-    EMBED = /(?:^|[?&])embed=1(?:&|$)/.test(location.search) || window.top !== window;
+    EMBED = EMBED || window.top !== window;
   } catch (e) { EMBED = true; } // cross-origin top: certainly framed
   if (EMBED) document.documentElement.classList.add('embed');
 
@@ -63,7 +66,7 @@
 
   function init() {
     memberDetails();
-    if (!EMBED) return;
+    if (!READER) return;
     // keep embed=1 on every internal link so state survives navigation even before a click is handled
     var links = document.querySelectorAll('a[href]');
     for (var i = 0; i < links.length; i++) {

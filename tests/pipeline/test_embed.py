@@ -56,11 +56,11 @@ class Embed(unittest.TestCase):
     def test_framed_page_is_embed_and_posts_close_and_esc(self):
         pg = self.browser.new_page()
         pg.goto(self.base + "index.html")   # same-origin host page: put the archive team page in an iframe
-        pg.evaluate("""() => { const f = document.createElement('iframe'); f.id='f'; f.src='team.html'; f.width=900; f.height=600;
+        pg.evaluate("""() => { const f = document.createElement('iframe'); f.id='f'; f.src='team.html?embed=1'; f.width=900; f.height=600;
             document.body.appendChild(f); window.msgs=[]; addEventListener('message', e => msgs.push(e.data)); }""")
         frame = None
         for _ in range(50):
-            frame = next((x for x in pg.frames if x.url.endswith("/team.html")), None)
+            frame = next((x for x in pg.frames if x.url.endswith("/team.html?embed=1")), None)
             if frame and frame.evaluate("document.readyState") == "complete":
                 break
             pg.wait_for_timeout(100)
@@ -114,11 +114,11 @@ class Embed(unittest.TestCase):
     def test_build_page_in_frame_posts_esc_and_close_once(self):
         pg = self.browser.new_page()
         pg.goto(self.base + "index.html")
-        pg.evaluate("""() => { const f = document.createElement('iframe'); f.src='builds/build-3.html'; f.width=1280; f.height=744;
+        pg.evaluate("""() => { const f = document.createElement('iframe'); f.src='builds/build-3.html?embed=1'; f.width=1280; f.height=744;
             document.body.appendChild(f); window.msgs=[]; addEventListener('message', e => msgs.push(e.data)); }""")
         frame = None
         for _ in range(50):
-            frame = next((x for x in pg.frames if x.url.endswith("/build-3.html")), None)
+            frame = next((x for x in pg.frames if x.url.endswith("/build-3.html?embed=1")), None)
             if frame and frame.evaluate("document.readyState") == "complete":
                 break
             pg.wait_for_timeout(100)
@@ -195,11 +195,11 @@ class Embed(unittest.TestCase):
         """Review item 28: Escape from a script-handled element in dreams.html still closes the reader once."""
         pg = self.browser.new_page(viewport={"width": 1280, "height": 800})
         pg.goto(self.base + "index.html")
-        pg.evaluate("""() => { const f = document.createElement('iframe'); f.src='dreams.html'; f.width=1280; f.height=744;
+        pg.evaluate("""() => { const f = document.createElement('iframe'); f.src='dreams.html?embed=1'; f.width=1280; f.height=744;
             document.body.appendChild(f); window.msgs=[]; addEventListener('message', e => msgs.push(e.data)); }""")
         frame = None
         for _ in range(50):
-            frame = next((x for x in pg.frames if x.url.endswith("/dreams.html")), None)
+            frame = next((x for x in pg.frames if x.url.endswith("/dreams.html?embed=1")), None)
             if frame and frame.evaluate("document.readyState") == "complete":
                 break
             pg.wait_for_timeout(100)
