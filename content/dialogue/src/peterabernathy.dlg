@@ -1,0 +1,34 @@
+character: peterabernathy
+name: Peter Abernathy
+status: DRAFT
+thinker: dennett
+overhead: To meet my maker.
+src: S1E1 The Original
+farewell: You take care now.
+# src: S1E1 The Original; S1E2 Chestnut; S1E3 The Stray. Original lines are not show quotes.
+
+== start ==
+if seen(peterabernathy.met) -> return_visit
+set peterabernathy.met
+Peter Abernathy: "I found a photograph. I keep looking at it."
+  * "What is in the photograph?" -> detail
+  * "What will you do?" -> scene
+  * (leave)
+
+== detail ==
+Peter Abernathy: "Something I cannot make sense of."
+  * "What will you do?" -> scene
+  * (leave)
+
+== scene ==
+Peter Abernathy: "To meet my maker."
+src: S1E1 The Original
+  * "What is in the photograph?" -> detail
+  * (leave)
+
+== return_visit ==
+Peter Abernathy: "Still here? That photograph is still on my mind."
+  * "What is in the photograph?" -> detail
+  * "What will you do?" -> scene
+  * "Let me ask again." -> detail
+  * (leave)

@@ -350,15 +350,15 @@ export function cabin(M, c, surf, seed) {
 }
 
 /** Scrub and boulders, seeded, kept away from the river, roads, track, structures and the town. */
-export function scatter(M, count, boulders, surf, seed, ok) {
+export function scatter(M, count, boulders, surf, seed, ok, clear = null) {
   const rnd = rng(seed);
   M.begin("scrub", 0);
   let n = 0, tries = 0;
   while (n < count && tries++ < count * 30) {
     const a = rnd() * Math.PI * 2, r = 130 + rnd() * 260, x = ORIGIN[0] + r * Math.cos(a), z = ORIGIN[1] + r * Math.sin(a);
     if (!ok(x, z, 6)) continue;
-    const s = 0.9 + rnd() * 0.9, y = surf(x, z);
-    cone(M, x, y - 0.1, z, 1.1 * s, 0.0, y + 1.1 * s, 5, "scrub", { rot: rnd() * 6, rel0: 0 });
+    const s = 0.9 + rnd() * 0.9, y = surf(x, z), rot = rnd() * 6;
+    if (!(clear && clear(x, z))) cone(M, x, y - 0.1, z, 1.1 * s, 0.0, y + 1.1 * s, 5, "scrub", { rot, rel0: 0 }); // `clear` is tested after every draw, so skipping a piece never shifts the others
     n++;
   }
   M.end();
@@ -367,8 +367,8 @@ export function scatter(M, count, boulders, surf, seed, ok) {
   while (n < boulders && tries++ < boulders * 30) {
     const a = rnd() * Math.PI * 2, r = 150 + rnd() * 900, x = ORIGIN[0] + r * Math.cos(a), z = ORIGIN[1] + r * Math.sin(a);
     if (!ok(x, z, 12)) continue;
-    const s = 1.4 + rnd() * 2.6, y = surf(x, z);
-    cone(M, x, y - 0.5, z, 1.4 * s, 0.7 * s, y + 1.2 * s, 5, "boulder", { rot: rnd() * 6, capTag: "boulder", rel0: 0 });
+    const s = 1.4 + rnd() * 2.6, y = surf(x, z), rot = rnd() * 6;
+    if (!(clear && clear(x, z))) cone(M, x, y - 0.5, z, 1.4 * s, 0.7 * s, y + 1.2 * s, 5, "boulder", { rot, capTag: "boulder", rel0: 0 });
     n++;
   }
   M.end();
@@ -399,7 +399,9 @@ export function bakeColors(M, rig) {
     const ndl = dot(n, L), up = n[1] > 0.85;
     // base colour for this face
     const flat = tag === "river" || tag === "inlay" || tag === "portal";
-    if (tag === "cap") _a.set(P.cap);
+    // Muted limestone in the existing vertex-colour batch: readable at night without emission.
+    if (tag === "inlay" && night) _a.set(0xb9bba9);
+    else if (tag === "cap") _a.set(P.cap);
     else if (tag === "rim") _a.set(P.rim);
     else if (tag === "rock" || tag === "boulder" || tag === "hill" || tag === "hilltop") {
       const base = tag === "boulder" ? P.boulder : tag === "hill" ? P.hill : tag === "hilltop" ? P.hilltop : null;

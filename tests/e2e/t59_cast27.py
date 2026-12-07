@@ -117,12 +117,12 @@ def core(c, b, base, outdir):
     pg.screenshot(path=str(Path(outdir) / "t59-arrival-ford.png"))
     nt = {l["id"]: l for l in pg.evaluate("__logan.ext('nametags.state')()")["labels"]}
     c.ok(nt["ford"]["name"] == "Ford" and not nt["ford"]["shown"], f"Ford's card gives way to the Talk prompt ({nt['ford']['shown']})")
-    # a scene figure has no script: no Talk prompt, and the nametag shows name + episode
+    # Dec 6: the five scene figures now have DRAFT scripts (cameo-talks): Talk prompt, card keeps name + episode
     travel(c, pg, "person:peterabernathy", "peterabernathy")
     steps(pg, 8)
     nt = {l["id"]: l for l in pg.evaluate("__logan.ext('nametags.state')()")["labels"]}
-    c.ok(pg.evaluate("__logan.state().promptKind") != "talk", "scene figures have no Talk prompt")
-    c.ok(nt["peterabernathy"]["shown"] and nt["peterabernathy"]["name"] == "Peter Abernathy \u00b7 S1E1", f"Peter's nametag shows with the episode ({nt['peterabernathy']['name']})")
+    c.ok(pg.evaluate("__logan.state().promptKind") == "talk", "Peter Abernathy now has a script: the Talk prompt shows")
+    c.ok(nt["peterabernathy"]["name"] == "Peter Abernathy \u00b7 S1E1", f"Peter's nametag shows with the episode ({nt['peterabernathy']['name']})")
     travel(c, pg, "person:akecheta", "akecheta")
     steps(pg, 8)
     nt = {l["id"]: l for l in pg.evaluate("__logan.ext('nametags.state')()")["labels"]}
@@ -130,7 +130,7 @@ def core(c, b, base, outdir):
     travel(c, pg, "person:majorcraddock", "majorcraddock")
     steps(pg, 8)
     nt = {l["id"]: l for l in pg.evaluate("__logan.ext('nametags.state')()")["labels"]}
-    c.ok(nt["majorcraddock"]["shown"] and nt["majorcraddock"]["season"] == "S2" and nt["majorcraddock"]["name"].endswith("S2E2"), f"Craddock's nametag shows with S2 ({nt['majorcraddock']['name']})")
+    c.ok(nt["majorcraddock"]["season"] == "S2" and nt["majorcraddock"]["name"].endswith("S2E2"), f"Craddock's nametag shows with S2 ({nt['majorcraddock']['name']})")
     c.ok(pg.evaluate("(() => { const e = document.querySelector('.nt-card[data-id=akecheta] .nt-season'); return !!e && e.textContent === 'S2'; })()"), "the S2 tag is in the card")
     c.ok(pg.evaluate("document.querySelector('.nt-card[data-id=ford] .nt-season')") is None, "S1 figures carry no season tag")
     c.ok(not col.problems(), f"no console errors ({col.problems()[:3]})")

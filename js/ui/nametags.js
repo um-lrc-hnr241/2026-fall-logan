@@ -111,9 +111,13 @@ function slabHit(x0, z0, ddx, ddz, hw, hd) {
   return t0 <= t1;
 }
 
-/** Building footprints that block sight: rect colliders at least 1.4 m both ways with no finite `top` below head height. */
+// The Mesa's outer shell: long thin walls (0.4 m) with a glass band, so the 1.4 m rule below would let a name tag draw straight through them
+// when seen from outside. A tag inside the lab is never behind these walls from a viewer inside, and the doorway is a gap between south-w/south-e.
+const MESA_SHELL = new Set(["solid:mesa-north", "solid:mesa-west", "solid:mesa-east", "solid:mesa-south-w", "solid:mesa-south-e"]);
+
+/** Building footprints that block sight: rect colliders at least 1.4 m both ways with no finite `top` below head height, plus the Mesa's outer walls. */
 export function occluderRects(colliders) {
-  return colliders.filter((c) => c.kind === "rect" && c.hw * 2 >= 1.4 && c.hd * 2 >= 1.4 && !(Number.isFinite(c.top) && c.top < NAME_Y));
+  return colliders.filter((c) => c.kind === "rect" && ((c.hw * 2 >= 1.4 && c.hd * 2 >= 1.4) || MESA_SHELL.has(c.id)) && !(Number.isFinite(c.top) && c.top < NAME_Y));
 }
 
 /** Is the straight line from the eye (ex,ez) to a host (hx,hz) blocked by a footprint? Stops TAIL metres short of the host. */

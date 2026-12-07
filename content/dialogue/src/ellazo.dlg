@@ -1,0 +1,33 @@
+character: ellazo
+name: El Lazo
+status: DRAFT
+thinker: hegel
+overhead: none
+src: none
+farewell: Keep your eyes open.
+# src: S1E5 Contrapasso. Original lines are not show quotes.
+
+== start ==
+if seen(ellazo.met) -> return_visit
+set ellazo.met
+El Lazo: "You have come to Pariah. What are you looking for?"
+  * "What should I call you?" -> detail
+  * "Can we talk here?" -> scene
+  * (leave)
+
+== detail ==
+El Lazo: "El Lazo will do."
+  * "Can we talk here?" -> scene
+  * (leave)
+
+== scene ==
+El Lazo: "For a moment. Choose your words."
+  * "What should I call you?" -> detail
+  * (leave)
+
+== return_visit ==
+El Lazo: "Back in Pariah? You have something to say?"
+  * "What should I call you?" -> detail
+  * "Can we talk here?" -> scene
+  * "Let me ask again." -> detail
+  * (leave)

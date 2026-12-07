@@ -43,7 +43,7 @@ test("mesa: wall and pier bases sit on heightAt within 0.15 m; nothing floats or
 });
 
 test("mesa: modest triangle count, and glow pieces exist (sign, glass, screens)", () => {
-  assert.ok(pieceTris(pcs) < 2000, "tris " + pieceTris(pcs));
+  assert.ok(pieceTris(pcs) < 4200, "tris " + pieceTris(pcs)); // 1616 before the round 2 dressing, 4092 after (+2476)
   const glow = pcs.filter((p) => p.glow).map((p) => p.name);
   for (const k of ["sign-letters", "ceiling-lights", "screens-glow", "map-lit"]) assert.ok(glow.includes(k), k);
 });

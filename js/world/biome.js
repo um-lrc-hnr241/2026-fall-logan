@@ -7,7 +7,7 @@
 // R4 reads track / road / anchors / glows.setLevel; nothing in here moves.
 import * as THREE from "three";
 import {
-  ORIGIN, BUTTES, NEAR_MESAS, WALLS, RIVER, ROAD, RANCH_ROAD, TRACK, LANDMARKS, CROSSINGS, GLOWS, TIER_DETAIL,
+  ORIGIN, BUTTES, NEAR_MESAS, WALLS, RIVER, ROAD, RANCH_ROAD, TRACK, LANDMARKS, CROSSINGS, GLOWS, TIER_DETAIL, MESA_CLEAR,
   riverPath, roadPath, ranchRoadPath, trackPath, distToPolyline, polylineLength,
 } from "./biome-data.js";
 import { makeTerrain, ribbonLift } from "./terrain.js";
@@ -67,7 +67,7 @@ function buildPieces(tier, surf) {
   bridge(M, CROSSINGS.bridge, rd[0], rd[1], surf, ribbonLift);
   const poleCount = poles(M, trackPath, D.poleEvery, D.poleR, surf, ribbonLift);
   LANDMARKS.cabins.forEach((c, i) => cabin(M, c, surf, 5000 + i));
-  scatter(M, D.scrub, D.boulders, surf, 6000, ok);
+  scatter(M, D.scrub, D.boulders, surf, 6000, ok, (x, z) => Math.hypot(x - MESA_CLEAR.x, z - MESA_CLEAR.z) < MESA_CLEAR.r);
   // dust-devil anchors: 4 flat points in the near ring
   anchors.dustDevils = [];
   for (let k = 0, tries = 0; anchors.dustDevils.length < 4 && tries < 200; tries++) {

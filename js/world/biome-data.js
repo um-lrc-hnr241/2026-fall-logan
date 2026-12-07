@@ -29,6 +29,9 @@ export const BUTTES = Object.freeze([
   f("F9", -480, 1000, 110, 60), f("F10", 150, 1100, 90, 55), f("F11", 480, 1000, 50, 70), f("F12", -950, -150, 50, 90),
   f("F13", 870, 330, 55, 85), f("F14", -560, 780, 40, 65),
 ]);
+// The Mesa lab keeps its surroundings clean: no random scrub or boulder within this radius of the lab centre (landmarks/mesa-plan.js MESA).
+export const MESA_CLEAR = Object.freeze({ x: -229, z: -183, r: 26 });
+
 export const NEAR_MESAS = Object.freeze([
   Object.freeze({ id: "N1", label: "Low mesa", x: -100, z: -250, r: 60, h: 28, kind: "mesa" }),
   Object.freeze({ id: "N2", label: "Low mesa", x: 100, z: -315, r: 45, h: 22, kind: "mesa" }),

@@ -26,6 +26,32 @@ export const FOLK_SHOW_LOOK = Object.freeze({
   "folk-08": "samuelwalrus", "folk-09": "tenderloin", "folk-10": "deputyroe", "folk-11": "craig", "folk-12": "horacecalhoun", "folk-14": "holden", "folk-17": "sheriffreed",
 });
 
+/** Colour hex scaled by f (darker below 1). */
+export const shade = (hex, f) => (Math.round(((hex >> 16) & 255) * f) << 16) | (Math.round(((hex >> 8) & 255) * f) << 8) | Math.round((hex & 255) * f);
+const pln = (w, h, x, y, z, c, rz = 0) => ({ s: "pln", d: [w, h, rz], p: [x, y, z], c, part: 1 });
+/** Face of the 0.16 m, 6x4 head sphere centred at height y (front +z): flat low-poly features that sit just proud of its front facets
+ *  (the facet is 0.1386 m deep at the equator and recedes 0.359 m per m up or down), so they never sink into it or float far off.
+ *  Eyes (white, iris, glint), brows, nose, mouth: 30 triangles, all on the head part (1) so they turn with it and a hat or hair cap (both
+ *  start above y + 0.04 and sit back of the brow line) never shows them through. Options: iris, brow (colours), hard (a lowered, angled
+ *  brow), stubble / beard (a chin block of that colour), glasses (dark frames). */
+export function faceSpec({ skin, y = 1.64, brow = 0x2a1c16, iris = 0x1c1410, hard = false, stubble = 0, beard = 0, glasses = 0 }) {
+  const zs = (dy, e) => 0.1386 - 0.359 * Math.abs(dy) + e;
+  const out = [];
+  for (const s of [-1, 1]) {
+    const x = s * 0.05, ey = y + 0.004, ez = zs(0.004, 0.006);
+    out.push(pln(0.06, 0.034, x, ey, ez, 0xe8e2d4), pln(0.028, 0.034, x, ey, ez + 0.003, iris), pln(0.009, 0.009, x + s * 0.004, ey + 0.009, ez + 0.006, 0xffffff));
+    const by = y + (hard ? 0.03 : 0.036);
+    out.push(pln(hard ? 0.066 : 0.058, hard ? 0.02 : 0.012, x, by, zs(by - y, 0.012), brow, hard ? s * 0.22 : -s * 0.1));
+    if (glasses) out.push(pln(0.07, 0.007, x, ey + 0.0285, 0.152, glasses), pln(0.07, 0.007, x, ey - 0.0205, 0.152, glasses), pln(0.007, 0.05, x - 0.0335, ey + 0.004, 0.152, glasses), pln(0.007, 0.05, x + 0.0335, ey + 0.004, 0.152, glasses));
+  }
+  if (glasses) out.push(pln(0.034, 0.007, 0, y + 0.018, 0.152, glasses));
+  out.push({ s: "box", d: [0.03, 0.055, 0.05], p: [0, y - 0.03, 0.145], c: shade(skin, 0.86), part: 1 });
+  out.push(pln(0.06, 0.012, 0, y - 0.07, zs(0.07, 0.007) + (stubble || beard ? 0.03 : 0), shade(0x6a2a24, stubble || beard ? 0.9 : 1)));
+  if (beard) out.push({ s: "box", d: [0.17, 0.1, 0.12], p: [0, y - 0.1, 0.075], c: beard, part: 1 });
+  else if (stubble) out.push({ s: "box", d: [0.13, 0.06, 0.06], p: [0, y - 0.1, 0.105], c: stubble, part: 1 });
+  return out;
+}
+
 const box = (w, h, d, x, y, z, c, part = 0) => ({ s: "box", d: [w, h, d], p: [x, y, z], c, part });
 const cyl = (rt, rb, h, x, y, z, c, part = 0, seg = 6) => ({ s: "cyl", d: [rt, rb, h, seg], p: [x, y, z], c, part });
 const sph = (r, x, y, z, c, part = 1) => ({ s: "sph", d: [r, 6, 4], p: [x, y, z], c, part });
@@ -36,7 +62,7 @@ function legs(pants) {
 function arms(sleeve, skin) {
   return [-1, 1].flatMap((s) => [box(0.13, 0.6, 0.15, s * 0.32, 1.1, 0, sleeve, s < 0 ? 4 : 5), box(0.11, 0.11, 0.11, s * 0.32, 0.76, 0, skin, s < 0 ? 4 : 5)]);
 }
-const head = (skin, hair, y = 1.64) => [sph(0.16, 0, y, 0, skin), box(0.2, 0.05, 0.05, 0, y + 0.01, 0.15, hair)];
+const head = (skin, hair, y = 1.64) => [sph(0.16, 0, y, 0, skin), ...faceSpec({ skin, y, brow: shade(hair, 0.7) })];
 const brimHat = (c, r, y = 1.8, h = 0.22) => [cyl(r, r, 0.03, 0, y, 0, c, 1), cyl(0.14, 0.17, h, 0, y + h / 2, 0, c, 1)];
 
 const BUILD = {
@@ -59,7 +85,7 @@ export function folkSpec(id) {
 /** Spec -> {geo: baked non-indexed BufferGeometry in figure-local space, part, pivot}. */
 export function partGeometry(spec) {
   const [a, b, c, d] = spec.d;
-  const g = spec.s === "box" ? new THREE.BoxGeometry(a, b, c) : spec.s === "cyl" ? new THREE.CylinderGeometry(a, b, c, d) : new THREE.SphereGeometry(a, b, c);
+  const g = spec.s === "pln" ? new THREE.PlaneGeometry(a, b).rotateZ(c) : spec.s === "box" ? new THREE.BoxGeometry(a, b, c) : spec.s === "cyl" ? new THREE.CylinderGeometry(a, b, c, d) : new THREE.SphereGeometry(a, b, c);
   g.translate(...spec.p);
   return { geo: bakeColor(g, spec.c), part: spec.part, pivot: PIVOTS[spec.part], color: spec.c };
 }

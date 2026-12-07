@@ -16,7 +16,7 @@
       "card": { "title": "The rail bench: Teddy steps off the train (S1E1 The Original)", "body": "A plank bench facing the empty line. The wood is worn smooth where people have waited.\n\nIn the show, Teddy steps off the train and arrives in the park (S1E1 The Original). Here a travel bag and a hat wait on the bench." }
     },
     {
-      "id": "escalante", "label": "the buried church", "pos": [-395, 398],
+      "id": "escalante", "label": "the buried church", "pos": [-352, -401],
       "trigger": "press", "verb": "look", "radius": 9, "discover": 40, "draft": true,
       "actions": [{ "type": "card" }],
       "card": { "title": "Escalante: Dolores beneath the white church (S1E10 The Bicameral Mind)", "draft": true, "body": "The top of a church stands out of the sand, its cross leaning a little, and the street beside it has gone quiet. A newer story was built over this ground, but it didn't cover all of it. Jaynes would say the old voice is still down there, and memory works the same way: what came first sits just under what came after." }

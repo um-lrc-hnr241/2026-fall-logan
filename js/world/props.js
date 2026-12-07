@@ -15,14 +15,67 @@ const IRON = 0x2b2630;
 const STONE = 0x6a6e7c;
 const STONE_DARK = 0x555968;
 const WATER = 0x25365a;
+const BURLAP = 0x8c7355;
 
 const cyl = (rt, rb, h, seg = 8) => new THREE.CylinderGeometry(rt, rb, h, seg);
 
+/** Hitching post: two uprights and a horizontal tie rail. */
+export function hitchingPost(kit, x, z, ry = 0) {
+  const k = new Kit(new THREE.Matrix4().makeRotationY(ry).setPosition(x, 0, z).premultiply(kit.placement));
+  for (const sx of [-0.9, 0.9]) k.box(0.12, 1.05, 0.12, sx, 0.525, 0, PAL.wood);
+  k.box(2.1, 0.1, 0.1, 0, 0.92, 0, WOOD_LIGHT);
+  kit.solid.push(...k.solid);
+}
+
+/** Burlap sack: low-poly 6-sided cylinder with pinched top. */
+export function sack(kit, x, y, z, ry = 0) {
+  kit.geo(cyl(0.22, 0.27, 0.42, 6), x, y + 0.21, z, BURLAP, { rot: [0, ry, 0] });
+}
+
+/** Cluster of two or three burlap sacks. */
+export function sackPile(kit, x, z, ry = 0) {
+  const cs = Math.cos(ry), sn = Math.sin(ry);
+  const wx = (lx, lz) => [x + lx * cs + lz * sn, z - lx * sn + lz * cs];
+  const [x1, z1] = wx(-0.22, 0), [x2, z2] = wx(0.24, 0.1), [x3, z3] = wx(0.0, 0.04);
+  sack(kit, x1, 0, z1, ry);
+  sack(kit, x2, 0, z2, ry + 0.7);
+  sack(kit, x3, 0.38, z3, ry + 1.2);
+}
+
+/** Leaning wagon wheel (rim, hub, three spokes). */
+export function wagonWheel(kit, x, z, ry = 0) {
+  const k = new Kit(new THREE.Matrix4().makeRotationY(ry).setPosition(x, 0.48, z).premultiply(kit.placement));
+  k.geo(new THREE.TorusGeometry(0.45, 0.045, 4, 8), 0, 0, 0, WOOD_LIGHT, { rot: [0.18, 0, 0] });
+  k.geo(cyl(0.09, 0.09, 0.14, 6), 0, 0, 0, IRON, { rot: [Math.PI / 2 + 0.18, 0, 0] });
+  for (let i = 0; i < 3; i++) {
+    k.box(0.05, 0.86, 0.04, 0, 0, 0, PAL.wood, { rot: [0.18, 0, (i * Math.PI) / 3] });
+  }
+  kit.solid.push(...k.solid);
+}
+
+/** Wooden porch bench tucked against a wall. */
+export function bench(kit, x, z, ry = 0, y = 0) {
+  const k = new Kit(new THREE.Matrix4().makeRotationY(ry).setPosition(x, y, z).premultiply(kit.placement));
+  k.box(1.4, 0.07, 0.36, 0, 0.45, 0, PAL.wood);
+  k.box(1.4, 0.3, 0.06, 0, 0.7, -0.15, WOOD_LIGHT);
+  for (const lx of [-0.58, 0.58]) k.box(0.08, 0.42, 0.32, lx, 0.21, 0, IRON);
+  kit.solid.push(...k.solid);
+}
+
+/** Leaning shovel/pitchfork tools. */
+export function tools(kit, x, z, ry = 0) {
+  const k = new Kit(new THREE.Matrix4().makeRotationY(ry).setPosition(x, 0, z).premultiply(kit.placement));
+  k.box(0.05, 1.35, 0.05, -0.1, 0.67, 0, WOOD_LIGHT, { rot: [0.16, 0, 0.08] });
+  k.box(0.22, 0.28, 0.04, -0.14, 0.15, -0.1, IRON, { rot: [0.16, 0, 0.08] });
+  k.box(0.05, 1.45, 0.05, 0.15, 0.72, 0.04, PAL.wood, { rot: [0.14, 0, -0.06] });
+  kit.solid.push(...k.solid);
+}
+
 /** Barrel: bulged cylinder body with two iron hoops. Local origin on the ground at (x,z). */
 export function barrel(kit, x, z, ry = 0) {
-  kit.geo(cyl(0.34, 0.34, 0.9, 8), x, 0.45, z, WOOD_LIGHT, { rot: [0, ry, 0] });
-  for (const y of [0.2, 0.7]) kit.geo(cyl(0.36, 0.36, 0.06, 8), x, y, z, IRON);
-  kit.geo(cyl(0.3, 0.3, 0.02, 8), x, 0.91, z, PAL.wood);
+  kit.geo(cyl(0.34, 0.34, 0.9, 6), x, 0.45, z, WOOD_LIGHT, { rot: [0, ry, 0] });
+  for (const y of [0.2, 0.7]) kit.geo(new THREE.CylinderGeometry(0.36, 0.36, 0.06, 6, 1, true), x, y, z, IRON);
+  kit.geo(cyl(0.3, 0.3, 0.02, 6), x, 0.91, z, PAL.wood);
 }
 
 /** Crate: plain box with a lid plank; stacks via y offset. */
@@ -85,7 +138,15 @@ function watertower(kit) {
   kit.geo(cyl(2.6, 2.6, 3.4, 14), 0, 10.2, 0, PAL.brown);
   for (const y of [9.2, 10.2, 11.2]) kit.geo(cyl(2.66, 2.66, 0.12, 14), 0, y, 0, IRON); // hoops
   kit.geo(new THREE.ConeGeometry(2.9, 1.6, 14), 0, 12.7, 0, PAL.roof);
-  kit.box(0.1, 8.6, 0.1, 2.0, 4.3, 2.0, IRON); // ladder rail
+  kit.box(0.1, 8.4, 0.1, 1.35, 4.2, 1.78, IRON, { rot: [-0.05, 0, 0] }); // ladder left rail
+  kit.box(0.1, 8.4, 0.1, 1.85, 4.2, 1.78, IRON, { rot: [-0.05, 0, 0] }); // ladder right rail
+  for (let y = 0.5; y <= 7.9; y += 0.55) {
+    kit.box(0.5, 0.06, 0.06, 1.6, y, 1.78 + (4.2 - y) * 0.05, IRON); // ladder rungs
+  }
+  kit.geo(cyl(0.14, 0.14, 8.4, 6), -0.6, 4.2, 0.6, IRON); // standpipe
+  kit.box(0.45, 0.45, 0.25, -0.6, 1.1, 0.72, STONE_DARK); // valve housing
+  barrel(kit, -2.1, 1.8, 0.3);
+  crate(kit, 2.2, 0, -1.9, 0.65, -0.2);
 }
 
 function windmill(kit) {
@@ -101,6 +162,10 @@ function windmill(kit) {
   }
   kit.box(0.08, 0.5, 2.4, 0, 9.3, -1.4, IRON); // tail vane
   kit.box(0.06, 1.2, 1.0, 0, 9.3, -2.5, PAL.trim);
+  barrel(kit, -1.9, 1.4, 0.2);
+  crate(kit, 1.9, 0, 1.3, 0.65, 0.3);
+  wagonWheel(kit, 1.75, -1.4, 0.5);
+  tools(kit, -1.7, -1.5, -0.4);
 }
 
 function fence(kit, pr) {
@@ -113,6 +178,13 @@ function fence(kit, pr) {
     k.geo(new THREE.ConeGeometry(0.1, 0.12, 4), t, 1.2, 0, PAL.wood, { rot: [0, Math.PI / 4, 0] });
   }
   for (const y of [0.4, 0.82]) k.box(len, 0.09, 0.06, 0, y, 0.06, WOOD_LIGHT);
+  // Broken/tilted fence board and spare post near the outer end for weathered character
+  const seed = pr.index || 0;
+  if (len > 8) {
+    const bt = (seed % 2 ? -1 : 1) * (len * 0.22);
+    k.box(1.9, 0.09, 0.06, bt, 0.62, 0.08, WOOD_LIGHT, { rot: [0, 0, 0.28] });
+    k.box(1.7, 0.09, 0.06, -bt * 0.6, 0.05, 0.26, PAL.wood, { rot: [0, 0.18, 0] });
+  }
   return k;
 }
 
@@ -216,7 +288,73 @@ export function makeClutter(place, i) {
   } else {
     crate(kit, s * x, 0, z, 0.7, 0.15); barrel(kit, s * (x - 0.75), z + 0.1);
   }
+  if (place.status !== "coming") {
+    // Porch bench tucked against the front wall on the opposite side of the door, plus a sack
+    bench(kit, -s * (place.w * 0.3), place.d / 2 + 0.36, 0, 0.19);
+    if (i % 2 === 0) sack(kit, -s * x, 0.19, z - 0.15, 0.3);
+  }
   return { solid: kit.solid, glow: kit.glow };
+}
+
+/** Small in-between places: alleys, street edges, gate/fences, well, and stable edge. No colliders, no door blocks. */
+function dressSmallPlaces(solid) {
+  const kit = new Kit(new THREE.Matrix4());
+
+  // West alleys (between build-1/3 at 62.5, build-3/4 at 47.5, build-4/5 at 32.5)
+  barrel(kit, -12.5, 63.8, 0.2);
+  crate(kit, -14.2, 0, 61.3, 0.7, 0.15);
+  crate(kit, -14.2, 0.7, 61.3, 0.55, -0.2);
+  wagonWheel(kit, -15.8, 63.9, 0.05);
+  sackPile(kit, -17.4, 61.4, 0.4);
+
+  barrel(kit, -12.2, 46.2, 0.5);
+  crate(kit, -14.0, 0, 48.7, 0.65, -0.1);
+  tools(kit, -15.6, 48.8, 0.0);
+  sackPile(kit, -17.5, 46.4, -0.3);
+
+  barrel(kit, -13.0, 33.7, 0.1);
+  crate(kit, -15.2, 0, 31.3, 0.7, 0.25);
+  sack(kit, -16.1, 0, 31.5, 0.6);
+
+  // East alleys (between build-2/dreams at 57.5, dreams/cornerstone at 42.5, cornerstone/build-6 at 27.5)
+  crate(kit, 12.6, 0, 58.7, 0.68, 0.2);
+  crate(kit, 12.6, 0.68, 58.7, 0.52, -0.15);
+  wagonWheel(kit, 14.5, 58.9, 0.05);
+  barrel(kit, 16.5, 56.2, 0.4);
+  sackPile(kit, 17.8, 56.5, 1.1);
+
+  barrel(kit, 12.4, 41.3, 0.3);
+  tools(kit, 14.2, 43.8, 0.05);
+  crate(kit, 16.0, 0, 41.4, 0.65, -0.2);
+
+  crate(kit, 12.8, 0, 28.7, 0.7, 0.1);
+  barrel(kit, 14.8, 26.2, 0.2);
+  wagonWheel(kit, 16.4, 26.1, Math.PI - 0.05);
+
+  // Street edges: hitching posts along boardwalks, clear of doors (70, 55, 40, 25 west; 65, 50, 35, 20 east)
+  for (const z of [76.5, 49.0, 19.0]) hitchingPost(kit, -6.5, z, Math.PI / 2);
+  for (const z of [71.5, 56.5, 28.5]) hitchingPost(kit, 6.5, z, -Math.PI / 2);
+
+  // Town gate & fence lines (z = 88; posts at +-6.25)
+  wagonWheel(kit, -8.3, 87.3, 0.1);
+  barrel(kit, -9.6, 87.2, 0.3);
+  sackPile(kit, -10.8, 87.1, 0.5);
+  crate(kit, 8.5, 0, 87.2, 0.7, 0.15);
+  crate(kit, 8.5, 0.7, 87.2, 0.54, -0.2);
+  barrel(kit, 9.5, 87.3, 0.1);
+  tools(kit, 10.6, 87.6, 0.05);
+  barrel(kit, -18.0, 87.3, 0.4);
+  crate(kit, 16.5, 0, 87.3, 0.6, -0.1);
+
+  // Well [-11, 8] & Stable (build-7 [-22, -2]) edge, clear of well collider & build-7 entrance
+  barrel(kit, -13.3, 7.0, 0.2);
+  sackPile(kit, -13.0, 8.8, 0.9);
+  tools(kit, -9.3, 6.9, -0.5);
+  wagonWheel(kit, -17.6, 4.1, 0.6);
+  crate(kit, -17.5, 0, -8.1, 0.72, 0.2);
+  barrel(kit, -18.5, -8.0, 0.1);
+
+  solid.push(...kit.solid);
 }
 
 /** buildProps(layout) -> {solid, glow, pools[{x,z,r}], counts}. */
@@ -233,5 +371,6 @@ export function buildProps(layout) {
     solid.push(...c.solid);
     if (c.solid.length) counts.clutter = (counts.clutter || 0) + 1;
   });
+  dressSmallPlaces(solid);
   return { solid, glow, pools, counts };
 }

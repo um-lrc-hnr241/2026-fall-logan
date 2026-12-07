@@ -1,9 +1,12 @@
 // js/ui/locations.js: the Locations menu. A searchable list of every place on the site (town buildings and member hosts, train halts,
 // landmarks, the named cast), each one travelable from here whether or not it has been found. The list builder is pure (node tests);
 // initLocations(app) adds the DOM panel. Opens from the HUD "Locations" button or the F key; Esc closes; Enter / click travels.
-import { landmarkApproach, haltStand, STOOD_KEY, SWEETWATER } from "../map/region.js";
-import { personApproach } from "../map/people.js";
+import { sortByName, landmarkApproach, haltStand, STOOD_KEY, SWEETWATER } from "../map/region.js";
+import { personApproach, solidsClear } from "../map/people.js";
+import { distanceToCollider } from "../world/layout.js";
 import { placeName } from "../map/strings.js";
+import { walkable as groundWalkable } from "../world/height.js";
+import { LIMITS } from "../world/biome-data.js";
 
 export const KINDS = Object.freeze({ town: "Town", halt: "Train stops", landmark: "Landmarks", person: "People" });
 export const KIND_LABEL = Object.freeze({ town: "Town", halt: "Train stop", landmark: "Landmark", person: "Person" });
@@ -29,9 +32,9 @@ export function landmarkName(it) {
  * Pure. data: {places (layout place records), approach(id), stops, haltLayout, items (normalized landmarks), figures (cast.json figures or live sim figures),
  * walkable}. Returns a flat list: [{id, kind, name, detail, episode, pose:{x,z,yaw,pitch}, key}] in group order Town, halts, landmarks, people.
  */
-export function buildLocations({ places = [], approach = null, stops = [], haltLayout = null, items = [], figures = [], walkable } = {}) {
+export function buildLocations({ places = [], approach = null, stops = [], haltLayout = null, items = [], figures = [], walkable, clear } = {}) {
   const out = [];
-  const opt = walkable ? { walkable } : {};
+  const opt = { walkable, clear };
   for (const p of places) {
     const a = approach ? approach(p.id) : { x: p.x, z: p.z, yaw: 0 };
     out.push({ id: "town:" + p.id, ref: p.id, kind: "town", name: placeName(p), detail: p.kind === "host" ? (p.character ? "Host, " + p.character : "Host") : (p.sub || ""),
@@ -45,11 +48,26 @@ export function buildLocations({ places = [], approach = null, stops = [], haltL
     out.push({ id: "landmark:" + it.id, ref: it.id, kind: "landmark", name: landmarkName(it), detail: "",
       episode: episodeOf(it.card && it.card.title, it.card && it.card.body), pose: landmarkApproach(at, walkable || undefined) });
   }
-  for (const f of figures) {
+  for (const f of sortByName(figures, (q) => q.name || q.id)) {
     const anchor = f.anchor || [f.x, f.z], fig = { x: f.x ?? anchor[0], z: f.z ?? anchor[1], yaw: f.yaw ?? (((f.face ?? 0) * Math.PI) / 180) };
     out.push({ id: "person:" + f.id, ref: f.id, kind: "person", name: f.name || f.id, detail: f.role || "", episode: f.season === "S2" ? "S2" : "S1", pose: personApproach(fig, opt) });
   }
   return out;
+}
+
+export const NARROW_BACKOFF = 3; // m a town arrival steps back on a portrait screen (the vertical field of view is wide, the horizontal one is not)
+/**
+ * Pure. On a narrow screen (aspect < 1) move the arrival pose back along its view direction (up to NARROW_BACKOFF m, trying shorter steps)
+ * so the whole host or door is in frame. `ok(x, z)` says the spot is free (street, no collider). Wide screens and blocked spots keep the pose.
+ */
+export function narrowBackoff(pose, aspect, ok = () => true) {
+  if (!(aspect < 1)) return pose;
+  const bx = Math.sin(pose.yaw || 0), bz = Math.cos(pose.yaw || 0); // opposite of forward (-sin yaw, -cos yaw)
+  for (let d = NARROW_BACKOFF; d >= 1; d -= 0.5) {
+    const x = pose.x + bx * d, z = pose.z + bz * d;
+    if (ok(x, z)) return { ...pose, x, z };
+  }
+  return pose;
 }
 
 /** Pure. Case-insensitive; every word must appear in the name, kind label, detail or episode. */
@@ -106,6 +124,14 @@ export function initLocations(app, env = {}) {
   const api = { isOpen: () => isOpen, state: () => ({ open: isOpen, count: list.length, shown: shown.length, query }), all: () => list, travel: (id) => travelTo(id), open: () => open(), close: () => close(), search: (q) => { if (input) { input.value = q; onInput(); } } };
   if (!doc) return api;
 
+  let wallsCache = null;
+  const clear = (x, z) => {
+    if (!solidsClear(x, z)) return false;
+    if (!app.layout || !app.layout.crowdObstacles) return true;
+    if (!wallsCache) wallsCache = app.layout.crowdObstacles().filter((c) => c.top === undefined || c.top === Infinity);
+    return wallsCache.every((c) => distanceToCollider(c, x, z) >= 0.5);
+  };
+
   const fetchJson = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const dataReady = Promise.all([fetchJson("data/cast.json"), fetchJson("data/train.json")]).then(([c, t]) => { cast = c; train = t; });
 
@@ -126,7 +152,7 @@ export function initLocations(app, env = {}) {
     list = buildLocations({
       places: app.layout ? app.layout.places() : [], approach: app.layout ? (id) => app.layout.approach(id) : null,
       stops: (train && train.stops) || [], haltLayout: (app.train && app.train.halts && app.train.halts.halts) || null,
-      items: (app.landmarks && app.landmarks.items) || [], figures,
+      items: (app.landmarks && app.landmarks.items) || [], figures, clear,
     });
     loaded = true;
   }
@@ -215,8 +241,9 @@ export function initLocations(app, env = {}) {
     let pose = l.pose;
     if (l.kind === "person") { // walkers move: meet the figure where it is now, not where it was when the menu opened
       const crowd = app.world && app.world.crowd, live = crowd && crowd.namedFigures ? crowd.namedFigures().find((q) => q.id === l.ref) : null;
-      if (live) pose = personApproach({ x: live.x, z: live.z, yaw: live.yaw });
+      if (live) pose = personApproach({ x: live.x, z: live.z, yaw: live.yaw }, { clear });
     }
+    if (l.kind === "town" && win && win.innerHeight) pose = narrowBackoff(pose, win.innerWidth / win.innerHeight, (x, z) => clear(x, z) && groundWalkable(x, z, LIMITS.player));
     if (c && c.setPose) c.setPose({ x: pose.x, z: pose.z, yaw: pose.yaw, pitch: 0 });
     if (app.bus && app.bus.emit) app.bus.emit("locations:travel", { id: l.id, x: pose.x, z: pose.z });
     return true;

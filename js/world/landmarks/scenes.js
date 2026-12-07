@@ -1,8 +1,15 @@
 // js/world/landmarks/scenes.js (scene-props): one small low-poly set piece per landmark and per train halt, taken from a real Westworld
-// S1/S2 scene (the episode tag lives in data/landmarks.json and in HALT_CARDS in js/train/halts.js). Props only: no figures.
+// S1/S2 scene (the episode tag lives in data/landmarks.json and in HALT_CARDS in js/train/halts.js). Props and static camp silhouettes.
 // Every base sits on heightAt (seated boxes are conformed to it; posts start at heightAt - 0.05). Flat night colours, no textures.
+import { ghostLife } from "./ghost-life.js";
+import { wellLife } from "./well-life.js";
+import { pariahHaltLife } from "./pariah-halt-life.js";
+import { forlornHaltLife } from "./forlorn-halt-life.js";
+import { endlineHaltLife } from "./endline-halt-life.js";
+import { escalanteHaltLife } from "./escalante-halt-life.js";
+import { mudasHaltLife } from "./lasmudas-halt-life.js";
 import { heightAt } from "../height.js";
-import { box, post, cross, mound, rock, flat, piece, groundMin, footprint, gable } from "./parts.js";
+import { box, post, cross, mound, rock, flat, piece, groundMin, footprint, gable, disc, rng } from "./parts.js";
 import { groundColorAt } from "../chunks.js";
 import { seated } from "./wave2.js";
 import { MAZE_HILL } from "./maze-hill.js";
@@ -49,10 +56,18 @@ function crates(w, x, z, yaw = 0) {
     if (u > 0) { w.geos.push(box(0.6, 0.44, 0.6, cx, k.y + 0.46, cz, CRATE, yaw + 0.2), box(0.62, 0.05, 0.62, cx, k.y + 0.86, cz, LID, yaw + 0.2)); }
   }
 }
+/** A thin strip conformed on both top and bottom to heightAt, for lines scratched in sloped dirt. */
+function scratchedStrip(w, mx, mz, W, D, hex, yaw = 0) {
+  const g = box(W, 0.04, D, mx, 0, mz, hex, yaw), pos = g.getAttribute("position");
+  for (let i = 0; i < pos.count; i++) pos.setY(i, heightAt(pos.getX(i), pos.getZ(i)) + (pos.getY(i) > 0.02 ? 0.022 : -0.02));
+  pos.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingBox();
+  w.geos.push(g);
+  for (const pt of footprint(mx, mz, W, D, yaw).slice(1)) w.foot.push(pt);
+}
 /** A maze drawn from thin strips: concentric squares each with a gap. */
 function mazeMarks(w, x, z, size, hex, yaw = 0, th = 0.06) {
   const c = Math.cos(yaw), s = Math.sin(yaw), P = (u, v) => [x + u * c + v * s, z - u * s + v * c], h = size / 2;
-  const seg = (u0, v0, u1, v1) => { const [mx, mz] = P((u0 + u1) / 2, (v0 + v1) / 2); thin(w, mx, mz, Math.max(Math.abs(u1 - u0), th), Math.max(Math.abs(v1 - v0), th), hex, yaw, 0.03); };
+  const seg = (u0, v0, u1, v1) => { const [mx, mz] = P((u0 + u1) / 2, (v0 + v1) / 2); scratchedStrip(w, mx, mz, Math.max(Math.abs(u1 - u0), th), Math.max(Math.abs(v1 - v0), th), hex, yaw); };
   for (const [r, gapSide] of [[h, 0], [h * 0.62, 1], [h * 0.25, 2]]) { // three squares; the gap sits on a different side of each
     const sides = [[-r, -r, r, -r], [r, -r, r, r], [r, r, -r, r], [-r, r, -r, -r]];
     sides.forEach(([a, b, d, e], i) => {
@@ -66,6 +81,20 @@ function maskPole(w, x, z, yaw) {
   const y = at(x, z);
   w.raw(post(0.05, 0.08, 2.5, 5, x, y, z, DARK_WOOD), x, z);
   w.geos.push(box(0.34, 0.46, 0.05, x, y + 2.05, z, MASK, yaw), box(0.05, 0.38, 0.06, x, y + 2.09, z, BONE, yaw));
+}
+/** Large Ghost Nation mask on a tall pole (stylised): pale hide face, dark eye holes, nose and mouth slits, a dark and a red paint stripe, three feathers, two hide strips. The face box is symmetric so it reads from both sides; `ry` turns the face normal like box(). */
+function bigMask(w, x, z, ry, h = 3.4) {
+  const y = at(x, z), top = y + h, b = top - 0.8, c = Math.cos(ry), s = Math.sin(ry), U = (u) => [x + u * c, z - u * s];
+  const FACE = 0xa89e86, DK = 0x0c0c10, RED = 0x8a3022, FEA = 0x2c2c34, FEB = 0xa89868, HIDE = 0x6a4a34;
+  w.raw(post(0.06, 0.09, h, 5, x, y, z, DARK_WOOD), x, z);
+  const put = (W, H, D, u, yy, hex, rz = 0) => { const [px, pz] = U(u); w.geos.push(box(W, H, D, px, yy, pz, hex, ry, rz)); };
+  put(0.66, 0.84, 0.1, 0, b, FACE);
+  put(0.16, 0.13, 0.14, -0.16, b + 0.5, DK); put(0.16, 0.13, 0.14, 0.16, b + 0.5, DK);
+  put(0.07, 0.26, 0.13, 0, b + 0.2, DK); put(0.3, 0.07, 0.13, 0, b + 0.08, DK);
+  put(0.07, 0.42, 0.12, -0.26, b + 0.1, DK); put(0.07, 0.42, 0.12, 0.26, b + 0.1, RED);
+  put(0.68, 0.07, 0.12, 0, b + 0.72, DK);
+  put(0.05, 0.6, 0.03, -0.2, b + 0.84, FEA, 0.28); put(0.05, 0.7, 0.03, 0, b + 0.84, FEB); put(0.05, 0.6, 0.03, 0.2, b + 0.84, FEA, -0.28);
+  put(0.07, 0.7, 0.03, -0.2, b - 0.62, HIDE); put(0.07, 0.55, 0.03, 0.18, b - 0.47, HIDE);
 }
 /** Well: stone block ring, dark opening, two posts, a beam and a bucket. */
 function wellSet(w, x, z, size = 1.8) {
@@ -107,6 +136,7 @@ function sceneDryWell() { // S1E1: Peter Abernathy finds the photograph in the d
   { const bx = x - 1.7, bz = z + 0.5, by = at(bx, bz); w.raw(post(0.15, 0.21, 0.3, 8, bx, by, bz, 0x80808a), bx, bz); w.geos.push(mound(0.15, 0.02, 8, bx, by + 0.3, bz, 0x80808a), box(0.3, 0.025, 0.04, bx + 0.4, by + 0.0, bz - 0.2, 0x80808a, 0.5)); } // the bucket, upside down (narrow base up), its bail lying beside it
   { const rx = x - 1.0, rz = z - 1.55; w.geos.push(rock(0.3, 0.2, rx, at(rx, rz), rz, 0x6a665e, 0.4)); } // a stone knocked off the ring
   { const rx = x + 0.9, rz = z - 1.7; w.geos.push(rock(0.2, 0.14, rx, at(rx, rz), rz, 0x625e58, 1.2)); }
+  wellLife(w, { horse, barrel, lantern, strip: scratchedStrip }); // round 2: ranch-edge life, S1E1
   return w.done(x, z);
 }
 /** Rail-bench layout (m). The Sweetwater line runs north-south at x = 63.5, so the bench faces +x (east) toward it. Tour finding: it used to face south, away from the line, and read as a grey box at 8 m. */
@@ -126,10 +156,54 @@ function sceneRailBench() { // S1E1: Teddy steps off the train onto the station 
   hat(w, bx + 0.05, sy, bz - 0.35, 0x4e3e30, 0.3); // dark hat
   // trunk on the deck beside the bench (S1E1: luggage at the arrival)
   { const tx = x + 0.9, tz = z - 1.3, k = 0.78; w.geos.push(box(0.6, 0.4, k, tx, top, tz, 0x4a3a2c, 0.2), box(0.62, 0.1, k + 0.02, tx, top + 0.4, tz, 0x6a5238, 0.2), box(0.06, 0.52, k + 0.04, tx - 0.15, top, tz, IRON, 0.2), box(0.06, 0.52, k + 0.04, tx + 0.15, top, tz, IRON, 0.2)); }
+  railBenchLife(w, x, z, top);
   return w.done(x, z);
 }
+/** Rail-bench "more life" (round 2): the arrival platform dressed as in S1E1 (Teddy's luggage and the Sweetwater station furniture), data rows + loops, merged into this scene's mesh (+0 draw calls).
+ * Episode-sourced: S1E1 Teddy steps off the train with luggage (second case, carpet bag). Generic station dressing, not episode-specific: lantern posts, barrel, crates and mail sack, blank timetable board, boarding planks, scrub and stones.
+ * Lantern heads use a bright flat vertex colour (no light source). No text anywhere. Nothing new is solid; the approach (SW of the deck) stays open. */
+function railBenchLife(w, x, z, top) {
+  const LAMP = 0xffd890, g = w.geos, P = (px, pz, hh, hex, rr = 0.05, y0 = null) => g.push(post(rr, rr * 1.3, hh, 6, px, y0 ?? at(px, pz), pz, hex));
+  // lantern posts: [x, z, y0 (null = ground), height]: one on the deck's east corner, one at the rails, one on the approach side
+  for (const [lx, lz, y0, hh] of [[x + 1.75, z + 1.7, top, 2.5], [x + 3.2, z - 3.2, null, 2.4], [x - 2.6, z + 3.0, null, 2.3]]) {
+    const y = y0 ?? at(lx, lz); P(lx, lz, hh, DARK_WOOD, 0.05, y); g.push(box(0.34, 0.06, 0.34, lx, y + hh, lz, IRON), box(0.22, 0.3, 0.22, lx, y + hh + 0.06, lz, LAMP), box(0.3, 0.05, 0.3, lx, y + hh + 0.36, lz, IRON), box(0.4, 0.04, 0.04, lx + 0.2, y + hh - 0.25, lz, IRON)); }
+  // deck: water barrel with lid and hoops, a second case standing by the trunk, a carpet bag, a small hand lantern
+  { const bx = x + 0.1, bz = z - 1.55; g.push(post(0.3, 0.3, 0.8, 8, bx, top, bz, 0x6a4c30), box(0.62, 0.05, 0.62, bx, top + 0.8, bz, 0x8a7048, 0.4), post(0.31, 0.31, 0.06, 8, bx, top + 0.15, bz, IRON), post(0.31, 0.31, 0.06, 8, bx, top + 0.55, bz, IRON)); }
+  g.push(box(0.5, 0.62, 0.2, x + 0.95, top, z - 0.45, 0x3e3a34, 0.35), box(0.06, 0.62, 0.22, x + 0.95, top, z - 0.45, IRON, 0.35), box(0.5, 0.04, 0.22, x + 0.95, top + 0.62, z - 0.45, 0x6a5238, 0.35)); // standing case
+  g.push(box(0.5, 0.3, 0.3, x + 1.4, top, z + 0.2, 0x6a3a30, -0.3), box(0.34, 0.05, 0.16, x + 1.4, top + 0.3, z + 0.2, 0x3a2a20, -0.3)); // carpet bag
+  g.push(box(0.12, 0.16, 0.12, x + 0.35, top, z + 1.5, 0x3a3a3e), box(0.1, 0.1, 0.1, x + 0.35, top + 0.04, z + 1.5, LAMP)); // hand lantern, lit
+  // ground at the south end: stacked crates, a mail sack, a leaning plank
+  for (const [dx, dz, ww, hh, yy, hex, yaw] of [[1.0, 2.8, 0.7, 0.5, 0, CRATE, 0.2], [1.1, 2.75, 0.55, 0.45, 0.5, LID, 0.5], [0.0, 3.1, 0.6, 0.45, 0, CRATE, -0.2], [-0.6, 2.6, 0.5, 0.4, 0, 0x4a3a2c, 0.1]]) g.push(box(ww, hh, ww, x + dx, at(x + dx, z + dz) + yy, z + dz, hex, yaw));
+  g.push(mound(0.3, 0.45, 7, x + 2.0, at(x + 2.0, z + 2.6), z + 2.6, 0x8a7a5c), box(0.05, 1.1, 0.14, x + 1.7, at(x + 1.7, z + 3.2), z + 3.2, WOOD, 0.4, 0.25));
+  // blank timetable board on two posts behind the deck (S1E1 station; no text)
+  { const tx = x - 0.9, tz = z - 2.4; P(tx - 0.5, tz, 1.9, DARK_WOOD, 0.06); P(tx + 0.5, tz, 1.9, DARK_WOOD, 0.06); g.push(box(1.3, 0.8, 0.06, tx, at(tx, tz) + 1.0, tz + 0.04, 0x8a7a60), box(1.4, 0.06, 0.1, tx, at(tx, tz) + 1.8, tz + 0.04, DARK_WOOD)); }
+  // plank walk from the step to the line (boarding path): flat planks across the dust, every 1.2 m
+  for (let px = x + 3.6; px < 62.4; px += 1.25) { const pz = z + Math.sin(px) * 0.12; g.push(box(0.5, 0.05, 1.1, px, heightAt(px, pz) - 0.02, pz, px % 2.5 < 1.25 ? 0x5a4c3e : 0x4a3e32, 0.05 * Math.sin(px * 3))); }
+  // back-edge railing (west side of the deck): posts and two rails, open at the bench so nothing blocks the way on
+  for (let k = 0; k < 4; k++) { const rz = z - 1.65 + k * 1.1; P(x - 0.62, rz, 0.9, DARK_WOOD, 0.045, top); }
+  g.push(box(0.06, 0.07, 1.4, x - 0.62, top + 0.82, z - 1.1, DARK_WOOD), box(0.06, 0.07, 1.4, x - 0.62, top + 0.5, z - 1.1, DARK_WOOD));
+  // bench: armrests and a plank brace; a worn strap on the bag
+  g.push(box(0.5, 0.05, 0.07, x - 0.15, top + 0.7, z + 1.45, DARK_WOOD), box(0.5, 0.05, 0.07, x - 0.15, top + 0.7, z - 0.25, DARK_WOOD), box(0.04, 0.1, 1.9, x - 0.15, top + 0.18, z + 0.4, DARK_WOOD));
+  // two-wheeled luggage handcart south-west of the deck with a roped case on it (generic station dressing)
+  { const cx = x - 3.2, cz = z - 1.6, y = at(cx, cz), ca = 0.4; g.push(box(1.3, 0.08, 0.7, cx, y + 0.4, cz, 0x6a5238, ca), box(0.06, 0.06, 1.4, cx - 0.9, y + 0.5, cz + 0.4, WOOD, ca - 0.5, 0, 0.0), box(0.9, 0.4, 0.5, cx, y + 0.48, cz, 0x3e3a34, ca), box(0.92, 0.05, 0.52, cx, y + 0.7, cz, IRON, ca), disc(0.38, 0.08, 8, cx + 0.1, y, cz + 0.42, DARK_WOOD, ca + Math.PI / 2), disc(0.38, 0.08, 8, cx + 0.1, y, cz - 0.42, DARK_WOOD, ca + Math.PI / 2)); }
+  // rope coil and bucket by the barrel; a pile of spare rail ties and a lit lantern post at the line
+  g.push(post(0.22, 0.22, 0.1, 8, x - 0.05, top, z - 1.0 - 0.4, 0x8a7a58), post(0.13, 0.1, 0.22, 6, x + 0.5, top, z - 1.9, 0x80808a));
+  for (let k = 0; k < 4; k++) g.push(box(0.25, 0.2, 2.2, 60.6, at(60.6, -37.4) + k * 0.2, -37.4, 0x4a3a2c, 0.1 * k - 0.1), box(0.25, 0.2, 2.2, 60.9, at(60.9, -37.8) + k * 0.2, -37.8, 0x3e3226, 0.05 * k));
+  { const lx = 61.6, lz = -42.2, y = at(lx, lz); P(lx, lz, 3.0, DARK_WOOD, 0.05, y); g.push(box(0.36, 0.06, 0.36, lx, y + 3.0, lz, IRON), box(0.24, 0.34, 0.24, lx, y + 3.06, lz, LAMP), box(0.32, 0.05, 0.32, lx, y + 3.4, lz, IRON)); }
+  // two wagon ruts running in from the west to the platform
+  for (const rz of [z + 4.6, z + 6.0]) for (let px = x - 26; px < x - 4; px += 1.6) { const q = rz + Math.sin(px * 0.2) * 0.9 - (px - x + 26) * 0.08; g.push(box(1.7, 0.03, 0.22, px, heightAt(px, q) - 0.005, q, 0x2a2018, Math.cos(px * 0.2) * 0.12)); }
+  // stones and dry scrub round the platform: [dx, dz, size, kind]
+  const rnd = rng(45);
+  for (let i = 0; i < 64; i++) { // scrub clumps and stones within 15 m of the deck, kept off the planks, the ruts' line and the approach corner
+    const dx = (rnd() - 0.5) * 30, dz = (rnd() - 0.5) * 24, px = x + dx, pz = z + dz;
+    if ((dx > 1.2 && dx < 3.8 && Math.abs(dz) < 2.5) || (Math.abs(dz) < 0.8 && dx > 0) || (Math.abs(dx + 0.5) < 2.0 && Math.abs(dz) < 2.4) || Math.hypot(px - 43.1, pz + 37.4) < 2.2) continue;
+    const y = at(px, pz), r = 0.18 + rnd() * 0.22;
+    if (i % 3 === 0) g.push(rock(r, r * 0.7, px, y, pz, 0x625e58, dx));
+    else for (let q = 0; q < 3; q++) g.push(mound(r * 1.1, r * (1.5 + q * 0.3), 6, px + (q - 1) * 0.18, at(px + (q - 1) * 0.18, pz), pz + (q % 2) * 0.12, q % 2 ? 0x3c4a34 : 0x4e5238));
+  }
+}
 function sceneEscalante() { // S1E10: Dolores meets Arnold beneath the white church: a small door at the foot of the sunk steeple
-  const w = group("scene-escalante"), [sx, sz] = ESCALANTE.steeple, x = sx, z = sz + 1.56, y = at(x, z), PEW = 0x8a7656, PEW_DK = 0x6a553c, drift = [groundColorAt(x, z, "night"), groundColorAt(x, z, "day")];
+  const w = group("scene-escalante"), [sx, sz] = ESCALANTE.steeple, x = sx, z = sz + 1.56, y = at(x, z), PEW = 0x6a5a44, PEW_DK = 0x4e4030, drift = [groundColorAt(x, z, "night"), groundColorAt(x, z, "day")];
   w.raw(box(1.1, 1.8, 0.1, x, y, z, 0x2a2018), x - 0.5, z); w.foot.push([x + 0.5, z]);
   w.geos.push(box(1.4, 0.14, 0.14, x, y + 1.8, z + 0.02, 0xcfc8b8), box(0.14, 1.8, 0.14, x - 0.62, y, z + 0.02, 0xcfc8b8), box(0.14, 1.8, 0.14, x + 0.62, y, z + 0.02, 0xcfc8b8), box(0.09, 0.09, 0.09, x + 0.32, y + 0.9, z + 0.08, 0xb8a050));
   // door dressing: plank seams and two strap hinges on the leaf, a worn sill slab at its foot (the church door of S1E10)
@@ -148,8 +222,11 @@ function sceneEscalante() { // S1E10: Dolores meets Arnold beneath the white chu
     put(1.0, 0, 0.08, 0.52, 0.5, PEW_DK);
     w.foot.push(low);
   };
-  pew(x - 2.9, z + 2.4, 0.5, 0.18);
-  pew(x + 3.0, z + 3.1, -0.35, -0.12);
+  pew(x - 2.9, z + 2.4, 0.5, 0.07);
+  pew(x + 4.4, z + 0.5, 0.2, -0.06);
+  pew(x - 5.0, z + 3.6, 0.25, 0.05); // more pews spilled out of the church, in loose rows (S1E10 interior: plain wooden pews)
+  pew(x + 7.5, z + 2.2, -0.15, -0.04);
+  pew(x + 8.6, z + 0.2, 0.4, 0.05);
   return w.done(x, z);
 }
 /** Maze-hill scene sizes (m). Tour finding: at the 8 m standoff the 0.7 m box, 1.2 m shovel and 0.9 m cross vanished; the box is now 0.8 m wide and the props are chunkier and taller. */
@@ -169,7 +246,41 @@ function sceneMazeHill() { // S1E10: Dolores digs up the maze box in the graveya
     w.raw(post(0.04, 0.04, M.shovelH, 6, sx, y, sz, WOOD, lean), sx, sz);
     w.geos.push(box(0.3, 0.42, 0.04, sx, y - 0.25, sz, IRON, 0, lean), box(0.05, 0.05, 0.28, sx - Math.sin(lean) * M.shovelH, y + Math.cos(lean) * M.shovelH, sz, WOOD)); }
   { const cx = x + 0.1, cz = z + 1.7; w.raw(cross(M.crossH, cx, at(cx, cz), cz, WOOD, 0.4, 0, 0.2 * k), cx, cz); }
+  mazeLife(w, x, z);
   return w.done(x, z);
+}
+/** Round 2 more-life dressing for the dig site (merged into the same scene mesh). S1E10: the dig itself (lantern by the box, pick, bucket, sack, rope, coiled rope),
+ *  a horse tethered to a stake beside it (owner request; the horse is generic, not shown at the grave), boot prints from the dig up the slope to the toy table and on up the hill, dry grass and sage on the bare slope. */
+function mazeLife(w, x, z) {
+  const R = rng(77), [tx, tz] = MAZE_HILL.pedestal, PRINT = 0x33241b, GRASS = [0x5a5a38, 0x6a6440, 0x4c5030], SAGE = 0x58573a;
+  const print = (px, pz, yaw) => w.geos.push(seated(px, pz, 0.11, 0.25, 0.05, PRINT, yaw, "max", 0.03).geo); // sunk boot print, no footing point (flat, walkable)
+  // 1. boot prints, alternating feet: dig -> toy table, then from the table on up the slope toward the top
+  for (const [x0, z0, x1, z1, n] of [[x - 0.9, z - 1.3, tx - 0.3, tz + 1.2, 11], [tx + 1.2, tz - 0.3, tx + 17, tz - 3.5, 22]]) {
+    const L = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / L, uz = (z1 - z0) / L, yaw = Math.atan2(ux, uz);
+    for (let i = 0; i < n; i++) { const t = (i + R() * 0.2) / n, side = i % 2 ? 0.13 : -0.13; print(x0 + (x1 - x0) * t - uz * side, z0 + (z1 - z0) * t + ux * side, yaw + (R() - 0.5) * 0.2); }
+  }
+  // 2. lanterns (lit, vertex colour only): one on the ground by the box, one on a post at the pit
+  lantern(w, x + 0.75, at(x + 0.75, z - 0.65), z - 0.65);
+  { const px = x - 1.6, pz = z + 1.3; w.raw(post(0.04, 0.05, 1.5, 5, px, at(px, pz), pz, DARK_WOOD), px, pz); w.geos.push(box(0.5, 0.04, 0.04, px + 0.2, at(px, pz) + 1.5, pz, DARK_WOOD)); lantern(w, px + 0.4, at(px, pz) + 1.12, pz); }
+  // 3. tools and gear from the dig
+  { const bx = x + 2.1, bz = z - 0.3; w.raw(post(0.17, 0.14, 0.3, 8, bx, at(bx, bz), bz, IRON), bx, bz); w.geos.push(box(0.04, 0.3, 0.04, bx + 0.17, at(bx, bz) + 0.15, bz, IRON, 0, 0.9)); } // bucket with its bail
+  { const pxx = x + 1.7, pzz = z + 1.6, y = at(pxx, pzz); w.raw(post(0.03, 0.035, 1.3, 5, pxx, y + 0.05, pzz, WOOD, 1.1), pxx, pzz); w.geos.push(box(0.5, 0.06, 0.06, pxx - 0.5, y + 0.55, pzz, IRON, 0, -0.55)); } // pick laid against the spoil
+  { const sx = x + 2.8, sz = z + 0.9; w.raw(mound(0.38, 0.34, 8, sx, at(sx, sz), sz, BAG), sx, sz); w.geos.push(box(0.2, 0.06, 0.2, sx, at(sx, sz) + 0.3, sz, DARK_WOOD)); } // sack tied at the neck
+  for (const [u, v] of [[-2.4, 0.2], [-2.7, 0.55]]) w.raw(post(0.22 - 0.03 * (u + 2.7), 0.24, 0.14, 8, x + u, at(x + u, z + v), z + v, 0x6a5a40), x + u, z + v); // coiled rope
+  // 4. a horse tethered to a stake on the flat west of the dig, saddle blanket on, rope to the halter
+  { const hx = x - 5.2, hz = z + 2.4, sx = hx + 1.5, sz = hz - 1.2; horse(w, hx, hz, 2.6, 0x3e2c20, 0x7a3a30);
+    w.raw(post(0.05, 0.06, 0.9, 5, sx, at(sx, sz), sz, DARK_WOOD), sx, sz); w.geos.push(box(1.3, 0.025, 0.025, sx - 0.55, at(sx, sz) + 0.82, sz + 0.6, 0x6a5a40, -0.46));
+    for (const [u, v] of [[-0.2, 0.5], [0.3, 0.9]]) w.geos.push(box(0.5, 0.18, 0.2, hx + u, at(hx, hz) + 1.18, hz + v - 0.4, BAG, 0.4)); } // saddlebags
+  // 5. dry grass and sage scattered over the bare ground, kept off the dig, the table and the path between them
+  const nearPath = (px, pz) => { const ax = x - tx, az = z - tz, t = Math.max(0, Math.min(1, ((px - tx) * ax + (pz - tz) * az) / (ax * ax + az * az))); return Math.hypot(px - tx - ax * t, pz - tz - az * t) < 1.6; };
+  for (let i = 0, n = 0; i < 400 && n < 55; i++) {
+    const px = x - 14 + R() * 38, pz = z - 12 + R() * 22;
+    if (Math.hypot(px - x, pz - z) < 3.6 || Math.hypot(px - tx, pz - tz) < 2.2 || nearPath(px, pz) || Math.hypot(px - (tx - 7), pz - tz) < 5 || Math.hypot(px - (x - 5.2), pz - (z + 2.4)) < 2.2 || heightAt(px, pz) - heightAt(x, z) > 7) continue;
+    n++; const y = at(px, pz), c = GRASS[n % 3];
+    if (n % 7 === 0) { w.geos.push(mound(0.55 + R() * 0.2, 0.5, 7, px, y, pz, SAGE), mound(0.35, 0.34, 6, px + 0.4, y, pz + 0.2, SAGE)); continue; } // sage
+    for (let k = 0; k < 4; k++) w.geos.push(box(0.05, 0.35 + R() * 0.25, 0.05, px + (R() - 0.5) * 0.4, y, pz + (R() - 0.5) * 0.4, c, R() * 3, (R() - 0.5) * 0.5));
+    if (n % 5 === 0) w.geos.push(rock(0.22 + R() * 0.15, 0.3, px + 0.5, y, pz - 0.3, 0x6a665c, R() * 3));
+  }
 }
 function sceneCemetery() { // S1E5: the field of crosses over Pariah, a coffin with the maze on its lid
   const w = group("scene-cemetery"), [x, z] = SCENE_SPOTS.cemetery;
@@ -228,6 +339,48 @@ function barrel(w, x, z, hex = DARK_WOOD) {
   const y = at(x, z);
   w.raw(post(0.3, 0.26, 0.4, 10, x, y, z, hex), x, z); w.geos.push(post(0.26, 0.3, 0.4, 10, x, y + 0.4, z, hex), box(0.62, 0.04, 0.62, x, y + 0.8, z, LID, 0.3), post(0.31, 0.31, 0.05, 10, x, y + 0.36, z, IRON));
 }
+/** Lit lantern standing or hanging at y: warm bright body (vertex colour only), dark cap and base. */
+function lantern(w, x, y, z) {
+  w.geos.push(box(0.2, 0.05, 0.2, x, y, z, IRON), box(0.15, 0.26, 0.15, x, y + 0.05, z, 0xffd27a), box(0.2, 0.05, 0.2, x, y + 0.31, z, IRON), box(0.03, 0.12, 0.03, x, y + 0.36, z, IRON));
+}
+/** Static low-poly horse along local +u (head at +u); yaw turns it. Legs seated on the ground. */
+function horse(w, x, z, yaw, hex = 0x4a3426, blanket = 0x7a3a30) {
+  const c = Math.cos(yaw), s = Math.sin(yaw), P = (u, v) => [x + u * c + v * s, z - u * s + v * c], y0 = groundMin(footprint(x, z, 1.7, 0.5, yaw)) - 0.05, DK = 0x241a14;
+  for (const [u, v] of [[-0.55, -0.17], [-0.55, 0.17], [0.55, -0.17], [0.55, 0.17]]) { const [px, pz] = P(u, v); w.raw(box(0.12, 0.95, 0.12, px, at(px, pz), pz, hex, yaw), px, pz); }
+  const m = (u, v, y, W, H, D, col, rz = 0) => { const [px, pz] = P(u, v); w.geos.push(box(W, H, D, px, y0 + y, pz, col, yaw, rz)); };
+  m(0, 0, 0.85, 1.5, 0.56, 0.5, hex); m(0, 0, 1.41, 0.5, 0.05, 0.48, blanket); m(0.82, 0, 1.15, 0.28, 0.7, 0.24, hex, -0.5); m(1.22, 0, 1.62, 0.5, 0.2, 0.2, hex, -0.35); m(0.98, 0, 1.3, 0.1, 0.5, 0.06, DK, -0.5);
+  m(-0.8, 0, 0.7, 0.1, 0.65, 0.12, DK, 0.3); m(1.06, -0.09, 1.78, 0.06, 0.14, 0.05, DK); m(1.06, 0.09, 1.78, 0.06, 0.14, 0.05, DK);
+}
+/** Chair at (x,z) facing local +u of yaw. */
+function chair(w, x, z, yaw) {
+  const c = Math.cos(yaw), s = Math.sin(yaw), y = groundMin(footprint(x, z, 0.4, 0.4, yaw)) - 0.05, P = (u, v) => [x + u * c + v * s, z - u * s + v * c];
+  for (const [u, v] of [[-0.17, -0.17], [-0.17, 0.17], [0.17, -0.17], [0.17, 0.17]]) { const [px, pz] = P(u, v); w.raw(box(0.05, 0.45, 0.05, px, at(px, pz), pz, DARK_WOOD, yaw), px, pz); }
+  w.geos.push(box(0.4, 0.05, 0.4, x, y + 0.45, z, WOOD, yaw)); const [bx, bz] = P(-0.19, 0); w.geos.push(box(0.04, 0.45, 0.4, bx, y + 0.5, bz, DARK_WOOD, yaw));
+}
+/** A card table with felt, chairs, cards, chips, a bottle and a lantern. */
+function cardTable(w, x, z, yaw) {
+  const top = table(w, x, z, 1.3, 1.3, 0x2f5a3a, yaw), c = Math.cos(yaw), s = Math.sin(yaw);
+  for (const [u, v, a] of [[-1.05, 0, 0], [1.05, 0, Math.PI], [0, -1.05, -Math.PI / 2], [0, 1.05, Math.PI / 2]]) chair(w, x + u * c + v * s, z - u * s + v * c, yaw + a);
+  for (const [u, v, r] of [[-0.35, -0.2, 0.3], [-0.18, -0.25, -0.2], [0.3, 0.3, 0.8], [0.05, 0.1, 0.1]]) w.geos.push(box(0.1, 0.01, 0.15, x + u * c + v * s, top + 0.005, z - u * s + v * c, 0xe8e0c8, yaw + r));
+  for (const [u, v, col] of [[0.35, -0.3, 0xa63c38], [0.38, -0.25, 0xa63c38], [0.3, -0.28, 0xd8d4c8]]) w.geos.push(post(0.04, 0.04, 0.03, 6, x + u * c + v * s, top, z - u * s + v * c, col));
+  w.geos.push(post(0.05, 0.05, 0.22, 6, x - 0.45 * c + 0.4 * s, top, z + 0.45 * s + 0.4 * c, 0x3a5a3a), post(0.02, 0.03, 0.08, 6, x - 0.45 * c + 0.4 * s, top + 0.22, z + 0.45 * s + 0.4 * c, 0x3a5a3a));
+  lantern(w, x + 0.4 * c - 0.4 * s, top, z - 0.4 * s - 0.4 * c);
+}
+/** Plain false-front store facing -z: body, taller front plate, awning on two posts, door, windows (warm when lit), a lantern, a barrel and crates. */
+function shop(w, x, z, W, H, hex, i) {
+  const k = wall(w, x, z, W, 3, H, hex), y = k.y, f = z - 1.5, a = 0x5a4a3a;
+  w.geos.push(box(W + 0.1, 1, 0.14, x, y + H, f, hex), box(W, 0.08, 1.3, x, y + 2.5, f - 0.65, a), box(0.9, 1.8, 0.05, x, y, f - 0.03, 0x2a2018));
+  for (const u of [-1, 1]) w.geos.push(box(0.7, 0.7, 0.05, x + u * 1.15, y + 1, f - 0.03, i % 2 ? 0x2a2a30 : 0xb08a4a), post(0.05, 0.05, 2.5, 5, x + u * (W / 2 - 0.1), y, f - 1.3, DARK_WOOD));
+  lantern(w, x + 0.9, y + 1.95, f - 1.2); barrel(w, x - W / 2 + 0.6, f - 0.8); if (i % 2) crates(w, x + W / 2 - 0.9, f - 0.8, 0.1); else barrel(w, x + W / 2 - 0.5, f - 0.7);
+}
+/** Fire ring: stones, glowing embers, flames, crossed logs; optional kettle tripod and a static smoke column. */
+function fireRing(w, x, z, smoke = true, tripod = true) {
+  const y = at(x, z);
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU, sx = x + Math.cos(a) * 0.6, sz = z + Math.sin(a) * 0.6; w.raw(box(0.24, 0.18, 0.24, sx, at(sx, sz), sz, STONE, a), sx, sz); }
+  w.geos.push(box(0.8, 0.08, 0.8, x, y + 0.02, z, 0x24201c), box(0.5, 0.1, 0.5, x, y + 0.08, z, 0xff7a2a, 0.4), box(0.7, 0.1, 0.1, x, y + 0.14, z, 0x3a2a1c, 0.5), box(0.7, 0.1, 0.1, x, y + 0.14, z, 0x3a2a1c, -0.6), mound(0.24, 0.55, 6, x, y + 0.2, z, 0xffc060), mound(0.14, 0.4, 5, x + 0.1, y + 0.2, z, 0xfff0a0));
+  if (tripod) { for (let i = 0; i < 3; i++) { const a = (i / 3) * TAU + 0.5; w.geos.push(post(0.02, 0.03, 1.5, 4, x + Math.cos(a) * 0.45, y, z + Math.sin(a) * 0.45, IRON, -Math.cos(a) * 0.3, 0)); } w.geos.push(post(0.2, 0.17, 0.26, 8, x, y + 0.72, z, 0x2c2c32)); }
+  if (smoke) for (let i = 0; i < 3; i++) w.geos.push(post(0.34 - i * 0.09, 0.22 - i * 0.05, 0.75, 6, x + 0.1 + i * 0.35, y + 1.5 + i * 0.7, z + i * 0.15, [0x74747a, 0x66666d, 0x585860][i], 0.15, 0.2));
+}
 function scenePariah() { // S1E5: Union soldiers at the gates (flag, field cannon, gate guard dressing, no soldiers) and the nitroglycerin crates
   const w = group("scene-pariah"), x = PARIAH.x, z = 254;
   unionFlag(w, x - 7.5, z - 1);
@@ -239,21 +392,68 @@ function scenePariah() { // S1E5: Union soldiers at the gates (flag, field canno
     w.geos.push(gable(2.7, 1.5, 3.0, tx, y, tz, 0x908a76, Math.PI / 2), box(0.06, 1.55, 0.06, tx, at(tx, tz - 1.5), tz - 1.5, DARK_WOOD), box(0.06, 1.55, 0.06, tx, at(tx, tz + 1.5), tz + 1.5, DARK_WOOD)); w.foot.push([tx, tz - 1.5], [tx, tz + 1.5]); }
   crates(w, x + 7.5, z + 2.5, 0.2);
   barrel(w, x + 8.8, z + 2.1); barrel(w, x + 8.5, z + 3.1);
+  // ROUND 2 "more life" (S1E5 Contrapasso: a lawless town of bandits, card tables, saloons; Union soldiers at the gate)
+  lantern(w, x - 4.2 - 0.3, at(x - 4.2, 250) + 3.4, 250.4); lantern(w, x + 4.2 + 0.3, at(x + 4.2, 250) + 3.4, 250.4); // arch lanterns
+  { const bx = x - 2.6, bz = 246.6, y = at(bx, bz); // gate brazier: iron bowl on a tripod, embers
+    for (let i = 0; i < 3; i++) { const a = (i / 3) * TAU; w.geos.push(post(0.02, 0.03, 0.9, 4, bx + Math.cos(a) * 0.3, y, bz + Math.sin(a) * 0.3, IRON, -Math.cos(a) * 0.3, 0)); }
+    w.geos.push(post(0.4, 0.2, 0.22, 8, bx, y + 0.85, bz, 0x2c2c32), box(0.5, 0.06, 0.5, bx, y + 1.05, bz, 0xff7a2a, 0.4), mound(0.2, 0.5, 6, bx, y + 1.08, bz, 0xffc060)); w.foot.push([bx, bz]); }
+  fireRing(w, x + 5.2, 251.2); // the soldiers' camp fire by the tent
+  for (const [lx, lz, a] of [[x + 3.3, 253.2, 0.2], [x + 5.6, 248.7, 1.5]]) { w.raw(post(0.2, 0.2, 1.3, 7, lx, at(lx, lz) + 0.2, lz, DARK_WOOD, Math.PI / 2, a), lx, lz); } // log seats
+  // hitching rail with three horses and a water trough, hay, in the arrival sight line
+  { const rx = x + 4.2, rz = 260.7;
+    for (const k of [-2.2, 2.2]) w.raw(box(0.14, 1.2, 0.14, rx, at(rx, rz + k), rz + k, DARK_WOOD), rx, rz + k);
+    w.geos.push(box(0.1, 0.1, 4.6, rx, at(rx, rz) + 1.0, rz, WOOD));
+    horse(w, rx - 0.9, rz - 1.2, Math.PI / 2, 0x4a3426); horse(w, rx - 0.9, rz + 1.0, Math.PI / 2, 0x6a5848, 0x3a5a7a); horse(w, rx + 0.9, rz + 0.2, -Math.PI / 2, 0x2e2622, 0x8a6a3a);
+    const tx = rx - 0.9, tz = rz + 3.7; for (const [px, pz, W, D] of [[tx, tz - 0.2, 1.6, 0.07], [tx, tz + 0.2, 1.6, 0.07], [tx - 0.8, tz, 0.07, 0.47], [tx + 0.8, tz, 0.07, 0.47]]) wall(w, px, pz, W, D, 0.4, DARK_WOOD, 0, "max", 0.05);
+    wall(w, tx, tz, 1.5, 0.4, 0.04, 0x14161c, 0, "max", 0.05);
+    wall(w, rx + 1.7, rz + 2.9, 0.9, 0.5, 0.45, 0xa89860, 0.2); wall(w, rx + 2.2, rz + 3.3, 0.7, 0.45, 0.4, 0x988850, -0.3); } // hay
+  // a row of plain false-front stores behind the arch, a lantern string over the street in front of them
+  [[x + 8.6, 2.8, 0x8a8070], [x + 12.4, 3.2, 0x7a6a58], [x + 16.2, 2.7, 0x8e7e66]].forEach(([sx, H, c], i) => shop(w, sx, 262, 3.5, H, c, i));
+  for (const px of [x + 6.8, x + 18.2]) w.raw(post(0.06, 0.06, 3.4, 5, px, at(px, 258.4), 258.4, DARK_WOOD), px, 258.4);
+  w.geos.push(box(11.4, 0.03, 0.03, x + 12.5, at(x + 13, 258.4) + 3.3, 258.4, IRON)); for (let i = 0; i < 4; i++) lantern(w, x + 8.4 + i * 3, at(x + 8.4 + i * 3, 258.4) + 2.75, 258.4);
+  // supply wagon beside the shelter
+  { const wx = x + 3.6, wz = 270, y0 = groundMin(footprint(wx, wz, 2.8, 1.5)) - 0.05;
+    w.geos.push(box(2.8, 0.18, 1.4, wx, y0 + 0.75, wz, DARK_WOOD), box(2.8, 0.4, 0.08, wx, y0 + 0.93, wz - 0.66, WOOD), box(2.8, 0.4, 0.08, wx, y0 + 0.93, wz + 0.66, WOOD), box(0.08, 0.4, 1.4, wx - 1.36, y0 + 0.93, wz, WOOD), box(0.08, 0.4, 1.4, wx + 1.36, y0 + 0.93, wz, WOOD), box(0.12, 0.12, 1.9, wx + 0.8, y0 + 0.45, wz, IRON), box(0.12, 0.12, 1.9, wx - 0.8, y0 + 0.45, wz, IRON), box(2.4, 0.1, 0.1, wx + 3.1, y0 + 0.5, wz, DARK_WOOD));
+    for (const [u, k] of [[-0.8, -0.95], [-0.8, 0.95], [0.8, -0.95], [0.8, 0.95]]) { for (let i = 0; i < 4; i++) w.geos.push(box(1.0, 0.07, 0.07, wx + u, at(wx + u, wz + k) + 0.5, wz + k, DARK_WOOD, 0, (i * Math.PI) / 4)); w.foot.push([wx + u, wz + k]); }
+    w.geos.push(post(0.28, 0.28, 0.5, 8, wx - 0.8, y0 + 0.93, wz, DARK_WOOD), mound(0.5, 0.2, 8, wx - 0.8, y0 + 1.43, wz, LID), post(0.3, 0.26, 0.4, 7, wx + 0.1, y0 + 0.93, wz - 0.2, 0x8a7a5a), mound(0.3, 0.14, 7, wx + 0.1, y0 + 1.33, wz - 0.2, 0x8a7a5a), box(0.5, 0.35, 0.8, wx + 0.8, y0 + 0.93, wz + 0.2, 0x8a7a5a, 0.3)); }
+  // card tables with lanterns in the street in front of the shelter, a blank notice board
+  cardTable(w, x + 11.4, 257, 0.3); cardTable(w, x + 15.2, 256.4, -0.4);
+  lantern(w, x + 7.35, at(x + 7.35, 268.5) + 2.0, 268.5); lantern(w, 422.9, at(422.9, 272.4) + 0.1, 272.4); // lantern hung on the shelter front post, one at the hut door step
+  { const nx = x - 3.6, nz = 259;
+    for (const k of [-0.9, 0.9]) w.raw(box(0.1, 2.0, 0.1, nx, at(nx, nz + k), nz + k, DARK_WOOD), nx, nz + k);
+    w.geos.push(box(0.06, 1.1, 1.9, nx, at(nx, nz) + 0.9, nz, WOOD), box(0.02, 0.4, 0.3, nx - 0.04, at(nx, nz) + 1.4, nz - 0.5, 0xd8d0b8, 0, 0.1), box(0.02, 0.35, 0.28, nx - 0.04, at(nx, nz) + 1.1, nz + 0.1, 0xc8c0a8, 0, -0.1), box(0.02, 0.3, 0.25, nx - 0.04, at(nx, nz) + 1.5, nz + 0.5, 0xd8d0b8, 0, 0.05)); }
+  // wagon ruts down the street
+  for (let k = 0; k < 4; k++) for (const sx of [-0.9, 0.9]) thin(w, x - 0.4 + sx + (k % 2) * 0.15, 258 + k * 6.5, 0.14, 6.2, 0x5a3838, 0.03 * (k - 1.5), 0.02);
   return w.done(x, z);
 }
-function sceneMudas() { // S1E4: the maze drawn in the dirt by the fountain; S1E2: the cafe table. Card dressing: a well that is used (jugs, trough) and a bench at a door
+function sceneMudas() { // S1E4: the maze drawn in the dirt by the fountain; S1E2: the cafe table. Round 2: hitching rail, cook fire, jugs, crates, barrels, sacks
   const w = group("scene-las-mudas"), [x, z] = SCENE_SPOTS["las-mudas"];
   mazeMarks(w, x, z, 2.6, DIRT, 0.2, 0.11);
-  thin(w, x + 1.9, z + 1.4, 1.5, 0.06, 0x7a6244, 0.7, 0.05); // the stick that drew it
-  { const tx = MUDAS.x - 3.2, tz = MUDAS.z - 3.4, top = table(w, tx, tz, 1.1, 1.1, WOOD, 0.3);
-    for (const [u, v] of [[-1, 0], [1, 0.2]]) { const sx = tx + u * 0.85, sz = tz + v, sy = at(sx, sz); w.raw(post(0.2, 0.2, 0.42, 6, sx, sy, sz, DARK_WOOD), sx, sz); }
-    w.geos.push(post(0.05, 0.05, 0.09, 6, tx, top, tz, 0x8a7a62, 0, 0)); } // a cup on the table
-  for (const [jx, jz, r] of [[MUDAS.x + 2.2, MUDAS.z - 1.9, 0.2], [MUDAS.x + 2.7, MUDAS.z - 1.4, 0.16]]) { // clay water jugs by the well
+  scratchedStrip(w, x + 1.85, z + 1.35, 1.3, 0.05, 0x7a6244, 0.7); // the stick that drew it, lying flat on the dirt
+  { const tx = MUDAS.x - 4.2, tz = MUDAS.z - 2.6, top = table(w, tx, tz, 1.1, 1.1, WOOD, 0.3);
+    for (const [u, v] of [[-1, 0], [1, 0.2]]) { const sx = tx + u * 0.85, sz = tz + v, sy = at(sx, sz); w.raw(post(0.18, 0.2, 0.42, 6, sx, sy, sz, DARK_WOOD), sx, sz); w.geos.push(box(0.38, 0.05, 0.38, sx, sy + 0.42, sz, WOOD, 0.3)); }
+    w.geos.push(post(0.05, 0.05, 0.09, 6, tx - 0.12, top, tz + 0.05, 0x8a7a62), post(0.05, 0.05, 0.09, 6, tx + 0.15, top, tz - 0.1, 0x8a7a62), post(0.04, 0.05, 0.22, 6, tx + 0.05, top, tz + 0.12, 0x263822)); } // two cups and a bottle
+  for (const [jx, jz, r] of [[MUDAS.x + 2.2, MUDAS.z - 1.9, 0.2], [MUDAS.x + 2.7, MUDAS.z - 1.4, 0.16], [MUDAS.x + 2.3, MUDAS.z - 1.2, 0.14], [MUDAS.x + 6.9, MUDAS.z - 1.4, 0.18], [MUDAS.x - 3.6, MUDAS.z - 7.8, 0.19]]) { // clay water jugs
     const y = at(jx, jz); w.raw(post(r * 0.6, r, r * 2.1, 8, jx, y, jz, CLAY), jx, jz); w.geos.push(mound(r * 0.6, r * 0.5, 8, jx, y + r * 2.1, jz, CLAY));
   }
-  { const tx = MUDAS.x - 3.4, tz = MUDAS.z + 1.8; // a plank water trough
+  { const tx = MUDAS.x - 4.4, tz = MUDAS.z + 1.8; // plank water trough + hitching rail beside it
     for (const [px, pz, W, D] of [[tx, tz - 0.2, 1.8, 0.07], [tx, tz + 0.2, 1.8, 0.07], [tx - 0.9, tz, 0.07, 0.47], [tx + 0.9, tz, 0.07, 0.47]]) wall(w, px, pz, W, D, 0.4, DARK_WOOD, 0, "max", 0.05);
-    wall(w, tx, tz, 1.7, 0.4, 0.04, 0x14161c, 0, "max", 0.05); }
+    wall(w, tx, tz, 1.7, 0.4, 0.04, 0x1b2b38, 0, "max", 0.05);
+    const hz = tz + 0.65;
+    for (const u of [-1.2, 1.2]) w.raw(post(0.06, 0.08, 1.25, 5, tx + u, at(tx + u, hz), hz, DARK_WOOD), tx + u, hz);
+    w.geos.push(box(2.7, 0.09, 0.09, tx, at(tx, hz) + 1.05, hz, WOOD)); }
+  { const fx = MUDAS.x - 1.5, fz = MUDAS.z - 6.2, y = at(fx, fz); // cook fire with stone ring, embers, iron kettle, and firewood
+    for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU, sx = fx + Math.cos(a) * 0.65, sz = fz + Math.sin(a) * 0.65; w.geos.push(rock(0.2, 0.18, sx, at(sx, sz), sz, STONE, a)); w.foot.push([sx, sz]); }
+    w.geos.push(flat(fx - 0.42, fz - 0.42, fx + 0.42, fz + 0.42, y + 0.03, 0xd85820), flat(fx - 0.25, fz - 0.25, fx + 0.25, fz + 0.25, y + 0.04, 0xf08830));
+    w.geos.push(post(0.06, 0.07, 0.65, 5, fx - 0.18, y + 0.04, fz, DARK_WOOD, 1.2, 0.4), post(0.06, 0.07, 0.65, 5, fx + 0.15, y + 0.04, fz + 0.08, DARK_WOOD, -1.2, 2.1));
+    w.geos.push(post(0.2, 0.22, 0.24, 7, fx, y + 0.14, fz, IRON)); // iron kettle over coals
+    for (const [lx, lz, ly] of [[fx + 1.1, fz - 0.3, 0.2], [fx + 1.25, fz - 0.1, 0.35]]) wall(w, lx, lz, 0.7, 0.14, 0.14, DARK_WOOD, ly); }
+  crates(w, MUDAS.x + 6.8, MUDAS.z - 2.2, 0.35);
+  { const bx = MUDAS.x + 7.5, bz = MUDAS.z - 3.3, by = at(bx, bz); // iron-hooped barrel + grain sacks
+    w.raw(post(0.28, 0.28, 0.85, 8, bx, by, bz, DARK_WOOD), bx, bz); w.geos.push(post(0.295, 0.295, 0.05, 8, bx, by + 0.18, bz, IRON), post(0.295, 0.295, 0.05, 8, bx, by + 0.62, bz, IRON)); }
+  for (const [sx, sz, r] of [[MUDAS.x - 1.5, MUDAS.z + 7.1, 0.32], [MUDAS.x - 2.0, MUDAS.z + 7.4, 0.28]]) {
+    w.geos.push(mound(r, 0.42, 6, sx, at(sx, sz), sz, BAG)); w.foot.push([sx, sz]);
+  }
   { const h = MUDAS_PARTS.houses[0], c = Math.cos(h.yaw), sn = Math.sin(h.yaw), v = -(h.d / 2) - 0.45, px = h.x + 2.0 * c + v * sn, pz = h.z - 2.0 * sn + v * c; // a plank bench against the well-side wall
     const y0 = groundMin(footprint(px, pz, 1.6, 0.4, h.yaw)) - 0.05;
     for (const u of [-0.65, 0.65]) wall(w, px + u * c, pz - u * sn, 0.1, 0.34, 0.4, DARK_WOOD, h.yaw, y0, 0.05);
@@ -278,7 +478,7 @@ function sceneFort() { // S2E2-3: Craddock's Confederados: gallows and courtyard
     w.geos.push(flat(fx - 0.5, fz - 0.5, fx + 0.5, fz + 0.5, y + 0.03, 0x1c1814), post(0.07, 0.08, 0.7, 5, fx - 0.2, y + 0.04, fz, DARK_WOOD, 1.2, 0.5), post(0.07, 0.08, 0.7, 5, fx + 0.15, y + 0.04, fz + 0.1, DARK_WOOD, -1.2, 2.2));
     for (const [bx, bz, yw] of [[fx - 1.6, fz + 0.2, 0.2], [fx + 0.3, fz + 1.7, 1.7]]) wall(w, bx, bz, 1.5, 0.28, 0.28, WOOD, yw); }
   for (const [bx, bz] of [[x - 5.2, z - 0.4], [x - 4.4, z + 0.4]]) { const y = at(bx, bz); // water barrels by the courtyard well
-    w.raw(post(0.3, 0.3, 0.9, 8, bx, y, bz, DARK_WOOD), bx, bz); w.geos.push(post(0.315, 0.315, 0.05, 8, bx, y + 0.18, bz, IRON), post(0.315, 0.315, 0.05, 8, bx, y + 0.65, bz, IRON), flat(bx - 0.22, bz - 0.22, bx + 0.22, bz + 0.22, y + 0.91, 0x14110e)); }
+    w.raw(post(0.3, 0.3, 0.9, 8, bx, y, bz, DARK_WOOD), bx, bz); w.geos.push(post(0.315, 0.315, 0.05, 8, bx, y + 0.18, bz, IRON), post(0.315, 0.315, 0.05, 8, bx, y + 0.65, bz, IRON), mound(0.3, 0.025, 8, bx, y + 0.9, bz, LID)); }
   { const hx = x - 8, hz = z + 8.5; // hitching rail inside the west wall, clear of the gate lane
     for (const u of [-1.2, 1.2]) w.raw(post(0.07, 0.09, 1.3, 5, hx + u, at(hx + u, hz), hz, DARK_WOOD), hx + u, hz);
     w.geos.push(box(2.6, 0.1, 0.1, hx, at(hx, hz) + 1.05, hz, WOOD));
@@ -289,17 +489,124 @@ function sceneFort() { // S2E2-3: Craddock's Confederados: gallows and courtyard
     for (let i = 0; i < 9; i++) w.geos.push(box(0.5, 0.04, 0.05, lx, y + 0.35 + i * 0.46, lz, DARK_WOOD)); }
   return w.done(x, z);
 }
-function sceneEndline() { // S1E7: Ghost Nation masks on poles along the tracks, seen from the train
-  const w = group("scene-end-of-the-line"), F = endlineFrame(), yaw = Math.atan2(-F.tz, F.tx);
-  // S1E7: extend the existing trackside mask display by four poles. Broad, two-sided
-  // silhouettes stay legible from the overlook; no figures or speculative camp props.
-  for (let i = 0; i < 9; i++) {
-    const [px, pz] = F.at(-18 + i * 3.5, F.stubV + 2.6), y = at(px, pz), h = 2.6 + (i % 3) * 0.12;
-    w.raw(post(0.055, 0.085, h, 5, px, y, pz, DARK_WOOD), px, pz);
-    w.geos.push(box(0.5, 0.62, 0.09, px, y + h - 0.63, pz, MASK, yaw),
-      box(0.07, 0.52, 0.11, px, y + h - 0.58, pz, BONE, yaw));
+function sceneEndline() { // S1E7: Ghost Nation masks on poles at the park edge, buffer stop; Round 2: cairns, watch-fire + smoke, survey transit, rail-crew stores, spare ties, bench, lanterns, scrub
+  const w = group("scene-end-of-the-line"), F = endlineFrame(), { dx, dz, tx, tz } = F, yawD = Math.atan2(-dz, dx), yawL = yawD + 0.5 * Math.PI;
+  const face = (side) => { const nx = side * 0.87 * tx - 0.5 * dx, nz = side * 0.87 * tz - 0.5 * dz; return Math.atan2(nx, nz); }; // inward, turned toward the approach
+  [-9, -5.5, -2, 1.5].forEach((v, i) => [-1, 1].forEach((side, k) => {
+    const [px, pz] = F.at(side * 3.4, v);
+    bigMask(w, px, pz, face(side), 3.3 + ((i + k) % 3) * 0.2);
+    // Stone cairn around each pole base (S1E7)
+    for (let s = 0; s < 4; s++) {
+      const a = (s / 4) * TAU + i * 0.5, sx = px + Math.cos(a) * 0.28, sz = pz + Math.sin(a) * 0.28;
+      w.raw(rock(0.18, 0.16, sx, at(sx, sz) - 0.02, sz, STONE, a), sx, sz);
+    }
+  }));
+  // Conformed trodden path between the pole rows and standing pad at the rail (no stepped slab edges)
+  [-8.5, -5.5, -2.5, 0.3].forEach((v, i) => { const [px, pz] = F.at(0.15 * (i % 2), v); scratchedStrip(w, px, pz, 1.8, 2.8, 0x4a3a2e, yawL); });
+  { const [px, pz] = F.at(0, 2.0); scratchedStrip(w, px, pz, 5.4, 1.7, 0x4a3a2e, yawL); }
+  // Dark gravel ballast strip under the rail stub (u = -18..10, clear of the buffer stop)
+  for (let u = -18; u <= 10; u += 4) { const [px, pz] = F.at(u, F.stubV); scratchedStrip(w, px, pz, 4.1, 2.2, 0x3a3430, yawL); }
+  // Rocks along the ridge and by the rail
+  [[-7.2, 1.8, 0.7, 0.8], [7.6, 1.2, 0.6, 0.65], [-8.6, -1.4, 0.45, 0.5], [6.4, -2.2, 0.4, 0.45],
+    [-4.8, 4.1, 0.55, 0.5], [4.5, 4.2, 0.5, 0.48], [11.2, 3.6, 0.85, 0.9]].forEach(([u, v, r, hh], i) => {
+    const [px, pz] = F.at(u, v); w.raw(rock(r, hh, px, at(px, pz) - 0.05, pz, 0x58504a, i * 1.7), px, pz);
+  });
+  { // Buffer stop where the line ends at the foot of the rock + lantern post (S1E7)
+    const [bx, bz] = F.at(15.6, F.stubV), by = at(bx, bz);
+    for (const side of [-0.85, 0.85]) { const [px, pz] = F.at(15.6, F.stubV + side); w.raw(post(0.12, 0.15, 1.05, 6, px, at(px, pz), pz, DARK_WOOD), px, pz); }
+    w.geos.push(box(0.34, 0.3, 2.3, bx, by + 0.6, bz, 0x2e2822, yawL), box(0.36, 0.08, 2.3, bx, by + 0.92, bz, 0x6a3a2c, yawL));
+    const [sx, sz] = [bx + tx * 0.9, bz + tz * 0.9];
+    w.geos.push(box(0.5, 0.2, 2.1, sx, at(sx, sz), sz, 0x2e2822, yawL));
+    const [lx, lz] = F.at(14.6, F.stubV - 1.4), ly = at(lx, lz);
+    w.raw(post(0.05, 0.06, 1.9, 5, lx, ly, lz, DARK_WOOD), lx, lz);
+    w.geos.push(box(0.35, 0.05, 0.05, lx + dx * 0.14, ly + 1.82, lz + dz * 0.14, IRON, yawL));
+    lantern(w, lx + dx * 0.24, ly + 1.44, lz + dz * 0.24);
   }
-  const [cx, cz] = F.at(-5, F.stubV + 2.6);
+  // Lit lanterns on the two end posts of the lookout rail (S1E7 night visibility)
+  for (const u of [-F.railHalf, F.railHalf]) {
+    const [px, pz] = F.at(u, F.railV), py = at(px, pz);
+    w.raw(post(0.05, 0.06, 1.95, 5, px, py, pz, DARK_WOOD), px, pz);
+    w.geos.push(box(0.34, 0.05, 0.05, px - dx * 0.15, py + 1.88, pz - dz * 0.15, IRON, yawL));
+    lantern(w, px - dx * 0.26, py + 1.5, pz - dz * 0.26);
+  }
+  // Wooden overlook bench just inside the rail (west of center path) with hat & canteen (S1E7)
+  { const [bx, bz] = F.at(-1.8, 1.9), by = groundMin(footprint(bx, bz, 1.7, 0.5, yawL)) - 0.05;
+    for (const u of [-0.65, 0.65]) { const [lx, lz] = F.at(-1.8 + u, 1.9); w.raw(post(0.05, 0.06, by + 0.45 - at(lx, lz), 5, lx, at(lx, lz), lz, DARK_WOOD), lx, lz); }
+    w.geos.push(box(1.65, 0.07, 0.46, bx, by + 0.45, bz, WOOD, yawL));
+    hat(w, bx - tx * 0.35, by + 0.52, bz - tz * 0.35, HAT, 0.24);
+    w.geos.push(post(0.11, 0.11, 0.09, 8, bx + tx * 0.38, by + 0.52, bz + tz * 0.38, 0x5c5848, Math.PI / 2, yawL));
+  }
+  // Ghost Nation boundary watch-fire with static smoke, kettle tripod, log seats & firewood (S1E7 / S2E8)
+  { const [fx, fz] = F.at(-6.2, -3.8);
+    fireRing(w, fx, fz, true, true);
+    for (const [du, dv, rYaw] of [[-1.3, 0.4, yawD + 0.3], [0.4, -1.35, yawL - 0.2]]) {
+      const [lx, lz] = F.at(-6.2 + du, -3.8 + dv);
+      wall(w, lx, lz, 1.35, 0.28, 0.26, DARK_WOOD, rYaw, null, 0.04);
+    }
+    for (let i = 0; i < 4; i++) {
+      const [wx, wz] = F.at(-7.5 + (i % 2) * 0.22, -2.5 + Math.floor(i / 2) * 0.22);
+      w.raw(post(0.07, 0.08, 0.9, 5, wx, at(wx, wz), wz, WOOD, 0.15, yawD + i * 0.3), wx, wz);
+    }
+    // Leaning spears & hide shield on a wooden stand beside the watch-fire (S2E8 / S1E7)
+    const [sx, sz] = F.at(-7.8, -4.6), sy = at(sx, sz);
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * TAU + 0.3, lx = sx + Math.cos(a) * 0.28, lz = sz + Math.sin(a) * 0.28;
+      w.raw(post(0.02, 0.026, 2.2, 5, lx, at(lx, lz), lz, DARK_WOOD, -0.15, Math.atan2(sz - lz, lx - sx)), lx, lz);
+    }
+    w.raw(post(0.04, 0.05, 1.05, 5, sx + 0.6, at(sx + 0.6, sz), sz, DARK_WOOD), sx + 0.6, sz);
+    w.geos.push(box(0.52, 0.52, 0.06, sx + 0.6, sy + 0.38, sz + 0.05, BAG, yawD, 0, -0.15));
+  }
+  // Surveyor's tripod & brass transit by the east end of the lookout rail (S1E7)
+  { const [tx0, tz0] = F.at(4.8, 2.1), ty0 = at(tx0, tz0);
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * TAU + 0.4, lx = tx0 + Math.cos(a) * 0.42, lz = tz0 + Math.sin(a) * 0.42;
+      w.raw(post(0.025, 0.032, 1.42, 5, lx, at(lx, lz), lz, DARK_WOOD, -0.26, Math.atan2(tz0 - lz, lx - tx0)), lx, lz);
+    }
+    w.geos.push(box(0.24, 0.06, 0.24, tx0, ty0 + 1.32, tz0, IRON, yawL),
+      post(0.05, 0.05, 0.42, 8, tx0, ty0 + 1.42, tz0, 0x9c8248, Math.PI / 2, yawD));
+  }
+  // Rail-crew supply crates, water barrel, burlap sacks, coiled rope, pickaxe, shovel & lantern (S1E7)
+  { const [cx, cz] = F.at(4.8, -0.8);
+    crates(w, cx, cz, yawL + 0.15);
+    lantern(w, cx + 0.22, at(cx, cz) + 0.91, cz - 0.1);
+    const [bx, bz] = F.at(5.8, -1.1); barrel(w, bx, bz, DARK_WOOD);
+    for (const [su, sv, syw] of [[5.3, -1.7, 0.2], [5.7, -1.6, -0.4]]) {
+      const [sx, sz] = F.at(su, sv); wall(w, sx, sz, 0.55, 0.36, 0.24, 0x7c6e54, yawL + syw, null, 0.03);
+    }
+    const [rx, rz] = F.at(4.2, -1.4), ry = at(rx, rz);
+    w.raw(post(0.24, 0.24, 0.12, 8, rx, ry, rz, 0x8a7858), rx, rz); // coiled rope
+    const [px, pz] = F.at(4.3, -0.4), py = at(px, pz); // leaning shovel & pickaxe
+    w.raw(post(0.022, 0.025, 1.25, 5, px, py, pz, WOOD, 0.22, yawL), px, pz);
+    w.geos.push(box(0.22, 0.26, 0.03, px + tx * 0.12, py + 0.08, pz + tz * 0.12, IRON, yawL, 0.22));
+  }
+  // Stacked spare railroad ties & leaning broken wagon wheel east of the overlook (S1E7)
+  { for (let row = 0; row < 2; row++) for (let k = 0; k < 3 - row; k++) {
+      const [ux, uz] = F.at(7.2 + (k - (2 - row) * 0.5) * 0.42, 2.2);
+      if (row === 0) wall(w, ux, uz, 0.32, 1.75, 0.16, DARK_WOOD, yawL, null, 0.03);
+      else w.geos.push(box(0.32, 0.16, 1.75, ux, at(ux, uz) + 0.16, uz, DARK_WOOD, yawL));
+    }
+    const [wx, wz] = F.at(9.5, 2.8), wy = at(wx, wz);
+    w.raw(post(0.52, 0.52, 0.08, 10, wx, wy + 0.45, wz, WOOD, Math.PI / 2 - 0.25, yawD), wx, wz);
+    for (let s = 0; s < 4; s++) w.geos.push(box(0.05, 0.96, 0.05, wx, wy + 0.02, wz, DARK_WOOD, yawD, s * Math.PI / 4));
+  }
+  // Hitching rail, water trough & tethered horse outside the west pole row (S1E7 riders at the park border)
+  { const [hx, hz] = F.at(-6.6, -7.2);
+    for (const u of [-1.1, 1.1]) { const [px, pz] = F.at(-6.6 + u, -7.2); w.raw(post(0.06, 0.08, 1.25, 5, px, at(px, pz), pz, DARK_WOOD), px, pz); }
+    w.geos.push(box(2.4, 0.09, 0.09, hx, at(hx, hz) + 1.02, hz, WOOD, yawL));
+    const [tx1, tz1] = F.at(-6.6, -8.2); wall(w, tx1, tz1, 1.6, 0.48, 0.4, WOOD, yawL);
+    const [hrx, hrz] = F.at(-6.8, -6.1); horse(w, hrx, hrz, yawD + 0.35, 0x5c3824, 0x7a3a30);
+  }
+  // Desert agave/scrub clusters breaking up the bare dirt outside the walking path
+  const scrub = [[-5.6, -7.2], [-6.8, -1.2], [-7.5, 1.0], [-4.8, -8.5], [5.4, -5.8], [6.8, -4.2], [8.2, -1.8], [10.4, 0.5], [12.5, 2.2], [-9.2, -5.5], [-8.8, -2.5], [6.2, 0.8], [9.0, -3.5], [11.5, 4.2]];
+  scrub.forEach(([u, v], idx) => {
+    const [sx, sz] = F.at(u, v), sy = at(sx, sz), col = idx % 2 ? 0x3e5434 : 0x526042;
+    w.foot.push([sx, sz]);
+    for (let b = 0; b < 5; b++) {
+      const a = (b / 5) * TAU + idx * 0.7;
+      w.geos.push(box(0.11, 0.48 + (b % 2) * 0.12, 0.05, sx + Math.cos(a) * 0.12, sy, sz + Math.sin(a) * 0.12, col, a, 0.42));
+    }
+  });
+  const [cx, cz] = F.at(0, -2);
   return w.done(cx, cz);
 }
 function sceneGhost() { // S2E8: Akecheta's maze stone, drying rack, cooking tripod, firewood, clay jars, shield stand, leaning spears; S1E7: mask poles
@@ -344,7 +651,7 @@ function sceneGhost() { // S2E8: Akecheta's maze stone, drying rack, cooking tri
   const fx = -560, fz = -314, fy = at(fx, fz);
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * TAU + 0.2, lx = fx + Math.cos(a) * 1.05, lz = fz + Math.sin(a) * 1.05;
-    w.raw(post(0.035, 0.05, 1.9, 5, lx, at(lx, lz), lz, DARK_WOOD, -0.45, Math.atan2(fz - lz, lx - fx)), lx, lz);
+    w.raw(post(0.035, 0.05, 1.9, 5, lx, at(lx, lz), lz, DARK_WOOD, 0.5, Math.atan2(fz - lz, lx - fx)), lx, lz);
   }
   w.geos.push(
     post(0.015, 0.015, 0.65, 4, fx, fy + 0.95, fz, IRON),
@@ -375,48 +682,96 @@ function sceneGhost() { // S2E8: Akecheta's maze stone, drying rack, cooking tri
     const a = (i / 3) * TAU + 0.4, lx = spx + Math.cos(a) * 0.35, lz = spz + Math.sin(a) * 0.35, ly = at(lx, lz);
     w.raw(post(0.022, 0.028, 2.25, 5, lx, ly, lz, DARK_WOOD, -0.16, Math.atan2(spz - lz, lx - spx)), lx, lz);
   }
+  ghostLife(w);
   return w.done(sx, sz);
 }
 
 export const SCENES = Object.freeze([["dry-well", sceneDryWell], ["rail-bench", sceneRailBench], ["escalante", sceneEscalante], ["maze-hill", sceneMazeHill], ["cemetery", sceneCemetery],
   ["pariah", scenePariah], ["las-mudas", sceneMudas], ["fort-forlorn-hope", sceneFort], ["end-of-the-line", sceneEndline], ["ghost-nation", sceneGhost]]);
 export const SCENE_BUDGET = 420;
+export const SCENE_CAPS = Object.freeze({ pariah: 3890, "ghost-nation": 2937, "end-of-the-line": 3400, "maze-hill": 3600, "rail-bench": 2300, "dry-well": 4000, "escalante-halt": 4000, "mudas-halt": 4700 }); // per-place cap (tris) where the more-life pass added dressing; others use SCENE_BUDGET * 3
 export const buildScenes = () => SCENES.map(([id, build]) => ({ id, piece: build() }));
 
 // ---- halts: props placed from the stop's own frame (u along the line, v toward the platform) ----
+/** Requested rail forecourt dressing; the halt is an adaptation of Las Mudas, S1E4, not a shot reconstruction. */
+function mudasForecourt(w, P, yaw) {
+  const put = (u, v, f) => { const [x, z] = P(u, v); f(x, z); };
+  // Freight apron off the platform: planks follow the terrain, centre exit stays open.
+  for (const u of [-5.8, -5.4, -5, -4.6, -4.2, -3.8, -3.4, -3, -2.6, -2.2, -1.8, -1.4]) put(u, 7.7, (x, z) => wall(w, x, z, 0.36, 3.2, 0.13, WOOD, yaw));
+  // Braced freight crates, each with individual side boards and lid battens.
+  for (const [u, v, h] of [[-5.4, 8.3, .8], [-4.3, 8.5, 1.1], [-2.6, 8.6, .7], [5, 7.8, .8]]) put(u, v, (x, z) => {
+    const base = wall(w, x, z, .9, .8, h, CRATE, yaw).y;
+    for (const side of [-1, 1]) for (let i = 0; i < 5; i++) {
+      const a = (i - 2) * .17, b = side * .415;
+      w.geos.push(box(.14, h, .025, x + a * Math.cos(yaw) + b * Math.sin(yaw), base, z - a * Math.sin(yaw) + b * Math.cos(yaw), i % 2 ? WOOD : LID, yaw));
+    }
+    for (const a of [-.32, .32]) w.geos.push(box(.075, .06, .85, x + a * Math.cos(yaw), base + h, z - a * Math.sin(yaw), DARK_WOOD, yaw));
+  });
+  // Water casks with staves and iron hoops, beside the freight rather than in the walking lane.
+  for (const [u, v] of [[-6.8, 8.5], [-6.8, 7.5], [5.8, 8.5]]) put(u, v, (x, z) => {
+    const y = at(x, z); w.raw(post(.4, .4, .95, 12, x, y, z, BAG), x, z);
+    for (let i = 0; i < 12; i++) { const a = i * TAU / 12; w.geos.push(box(.045, .92, .045, x + Math.cos(a) * .4, y, z + Math.sin(a) * .4, WOOD, a)); }
+    for (const h of [.13, .72]) w.geos.push(post(.425, .425, .065, 12, x, y + h, z, IRON));
+    w.geos.push(mound(.4, .025, 12, x, y + .95, z, LID));
+  });
+  // Waiting wagon, four solid low-poly wheels with iron tyres and spoke overlays.
+  put(5.2, 11, (x, z) => {
+    const y = at(x, z), c = Math.cos(yaw), s = Math.sin(yaw);
+    const B = (u, v, h, W, H, D, col, rz = 0) => w.geos.push(box(W, H, D, x + u*c + v*s, y+h, z-u*s+v*c, col, yaw, rz));
+    B(0,0,.8,2.8,.16,1.5,DARK_WOOD);
+    for (const v of [-.74,.74]) for (const h of [.98,1.18,1.38]) B(0,v,h,2.8,.16,.07,WOOD);
+    for (const u of [-1.35,1.35]) B(u,0,.96,.08,.58,1.5,WOOD);
+    for (const u of [-.9,.9]) {
+      B(u,0,.48,.12,.12,2,IRON);
+      for (const v of [-.94,.94]) {
+        const wx=x+u*c+v*s,wz=z-u*s+v*c;
+        w.geos.push(disc(.5,.11,12,wx,at(wx,wz),wz,IRON,yaw+Math.PI/2),disc(.43,.13,12,wx,at(wx,wz)+.07,wz,DARK_WOOD,yaw+Math.PI/2));
+        for (let i=0;i<4;i++) B(u,v,.48,.9,.045,.15,LID,i*Math.PI/4);
+      }
+    }
+    for (const v of [-.38,.38]) B(2.4,v,.68,2.5,.09,.09,DARK_WOOD);
+    B(-.6,0,.96,.8,.65,.75,CRATE); B(.5,0,.96,.7,.48,.8,BAG);
+  });
+  put(9.4, 11, (x,z) => horse(w,x,z,yaw,0x694932));
+  // Two-wheel freight handcart parked beside the loading apron.
+  put(-3.4, 10.5, (x,z) => {
+    const y=at(x,z); w.geos.push(box(1.4,.12,.85,x,y+.5,z,WOOD,yaw));
+    for (const k of [-.52,.52]) { const wx=x+Math.sin(yaw)*k,wz=z+Math.cos(yaw)*k; w.geos.push(disc(.32,.1,10,wx,at(wx,wz),wz,IRON,yaw+Math.PI/2)); w.foot.push([wx,wz]); }
+    for (const k of [-.3,.3]) w.geos.push(box(1.9,.07,.07,x+Math.cos(yaw)*.65+Math.sin(yaw)*k,y+.55,z-Math.sin(yaw)*.65+Math.cos(yaw)*k,DARK_WOOD,yaw));
+    w.geos.push(box(.7,.65,.65,x,y+.62,z,CRATE,yaw));
+  });
+  // Lamp-lit approach and paired worn wheel ruts toward the village; no invented lettering.
+  for (const u of [-7.5, 7.5]) put(u, 7, (x,z) => { const y=at(x,z);w.raw(post(.055,.08,2.8,6,x,y,z,DARK_WOOD),x,z);lantern(w,x,y+2.35,z); });
+  for (let i=0;i<8;i++) for (const u of [-.8,.8]) put(u, 8+i*2, (x,z) => scratchedStrip(w,x,z,.16,1.95,0x72573e,yaw));
+}
+
 export function buildHaltScene(hl) {
   const rot = hl.plat.rot, tx = Math.sin(rot), tz = Math.cos(rot), nx = Math.cos(rot) * hl.side, nz = -Math.sin(rot) * hl.side;
   const P = (u, v) => [hl.x + tx * u + nx * v, hl.z + tz * u + nz * v], yawAlong = rot + Math.PI / 2, w = group("scene-halt-" + hl.id);
   const into = (u, v, f) => { const [x, z] = P(u, v); f(x, z); return [x, z]; };
-  if (hl.id === "forlorn") into(6, 6.8, (x, z) => flagPole(w, x, z, GRAY_FLAG, 4, 1.4, 0.8, rot)); // gray Confederado flag on the halt post
+  if (hl.id === "forlorn") forlornHaltLife(w, P, rot, yawAlong);
   else if (hl.id === "mudas") into(-5, 7.2, (x, z) => { // cantina sign
     for (const k of [-0.8, 0.8]) { const [px, pz] = P(-5 + k, 7.2), y = at(px, pz); w.raw(post(0.06, 0.08, 2.4, 5, px, y, pz, WOOD), px, pz); }
     w.geos.push(box(1.9, 0.6, 0.06, x, at(x, z) + 1.7, z, BARN, yawAlong), box(0.4, 0.3, 0.07, x, at(x, z) + 1.85, z, 0xd8c070, yawAlong), box(0.9, 0.06, 0.07, x, at(x, z) + 1.75, z, 0xd8c070, yawAlong));
-  });
-  else if (hl.id === "pariah") { // freight car stub with nitro crates, and a poker table
-    const [cx, cz] = P(-1, 9.5), s = wall(w, cx, cz, 6.4, 2.4, 2.3, BARN, yawAlong);
-    w.geos.push(box(6.6, 0.14, 2.6, cx, s.y + 2.3, cz, 0x3a2a24, yawAlong), box(0.12, 1.6, 0.06, cx, s.y + 0.3, cz - 0.0, 0x24180f, yawAlong)); // roof, door slot
-    { // battens, sliding door, rail, corner posts on both sides
-      const cy = Math.cos(yawAlong), sy = Math.sin(yawAlong), Q = (u, v) => [cx + u * cy + v * sy, cz - u * sy + v * cy], PL = 0x4a2a22, DR = 0x3a2420;
-      for (const sg of [-1, 1]) {
-        const vv = sg * 1.24;
-        for (let i = 0; i < 12; i++) { const [bx, bz] = Q(-3.0 + i * 0.545, vv); if (Math.abs(-3.0 + i * 0.545 - 0.4) > 0.9) w.geos.push(box(0.09, 1.95, 0.04, bx, s.y + 0.25, bz, PL, yawAlong)); }
-        const [dx, dz] = Q(0.4, vv + sg * 0.02), [rx, rz] = Q(0.9, vv + sg * 0.06), [hx, hz] = Q(-0.2, vv + sg * 0.07);
-        w.geos.push(box(1.7, 1.95, 0.06, dx, s.y + 0.25, dz, DR, yawAlong), box(3.4, 0.09, 0.1, rx, s.y + 2.12, rz, 0x24180f, yawAlong), box(0.06, 0.4, 0.06, hx, s.y + 1.0, hz, IRON, yawAlong));
-        for (const u of [-3.1, 3.1]) { const [qx, qz] = Q(u, vv); const gq = heightAt(qx, qz) - 0.05; w.geos.push(box(0.16, s.y + 2.3 - gq, 0.1, qx, gq, qz, 0x24180f, yawAlong)); }
-      }
+    // Dark plank seams on both faces; merged with the sign into the existing halt mesh.
+    for (const side of [-1, 1]) for (const dy of [0.2, 0.4]) {
+      const v = side * 0.036;
+      w.geos.push(box(1.86, 0.018, 0.012, x + Math.sin(yawAlong) * v, at(x, z) + 1.7 + dy, z + Math.cos(yawAlong) * v, DARK_WOOD, yawAlong));
     }
-    const [kx, kz] = P(3.4, 8.3); crates(w, kx, kz, yawAlong);
-    const [tx2, tz2] = P(-6, 8); const top = table(w, tx2, tz2, 1.3, 1.3, 0x2f5a3a, rot);
-    w.geos.push(box(0.14, 0.01, 0.2, tx2 - 0.2, top + 0.005, tz2, 0xe8e0c8, rot + 0.3), box(0.14, 0.01, 0.2, tx2 + 0.1, top + 0.005, tz2 + 0.15, 0xe8e0c8, rot - 0.2));
+  });
+  else if (hl.id === "pariah") pariahHaltLife(w, P, rot, yawAlong);
+  else if (hl.id === "endline") { // masks on poles across the tracks from the platform, plus a second rank, cairns and brush (endline-halt-life.js)
+    for (let i = 0; i < 5; i++) { const [x, z] = P(-8 + i * 4, -5.2); bigMask(w, x, z, yawAlong, 2.9 + (i % 2) * 0.2); }
+    endlineHaltLife(w, P, rot, yawAlong, bigMask);
   }
-  else if (hl.id === "endline") for (let i = 0; i < 5; i++) { const [x, z] = P(-8 + i * 4, -5.2); maskPole(w, x, z, yawAlong); } // masks on poles across the tracks from the platform
   else if (hl.id === "escalante") { // rail stub half buried in sand
     const [sx, sz] = P(-1, -5), y = at(sx, sz);
     w.raw(mound(3, 0.7, 10, sx, y, sz, groundColorAt(sx, sz, "night"), groundColorAt(sx, sz, "day")), sx, sz + 3);
     for (let i = 0; i < 4; i++) { const [px, pz] = P(2.4 + i * 1.3, -5); wall(w, px, pz, 0.3, 1.5, 0.12, DARK_WOOD, yawAlong, "max", 0.03); }
     for (const k of [-0.5, 0.5]) { const [rx, rz] = P(4.6, -5 + k); wall(w, rx, rz, 4.4, 0.1, 0.2, IRON, yawAlong, "max", 0.03); }
+    escalanteHaltLife(w, P, yawAlong); // collapsed boardwalks, shutters, footings, rubble (escalante-halt-life.js)
   }
+  if (hl.id === "mudas") { mudasForecourt(w, (u, v) => P(u, -v), yawAlong); mudasHaltLife(w, (u, v) => P(u, -v), yawAlong, horse); }
   const [cx, cz] = P(0, 6);
   return w.geos.length ? w.done(cx, cz) : null;
 }

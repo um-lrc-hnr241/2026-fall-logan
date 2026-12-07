@@ -7,7 +7,8 @@ const ctx = (x = -70, z = -120) => ({ pose: { x, y: 0, z } });
 test("draw calls <= 2 and triangles <= 2000", () => {
   const a = createAmbient({ tier: "high" });
   assert.equal(a.meshes.length, 2);
-  a.update(0.016, ctx(-420, 370));
+  const esc = FLOCKS.find((f) => f.id === "escalante");
+  a.update(0.016, ctx(esc.x, esc.z));
   const s = a.state();
   assert.ok(s.drawCalls <= 2);
   assert.ok(s.birdTris + s.dust <= 2000, "points count as 1 tri each at most");
@@ -54,9 +55,10 @@ test("dust stays within 60 m of the player and follows them", () => {
 
 test("update() allocates no new buffers", () => {
   const a = createAmbient({ tier: "high" });
-  a.update(0.016, ctx(-420, 370));
+  const esc = FLOCKS.find((f) => f.id === "escalante");
+  a.update(0.016, ctx(esc.x, esc.z));
   const pa = a.dust.geometry.getAttribute("position"), arr = pa.array, ma = a.birds.instanceMatrix.array;
-  const c = ctx(-420, 370);
+  const c = ctx(esc.x, esc.z);
   for (let i = 0; i < 500; i++) a.update(0.016, c);
   assert.equal(a.dust.geometry.getAttribute("position"), pa);
   assert.equal(pa.array, arr);

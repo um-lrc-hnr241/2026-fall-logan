@@ -192,7 +192,7 @@ export function initInteract(app, env = {}) {
   if (app.bus && typeof app.bus.on === "function") {
     app.bus.on("walk:start", (e) => { walkId = e && e.id ? e.id : null; });
     // any reader (click-arrival, E, door, map "Read it") remembers its place; closing it stands you at the approach point facing the street
-    app.bus.on("place:open", (e) => { if (e && e.id) threshold.opened(e.id); });
+    app.bus.on("place:open", (e) => { if (e && e.id) threshold.opened(e.id, { via: e.via, pose: app.controls && typeof app.controls.pose === "function" ? app.controls.pose() : null }); });
     // reader closed back to WALK (or MAP): stand in the street at the approach point, facing away from the door
     app.bus.on("mode:enter", (e) => {
       const back = threshold.modeEnter(e);

@@ -26,7 +26,7 @@ TIERS = (sys.argv[2] if len(sys.argv) > 2 else "low,medium,high").split(",")
 CAPS = {"high": (120, 200000), "medium": (90, 120000), "low": (64, 60000)}  # low calls 60 -> 64: the four scene-prop meshes (dry-well, rail-bench, maze-hill, cemetery, all within SHOW_R 300 of the gate) are intended new cost
 # extra calls, extra solid + hull tris. Tris = measured + 5% (high 23704, medium 20776, low 8336): the cost is the owner-approved show cast
 # (14 Sweetwater show folk + 5 scene figures); the looks are already plain boxes, so trimming could not reach the old caps without hurting them.
-CROWD_BUDGET = {"high": (2, 24900), "medium": (2, 21900), "low": (1, 8800)}
+CROWD_BUDGET = {"high": (2, 26300), "medium": (2, 23000), "low": (1, 9200)}  # Dec 6 lead: +18 tris per face (face detail item 18) put low at 9,038; medium 22,468, high 25,612; was low 8800, medium 21900, high 24900
 FOLK = {"high": 18, "medium": 12, "low": 6}
 
 

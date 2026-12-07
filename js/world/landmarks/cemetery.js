@@ -2,9 +2,9 @@
 // a few rough headstones, a fence with a gap for a gate, one dead tree. Location pass (loc-graveyard): solid crosses (flat paper crosses vanished edge-on),
 // capped headstones, grave mounds, gate posts at the gap, a fallen cross and a field of crosses outside the fence (S1E5 field of crosses, as the card says). Budget measured below.
 import { heightAt } from "../height.js";
-import { box, mound, post, rng, groundMin, footprint, piece } from "./parts.js";
+import { box, mound, post, rng, groundMin, footprint, piece, rock } from "./parts.js";
 
-export const CEMETERY = Object.freeze({ id: "cemetery", x: -70, z: -120, half: 7, budget: 781 });
+export const CEMETERY = Object.freeze({ id: "cemetery", x: -70, z: -120, half: 7, budget: 3109 });
 const WHITE = 0xd2cec2, STONE = 0x6c6c68, CAP = 0x86847c, FENCE = 0x6a5e50, DEAD = 0x3e362e, DIRT = 0x3a3028;
 
 /** A white cross with thickness (20 tris): upright and cross-bar boxes, leaning rz about the foot, turned ry. Seen edge-on it still has a body. */
@@ -50,5 +50,34 @@ export function buildCemetery() {
     pcs.push(piece("gate-posts", geos, cx, gz, groundMin(ps) - 0.05, ps)); }
   { const x = cx + 4.8, z = cz - 4.6, y = at(x, z);
     pcs.push(piece("dead-tree", [post(0.1, 0.24, 3.6, 5, x, y, z, DEAD), post(0.04, 0.08, 1.8, 4, x, y + 2.3, z, DEAD, -0.9, 0.3), post(0.04, 0.08, 1.5, 4, x, y + 2.7, z, DEAD, 0.8, -0.4)], x, z, y, [[x, z]])); }
+  // S1E5 Contrapasso: the burial ground reads as a field, not a tiny isolated pen.
+  // Seven staggered plots continue the anonymous, weathered crosses over the dry ground.
+  // Keep the south approach and the central aisle open; all dressing shares the place mesh.
+  const rows = [[-17, -16, 6], [1, -17, 6], [-18, -11, 6], [3, -11, 6],
+    [-19, -5, 6], [10, 2, 6], [-18, 6, 6]];
+  rows.forEach(([u, v, n], row) => {
+    for (let i = 0; i < n; i++) {
+      const x = cx + u + i * 2.35 + R() * 0.35, z = cz + v + R() * 0.6, y = at(x, z);
+      const h = 0.95 + R() * 0.5, turn = R() * 0.36 - 0.18, lean = R() * 0.16 - 0.08;
+      const mz = z + 1.0, my = at(x, mz), earth = mound(0.62, 0.19, 12, x, my, mz, 0x655747);
+      // Elongated earth beds and two exposed stones break up the otherwise empty dirt.
+      earth.translate(-x, -my, -mz); earth.scale(0.8, 1, 1.5); earth.translate(x, my, mz);
+      pcs.push(piece(`outer-plot-${row}-${i}`, [
+        ...solidCross(h, x, y, z, i % 3 ? WHITE : 0xb6b0a1, turn, lean), earth,
+        box(0.045, h * 0.3, 0.085, x, y, z, FENCE, turn, lean),
+        rock(0.13, 0.12, x - 0.42, at(x - 0.42, mz), mz, STONE, turn),
+        rock(0.11, 0.09, x + 0.42, at(x + 0.42, mz + 0.4), mz + 0.4, CAP, -turn)
+      ], x, z, y, [[x, z]]));
+    }
+  });
+  // Complete the southern boundary on either side of the existing 2.8 m gate gap.
+  // The foot posts seat each span on the shallow ground without blocking the gate.
+  for (const side of [-1, 1]) {
+    const x = cx + side * 4.2, z = cz + H, y = at(x, z);
+    pcs.push(piece(`south-rail-${side}`, [0.38, 0.9].map((h) =>
+      box(5.6, 0.12, 0.1, x, y + h, z, FENCE)), x, z, y, [[x, z]]));
+    // A short foot below the rail anchors the piece for terrain-seating checks.
+    pcs[pcs.length - 1].geos.push(box(0.14, 0.5, 0.14, x, y, z, FENCE));
+  }
   return pcs;
 }

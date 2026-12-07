@@ -10,7 +10,7 @@ import { PAL } from "../style/materials.js";
 
 const SKIN = 0xcfa586;
 const BOOT = 0x2a1c16;
-const EYE = 0x1a1210;
+const EYE = 0x1a1210, BROW = 0x3a2a20, NOSE = 0xb88c6e, MOUTH = 0x6a2a24;
 const LANTERN_IRON = 0x2b2630;
 
 const cyl = (rt, rb, h, seg = 8) => new THREE.CylinderGeometry(rt, rb, h, seg);
@@ -38,7 +38,12 @@ function legs(k, color, h = 0.85, spread = 0.16) {
 
 function head(k, y, hair) {
   k.geo(sph(0.18), 0, y, 0, SKIN, { outline: true });
-  for (const x of [-0.07, 0.07]) k.box(0.035, 0.045, 0.02, x, y + 0.02, 0.17, EYE);
+  for (const x of [-0.07, 0.07]) {
+    k.box(0.035, 0.045, 0.02, x, y + 0.02, 0.17, EYE);
+    k.box(0.06, 0.014, 0.02, x, y + 0.066, 0.168, BROW);
+  }
+  k.box(0.036, 0.06, 0.05, 0, y - 0.025, 0.178, NOSE);
+  k.box(0.08, 0.014, 0.02, 0, y - 0.08, 0.158, MOUTH);
   if (hair) hair(k, y);
 }
 

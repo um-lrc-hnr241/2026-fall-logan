@@ -6,6 +6,7 @@ import { heightAt } from "../height.js";
 import { box, flat, conform, piece, fromTris, quad } from "./parts.js";
 import { bakeColor } from "../merge.js";
 import { MESA, WALLS, FURNITURE, toWorld, mesaBase } from "./mesa-plan.js";
+import { mesaDressing } from "./mesa-dressing.js";
 
 export { MESA };
 const CONCRETE = 0xc9ccd0, INT_CONCRETE = 0x6b6f76, CEILING = 0x6a7078, DARK = 0x4a4f58, GLASS = 0x4a6a80, GLASS_WARM = 0x8c7058, WHITE = 0xe9ecef, GREY = 0x9aa0a8, COOL = 0xdcefff, WARM = 0xffc080;
@@ -27,7 +28,7 @@ function floorGeos() {
     (lists[key] ||= []).push(...quad(...[a, b, c, d].map(([uu, yy, vv]) => [MESA.x + uu, yy, MESA.z + vv])));
   };
   for (let u = -14.6; u < 14.6 - 0.01; u += C) for (let v = -10.6; v < 10.6 - 0.01; v += C) cell(u, v, zoneOf(u + 1, v + 1));
-  for (let u = -6; u < 6; u += C) for (let v = 11; v < 17; v += C) cell(u, v, "apron");
+  for (let u = -6; u < 6; u += C) for (let v = 11; v < 23; v += C) cell(u, v, "apron");
   return Object.entries(lists).map(([key, list]) => bakeColor(fromTris(list), tint(FLOOR[key.slice(0, -1)], key.endsWith("1") ? 1.12 : 0.92)));
 }
 
@@ -135,5 +136,6 @@ export function buildMesa() {
     river.slice(1).forEach((p, i) => { const [a0, b0] = at(river[i]), [a1, b1] = at(p); lit.push(bar("z", lx, a0, b0, a1, b1, 0.05, 0.05, 0x9fe0ff)); });
     for (const [a, b] of [[0.3, 0.4], [0.5, 0.7], [0.75, 0.35], [0.45, 0.25], [0.65, 0.85]]) { const [za, ya] = at([a, b]); lit.push(box(0.05, 0.2, 0.2, lx, ya - 0.1, za - 0.1, 0xffd89a)); }
     pcs.push(piece("map-panel", wall, px, pz, F, [])); pcs.push(glowPiece("map-lit", lit, px, pz, F)); }
+  pcs.push(...mesaDressing(F, top)); // round 2 "more life": set dressing merged into the same two meshes
   return pcs;
 }

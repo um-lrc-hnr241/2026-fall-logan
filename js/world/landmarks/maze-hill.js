@@ -6,7 +6,7 @@ import { LANDMARKS } from "../biome-data.js";
 
 const H = LANDMARKS.mazeHill;
 export const MAZE_HILL = Object.freeze({ id: "maze-hill", x: H.x, z: H.z, r: H.r, pedestal: [H.x - H.r - 3.5, H.z + 3], budget: 520 });
-const STONE = 0x7e7a72, DARK = 0x4a4640, WOOD = 0x5c4630, SAND = 0xa8946a, FLOOR = 0x2c231a;
+const STONE = 0xb9bba9, DARK = 0x4a4640, WOOD = 0x5c4630, SAND = 0xa8946a, FLOOR = 0x2c231a;
 
 export function buildMazeHill() {
   const pcs = [], R = rng(31), [px, pz] = MAZE_HILL.pedestal;
@@ -33,7 +33,7 @@ export function buildMazeHill() {
   }
   for (let i = 0; i < 8; i++) { // cairn ring at the foot of the hill
     const a = (i / 8) * Math.PI * 2 + 0.2, r = MAZE_HILL.r + 6, x = MAZE_HILL.x + r * Math.cos(a), z = MAZE_HILL.z + r * Math.sin(a), y = heightAt(x, z) - 0.05;
-    pcs.push(piece(`cairn-${i}`, rock(0.7 + R() * 0.3, 0.9 + R() * 0.5, x, y, z, i % 2 ? STONE : DARK, R() * 3), x, z, y, [[x, z]]));
+    pcs.push(piece(`cairn-${i}`, rock(0.7 + R() * 0.3, 0.9 + R() * 0.5, x, y, z, STONE, R() * 3), x, z, y, [[x, z]]));
   }
   return pcs;
 }

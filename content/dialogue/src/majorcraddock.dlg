@@ -1,0 +1,33 @@
+character: majorcraddock
+name: Major Craddock
+status: DRAFT
+thinker: hegel
+overhead: none
+src: none
+farewell: Move along.
+# src: S2E2 Reunion; S2E4 The Riddle of the Sphinx. Original lines are not show quotes.
+
+== start ==
+if seen(majorcraddock.met) -> return_visit
+set majorcraddock.met
+Major Craddock: "Major Craddock. What is your business here?"
+  * "What is this place?" -> detail
+  * "Who are your men?" -> scene
+  * (leave)
+
+== detail ==
+Major Craddock: "Fort Forlorn Hope. Speak plainly."
+  * "Who are your men?" -> scene
+  * (leave)
+
+== scene ==
+Major Craddock: "Confederados. Now, what do you want?"
+  * "What is this place?" -> detail
+  * (leave)
+
+== return_visit ==
+Major Craddock: "You again. State your business."
+  * "What is this place?" -> detail
+  * "Who are your men?" -> scene
+  * "Let me ask again." -> detail
+  * (leave)

@@ -51,7 +51,7 @@ def settle(pg):
 
 PLACES = [
     # id, standing point, yaw (rad), far shot point, far yaw
-    ("escalante", (-395, 404), 0.0, (-381, 420), 0.5),
+    ("escalante", (-352, -395), 0.0, (-338, -379), 0.5),  # Dec 6: site moved by (+43, -799) next to its halt
     ("maze-hill", (196, 173), -math.pi / 2, (195.5, 176), -1.107),
     ("cemetery", (-70, -113), 0.0, (-70, -96), 0.0),
 ]

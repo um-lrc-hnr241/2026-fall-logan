@@ -2,7 +2,7 @@
 // A person pin is always available (no 'found' gate). Clicking it fast-travels the player to stand PERSON_STAND m in front of
 // the figure, on walkable ground, facing them. Figures are read live ({x, z, yaw} of the sim figure: forward is (sin yaw, cos yaw)),
 // so a walker is met where it is now.
-import { walkable as groundWalkable } from "../world/height.js";
+import { walkable as groundWalkable, heightAt } from "../world/height.js";
 import { LIMITS } from "../world/biome-data.js";
 import { distanceToCollider } from "../world/layout.js";
 import { allSolids } from "../world/solids.js";
@@ -14,7 +14,7 @@ export const STR = Object.freeze({ people: "People", on: "People: on", off: "Peo
 /** yaw that makes the walker's forward (-sin yaw, -cos yaw) point from (ax, az) at (tx, tz) (same as region.js yawToward). */
 const yawToward = (ax, az, tx, tz) => Math.atan2(-(tx - ax), -(tz - az));
 
-export const SOLID_MARGIN = 0.4; // m kept clear of every open-world solid (Mesa walls and furniture, ranch, buttes...)
+export const SOLID_MARGIN = 0.5; // m (player radius 0.4 + camera near plane 0.1) kept clear of every open-world solid (Mesa walls and furniture, ranch, buttes...)
 /** True when (x, z) is at least `margin` m outside every open-world solid (solids.js, which includes the Mesa lab rects). */
 export function solidsClear(x, z, margin = SOLID_MARGIN) {
   const all = allSolids();
@@ -26,8 +26,26 @@ export function solidsClear(x, z, margin = SOLID_MARGIN) {
  * Where the player stands to meet a figure: PERSON_STAND m in front of it (the way it faces), else the nearest clear angle around it.
  * `clear(x, z)` is an optional extra test (town walls); the ground test is the terrain walkable rule. Returns {x, z, yaw, pitch}.
  */
+const SOLID_TALL = 30; // solids.js TALL: colliders carry top = ground + height + 30
+const SIGHT_H = 1.4; // m: solids lower than this (desks, benches) do not hide a standing figure
+/** True when no tall solid stands between (x, z) and the figure (a wall in between puts the visitor outside the room, looking at a flat wall). */
+export function seesFigure(x, z, fx, fz) {
+  const all = allSolids().filter((c) => c.top - SOLID_TALL - heightAt(c.cx ?? c.ax, c.cz ?? c.az) > SIGHT_H), n = Math.ceil(Math.hypot(fx - x, fz - z) / 0.05);
+  for (let i = 0; i < n; i++) { // the last 0.5 m is skipped: the figure may stand against furniture
+    const t = i / n, px = x + (fx - x) * t, pz = z + (fz - z) * t;
+    if (Math.hypot(fx - px, fz - pz) < 0.5) break;
+    for (let j = 0; j < all.length; j++) if (distanceToCollider(all[j], px, pz) < 0) return false;
+  }
+  return true;
+}
+
 export function personApproach(fig, { walkable = groundWalkable, clear = null } = {}) {
-  const ok = (x, z) => walkable(x, z, LIMITS.player) && solidsClear(x, z) && (!clear || clear(x, z));
+  for (const los of [true, false]) { const r = approachPass(fig, walkable, clear, los); if (r) return r; }
+  return { x: fig.x, z: fig.z + PERSON_STAND, yaw: yawToward(fig.x, fig.z + PERSON_STAND, fig.x, fig.z), pitch: 0 };
+}
+
+function approachPass(fig, walkable, clear, los) {
+  const ok = (x, z) => walkable(x, z, LIMITS.player) && solidsClear(x, z) && (!clear || clear(x, z)) && (!los || seesFigure(x, z, fig.x, fig.z));
   const base = Math.atan2(Math.cos(fig.yaw || 0), Math.sin(fig.yaw || 0)); // direction (in the x-z plane, atan2(z, x)) the figure faces
   for (const d of [PERSON_STAND, PERSON_STAND * 0.75, PERSON_STAND * 0.5, PERSON_STAND * 1.5, PERSON_STAND * 2, PERSON_STAND * 0.35]) {
     for (let k = 0; k < 24; k++) {
@@ -36,7 +54,7 @@ export function personApproach(fig, { walkable = groundWalkable, clear = null } 
       if (ok(x, z)) return { x, z, yaw: yawToward(x, z, fig.x, fig.z), pitch: 0 };
     }
   }
-  return { x: fig.x, z: fig.z + PERSON_STAND, yaw: yawToward(fig.x, fig.z + PERSON_STAND, fig.x, fig.z), pitch: 0 };
+  return null;
 }
 
 /** One pin per named figure: [{id:"person:<id>", kind:"person", ref, label, season, role, x, z, found:true, arrive}]. */

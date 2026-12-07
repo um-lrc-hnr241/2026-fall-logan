@@ -63,8 +63,8 @@ def run(ctx):
         c.ok(info["font"].startswith('"Alfa Slab One"') and info["fontOk"], f"h1 in Alfa Slab One, loaded ({info['font'][:40]})")
         c.ok(info["h1"].strip() == "Build 3", "h1 reads Build 3")
         chips = info["chips"]
-        c.ok(len(chips) == 6 and chips == sorted(chips) and chips[-1] is True and chips[0] is False, f"6 chips, dashed ones last {chips}")
-        c.ok(info["first"] == "ian", f"first card is a posted paper ({info['first']})")
+        c.ok(len(chips) == 6 and chips == sorted(chips) and chips[0] is False, f"6 chips, dashed ones last (none left once every member posted) {chips}")
+        c.ok(info["first"] in ("aaron", "ian"), f"first card is a posted paper ({info['first']})")
         # 46rem centred Build column wraps the six name chips onto three rows (was 300 at 72rem); matches test_embed.
         c.ok(info["top"] <= 360 and info["headH"] <= 330, f"first paper top {info['top']:.0f}px, head band {info['headH']:.0f}px")
         c.ok(info["back"] != "none", "embed-only 'Back to the town' link shows")

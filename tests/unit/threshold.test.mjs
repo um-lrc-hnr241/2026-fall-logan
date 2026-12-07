@@ -247,3 +247,19 @@ test("a street run past every door at x = -6 and x = +6 at RUN_SPEED never fires
   }
   assert.ok(DOOR_DEPTH + 2 < 6); // the street lane is clear of the zone (face at |x| 9 -> v = 3 at x = 6)
 });
+
+test("egg-return: a reader opened from dialogue closes where the player stood; door/E routes still push back to the approach", () => {
+  const p = buildings.find((b) => b.id === "build-1");
+  const stood = { x: 3.5, z: 40, yaw: 1.2, pitch: 0 };
+  let th = createThreshold(places);
+  th.opened(p.id, { via: "dialogue", pose: stood });
+  const back = th.modeEnter({ mode: "WALK", prev: "READER" });
+  assert.deepEqual(back, stood);
+  assert.equal(th.state().pending, null);
+  for (const via of ["door", null, undefined]) {
+    th = createThreshold(places);
+    th.opened(p.id, { via, pose: stood });
+    const r = th.modeEnter({ mode: "WALK", prev: "READER" });
+    assert.ok(Math.abs(r.x - p.approach.x) < 1e-9 && Math.abs(r.z - p.approach.z) < 1e-9, "push-back to approach for via " + via);
+  }
+});

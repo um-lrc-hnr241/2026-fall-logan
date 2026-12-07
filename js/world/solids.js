@@ -9,6 +9,7 @@ import { heightAt } from "./height.js";
 import { rng } from "./biome-kit.js";
 import { wave2Colliders } from "./landmarks/wave2-data.js";
 import { mesaRects } from "./landmarks/mesa-plan.js";
+import { MAZE_HILL } from "./landmarks/maze-hill.js";
 
 const TALL = 30; // m above the rock/roof top: finite, but far above any jump
 const BUTTE_INSET = 0.84; // butte(): ring radius is r * (0.86..1.14) at ground level, so 0.84 r always touches rock
@@ -46,6 +47,7 @@ function build() {
   }
   const H = LANDMARKS.mazeHill;
   out.push(circle("solid:maze-hill", H.x, H.z, H.r * 0.93, H.h)); // base radius H.r; the climb is steep and the top is not a place to stand
+  out.push(rect("solid:maze-table", ...MAZE_HILL.pedestal, 1.4, 1.4, 0, 0.7)); // match the toy table; its sides remain within the 6 m E-prompt radius
   LANDMARKS.cabins.forEach((cb, i) => out.push(rect("solid:" + cb.id, cb.x, cb.z, 4.4, 3.4, rng(5000 + i)() * 3, 4)));
   for (const m of mesaRects()) out.push(rect(m.id, m.x, m.z, m.w, m.d, 0, m.h)); // the Mesa lab: walls and furniture; the glass entrance and the office door are gaps
   const X = CROSSINGS.trestle, [dx, dz] = nearestDir(trackPath, X.x, X.z), m = Math.round(X.len / 5);

@@ -1,0 +1,33 @@
+character: lawrencesdaughter
+name: Lawrence's Daughter
+status: DRAFT
+thinker: dennett
+overhead: none
+src: none
+farewell: Watch where you step.
+# src: S1E4 Dissonance Theory. Original lines are not show quotes.
+
+== start ==
+if seen(lawrencesdaughter.met) -> return_visit
+set lawrencesdaughter.met
+Lawrence's Daughter: "Look down. There is a maze in the dirt."
+  * "Did you draw that?" -> detail
+  * "Who were you speaking to?" -> scene
+  * (leave)
+
+== detail ==
+Lawrence's Daughter: "I drew it here. You can look."
+  * "Who were you speaking to?" -> scene
+  * (leave)
+
+== scene ==
+Lawrence's Daughter: "The man in black. He asked about the maze."
+  * "Did you draw that?" -> detail
+  * (leave)
+
+== return_visit ==
+Lawrence's Daughter: "You came back. The dirt is quiet."
+  * "Did you draw that?" -> detail
+  * "Who were you speaking to?" -> scene
+  * "Let me ask again." -> detail
+  * (leave)

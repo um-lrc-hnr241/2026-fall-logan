@@ -46,6 +46,7 @@ export function createThreshold(places, opts = {}) {
   let prev = null; // last sampled {x,z}
   let cooldown = 0;
   let pending = null; // id of a reader opened by the door, waiting for its close
+  let stayPose = null; // pose to restore on close (a reader opened from dialogue: no teleport to the building)
 
   const inBand = (p, pt) => {
     const c = faceCoords(p, pt.x, pt.z);
@@ -90,7 +91,10 @@ export function createThreshold(places, opts = {}) {
       return out;
     },
     /** A reader opened (any route: click-arrival, E, door, map "Read it", history): remember it for the push-back. */
-    opened(id) { pending = id; },
+    opened(id, opts = {}) {
+      pending = id;
+      stayPose = opts && opts.via === "dialogue" && opts.pose ? { x: opts.pose.x, z: opts.pose.z, yaw: opts.pose.yaw || 0, pitch: opts.pose.pitch || 0 } : null;
+    },
     /**
      * Mode machine event {mode, prev}. Returns the pose to set when a reader has closed back to WALK or MAP
      * ({x,z,yaw}: the approach point facing the street, 2.5 m out is the approach itself), else null.
@@ -98,8 +102,11 @@ export function createThreshold(places, opts = {}) {
     modeEnter(ev) {
       if (!ev || ev.mode === "READER") return null;
       const id = pending;
+      const stay = stayPose;
       pending = null;
+      stayPose = null;
       if (!id || (ev.mode !== "WALK" && ev.mode !== "MAP") || ev.prev !== "READER") return null;
+      if (stay) { prev = { x: stay.x, z: stay.z }; return stay; }
       const p = places.find((e) => e.id === id);
       if (!p) return null;
       cooldown = DOOR_COOLDOWN;

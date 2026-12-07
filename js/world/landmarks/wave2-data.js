@@ -5,8 +5,8 @@ import { heightAt } from "../height.js";
 import { LANDMARKS } from "../biome-data.js";
 
 export const PARIAH = Object.freeze({ id: "pariah", x: 430, z: 260, budget: 600 });
-export const MUDAS = Object.freeze({ id: "las-mudas", x: 330, z: -300, budget: 760 });
-export const FORT = Object.freeze({ id: "fort-forlorn-hope", x: 610, z: -500, half: 12, gate: 2.6, budget: 2800 });
+export const MUDAS = Object.freeze({ id: "las-mudas", x: 330, z: -300, budget: 2522 });
+export const FORT = Object.freeze({ id: "fort-forlorn-hope", x: 610, z: -500, half: 12, gate: 2.6, budget: 4822 });
 export const FORT_TOWER = Object.freeze({ tx: FORT.x + FORT.half - 1.8, tz: FORT.z - FORT.half + 1.8, w: 2.2 }); // north-east corner, inside the wall
 export const FORT_POLE = Object.freeze({ px: FORT.x - 6, pz: FORT.z + 6 });
 export const ENDLINE = Object.freeze({ id: "end-of-the-line", x: 606, z: 516, budget: 800 });
@@ -44,6 +44,12 @@ export function fortWalls() {
   out.push(wall("solid:fort-s1", x - H, z + H, x - G, z + H, 0.25, 3.4), wall("solid:fort-s2", x + G, z + H, x + H, z + H, 0.25, 3.4));
   out.push(circ("solid:fort-gate-w", x - G, z + H, 0.45, 4.4), circ("solid:fort-gate-e", x + G, z + H, 0.45, 4.4));
   out.push(rect("solid:fort-barracks", x + 6, z - 6, 8, 4, 0, 3));
+  // Camp footprints hug the perimeter, leaving the gate and barracks approach open.
+  for (const [i, u, v] of [[0,-8.4,-8.3],[1,-8.4,-0.2],[2,8.5,6.5]]) out.push(rect(`solid:fort-tent-${i}`, x+u, z+v, 3.5, 3.8, 0, 2.5));
+  out.push(rect("solid:fort-wagon", x-8.1, z+5, 2.9, 2.2, 0, 1.8));
+  for (const [i,u,v] of [[0,6,8.6],[1,7.1,9],[2,8.3,9],[3,9.4,9],[4,-3.1,-9.5],[5,-4.3,-9.5],[6,9.3,-1.8],[7,9.3,-0.6],[8,7.9,-1.8]]) out.push(circ(`solid:fort-store-barrel-${i}`, x+u, z+v, 0.43, 1.2));
+  for (const [i,u,v] of [[0,3.4,8.8],[1,4.6,8.8],[2,-0.8,-9.5],[3,-2,-9.5]]) out.push(rect(`solid:fort-stores-${i}`, x+u,z+v,1.05,0.9,0,1.5));
+
   out.push(rect("solid:fort-tower", FORT_TOWER.tx, FORT_TOWER.tz, FORT_TOWER.w + 0.4, FORT_TOWER.w + 0.4, 0, 4.6), circ("solid:fort-pole", FORT_POLE.px, FORT_POLE.pz, 0.3, 9));
   return out;
 }
@@ -52,7 +58,7 @@ export function fortWalls() {
 export function endlineFrame() {
   const [dx, dz] = overlookDir(), tx = -dz, tz = dx, { x, z } = ENDLINE;
   const at = (u, v) => [x + tx * u + dx * v, z + tz * u + dz * v]; // u along the ledge, v out over the drop
-  return { dx, dz, tx, tz, at, railV: 3.2, railHalf: 5.5, stubV: 6, stubFrom: -22, stubTo: 14, rockAt: at(20, 6) };
+  return { dx, dz, tx, tz, at, railV: 3.2, railHalf: 5.5, stubV: 6, stubFrom: -22, stubTo: 15, rockAt: at(20, 6) };
 }
 export function endlineSolids() {
   const F = endlineFrame(), [ax, az] = F.at(-F.railHalf, F.railV), [bx, bz] = F.at(F.railHalf, F.railV), out = [wall("solid:endline-rail", ax, az, bx, bz, 0.2, 1.2)];
@@ -61,5 +67,7 @@ export function endlineSolids() {
 }
 
 export const wave2Colliders = () => [PARIAH_PARTS.shelter, PARIAH_PARTS.hut, ...[-1, 1].map((s) => circ("solid:pariah-arch-" + s, PARIAH.x + s * PARIAH_PARTS.archHalf, PARIAH_PARTS.archZ, 0.35, 4.2)),
+  rect("solid:pariah-halt-car", 411.67, 314.46, 6.4, 2.4, -1.8152 + Math.PI / 2, 3.0),
   MUDAS_PARTS.well, ...MUDAS_PARTS.houses, ...fortWalls(), ...endlineSolids(),
+  ...[["brown", -549, -322], ["dun", -546, -325]].map(([id, x, z]) => rect("solid:ghost-horse-" + id, x, z, 0.9, 2.2, 0, 2.2)),
   ...GHOST.watchers.map((w, i) => circ("solid:ghost-watcher-" + i, w.x, w.z, 0.5, 1.9)), circ("solid:ghost-plaque", GHOST.plaque.x, GHOST.plaque.z, 0.5, 1.1)];

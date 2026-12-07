@@ -6,7 +6,7 @@ import * as THREE from "three";
 export const DUST = Object.freeze({ count: 150, radius: 60, minY: 0.4, maxY: 7, wind: [0.45, 0.12] });
 // Flocks circle high over Escalante, Las Mudas and the cemetery; drawn only while the player is within SHOW_R of the place.
 export const FLOCKS = Object.freeze([
-  Object.freeze({ id: "escalante", x: -420, z: 370, n: 7, r: 38, y: 52, speed: 0.16 }),
+  Object.freeze({ id: "escalante", x: -377, z: -429, n: 7, r: 38, y: 52, speed: 0.16 }),
   Object.freeze({ id: "las-mudas", x: 330, z: -300, n: 6, r: 30, y: 46, speed: -0.2 }),
   Object.freeze({ id: "cemetery", x: -70, z: -120, n: 5, r: 24, y: 40, speed: 0.14 }),
 ]);

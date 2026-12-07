@@ -6,9 +6,14 @@
 import { ORIGIN, LIMITS, RIVER, ROAD, RANCH_ROAD, BUTTES } from "../world/biome-data.js";
 import { walkable as groundWalkable } from "../world/height.js";
 import { distanceToCollider } from "../world/layout.js";
-import { peoplePins, personApproach, clusterIndex, layoutRegionPins, NARROW_PLATE, personIconSvg, STR as PSTR } from "./people.js";
+import { solidsClear, peoplePins, personApproach, clusterIndex, layoutRegionPins, NARROW_PLATE, personIconSvg, STR as PSTR } from "./people.js";
 
 export const PLATE = Object.freeze({ cx: ORIGIN[0], cz: ORIGIN[1], half: 1000 }); // metres: the square shown
+/** Pure. A copy of `list` sorted alphabetically by displayed name (case-insensitive localeCompare); `nameOf` picks the text shown. */
+export function sortByName(list, nameOf = (x) => x.name) {
+  const n = (x) => String(nameOf(x) ?? "");
+  return [...list].sort((a, b) => n(a).localeCompare(n(b), undefined, { sensitivity: "base" }));
+}
 export const FADE_SECONDS = 0.35; // each way
 export const STOOD_KEY = "halt:"; // found-store id for "stood on this platform": halt:<stop id>
 export const SWEETWATER = "sweetwater";
@@ -21,14 +26,17 @@ export const toPlate = (x, z, p = PLATE, out = { u: 0, v: 0 }) => { out.u = (x -
 export const yawToward = (ax, az, tx, tz) => Math.atan2(-(tx - ax), -(tz - az));
 
 /** Arrival pose for a landmark: 80% of its radius from it on the town side, on walkable ground, facing it. */
+export const LANDMARK_CLEAR = 2; // m the visitor stands from every solid (a wall closer than this fills the view when they turn round)
 export function landmarkApproach(it, walkable = groundWalkable) {
   const d = Math.max(2.5, it.radius * 0.8);
   const base = Math.atan2(ORIGIN[1] - it.z, ORIGIN[0] - it.x);
-  for (let k = 0; k < 24; k++) {
-    const a = base + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (Math.PI / 12); // 0, +15, -15, +30 ... degrees
-    for (const dd of [d, d * 0.5]) {
-      const x = it.x + Math.cos(a) * dd, z = it.z + Math.sin(a) * dd;
-      if (walkable(x, z, LIMITS.player)) return { x, z, yaw: yawToward(x, z, it.x, it.z), pitch: 0 };
+  for (const margin of [LANDMARK_CLEAR, 0]) { // open ground first; the old walkable-only rule is the fallback
+    for (let k = 0; k < 24; k++) {
+      const a = base + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (Math.PI / 12); // 0, +15, -15, +30 ... degrees
+      for (const dd of [d, d * 0.5, d * 0.25]) {
+        const x = it.x + Math.cos(a) * dd, z = it.z + Math.sin(a) * dd;
+        if (walkable(x, z, LIMITS.player) && (margin === 0 || solidsClear(x, z, margin))) return { x, z, yaw: yawToward(x, z, it.x, it.z), pitch: 0 };
+      }
     }
   }
   return { x: it.x, z: it.z, yaw: 0, pitch: 0 };
@@ -122,7 +130,6 @@ export function initRegion(app, env = {}) {
   const figs = () => (crowd() && crowd().namedFigures ? crowd().namedFigures() : []);
   const clear = (x, z) => { // town walls only (terrain and open-world solids are checked by personApproach): 0.5 m clear of every wall, post and clutter
     if (!app.layout || !app.layout.crowdObstacles) return true;
-    if (Math.hypot(x, z) > 110) return true; // town walls only exist near the origin
     if (!wallsCache) wallsCache = app.layout.crowdObstacles().filter((c) => c.top === undefined || c.top === Infinity);
     for (let i = 0; i < wallsCache.length; i++) if (distanceToCollider(wallsCache[i], x, z) < 0.5) return false;
     return true;
@@ -233,7 +240,7 @@ export function initRegion(app, env = {}) {
     const hd = css(doc.createElement("div"), "display:flex;justify-content:space-between;align-items:center;font-size:.8rem;padding:0 .3rem;color:#1f3a2c"); const t = doc.createElement("span"); t.textContent = it.type === "cluster" ? it.label : STR.heading;
     const x = css(doc.createElement("button"), "font:inherit;cursor:pointer;border:0;background:none;color:#1f3a2c;min-width:40px;min-height:40px"); x.type = "button"; x.textContent = "Close"; x.addEventListener("click", closePopup); hd.append(t, x); popup.appendChild(hd);
     const grid = sheet ? css(doc.createElement("div"), "display:grid;grid-template-columns:1fr 1fr;gap:3px") : popup;
-    for (const m of it.members) {
+    for (const m of sortByName(it.members, (q) => q.label)) {
       const b = css(doc.createElement("button"), "display:block;width:100%;text-align:left;font:inherit;font-size:.82rem;cursor:pointer;padding:.35rem .5rem;min-height:40px;background:#e4eadc;color:#1f3a2c;border:1px solid #2f5a44;border-radius:6px;margin-top:" + (sheet ? "0" : "3px") + (sheet ? ";overflow:hidden;text-overflow:ellipsis;white-space:nowrap" : ""));
       b.type = "button"; b.dataset.person = m.ref; b.setAttribute("role", "listitem"); b.textContent = m.role ? `${m.label}, ${m.role}` : m.label;
       b.addEventListener("click", () => { closePopup(); travelTo(m.id); });
@@ -284,7 +291,7 @@ export function initRegion(app, env = {}) {
     if (!peopleList || !crowd() || crowd().namedRev === listRev) return;
     listRev = crowd().namedRev;
     peopleList.textContent = "";
-    for (const f of list) {
+    for (const f of sortByName(list, (q) => q.name || q.id)) {
       const li = doc.createElement("li"), b = doc.createElement("button");
       b.type = "button"; b.dataset.person = f.id; b.className = "map-person";
       const ic = doc.createElement("span"); ic.className = "person-icon"; ic.innerHTML = personIconSvg; ic.style.marginRight = ".4em";

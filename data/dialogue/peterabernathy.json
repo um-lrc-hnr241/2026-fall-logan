@@ -1,0 +1,164 @@
+{
+ "v": 1,
+ "id": "peterabernathy",
+ "name": "Peter Abernathy",
+ "status": "draft",
+ "thinker": "dennett",
+ "overhead": "To meet my maker.",
+ "overheadSrc": "S1E1 The Original",
+ "farewell": "You take care now.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "peterabernathy.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Peter Abernathy",
+     "text": "I found a photograph. I keep looking at it.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What is in the photograph?",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What will you do?",
+     "to": "scene",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "peterabernathy.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "detail": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Peter Abernathy",
+     "text": "Something I cannot make sense of.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What will you do?",
+     "to": "scene",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "scene": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Peter Abernathy",
+     "text": "To meet my maker.",
+     "src": "S1E1 The Original"
+    }
+   ],
+   "replies": [
+    {
+     "text": "What is in the photograph?",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Peter Abernathy",
+     "text": "Still here? That photograph is still on my mind.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What is in the photograph?",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "What will you do?",
+     "to": "scene",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Let me ask again.",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

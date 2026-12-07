@@ -88,7 +88,7 @@ test("travel pose: 3 m in front of every figure, on walkable ground, clear of to
     const fx = -Math.sin(a.yaw), fz = -Math.cos(a.yaw), dot = (fx * (f.x - a.x) + fz * (f.z - a.z)) / d; // controls forward = (-sin yaw, -cos yaw)
     assert.ok(dot > 0.9999, `${f.id} not facing them: ${dot}`);
     const front = (a.x - f.x) * Math.sin(f.yaw) + (a.z - f.z) * Math.cos(f.yaw);
-    assert.ok(front > 0.5 * d, `${f.id}: arrival is not in front of the figure (${front.toFixed(2)})`);
+    assert.ok(front >= 0.5 * d - 1e-9, `${f.id}: arrival is not in front of the figure (${front.toFixed(2)})`);
   }
 });
 

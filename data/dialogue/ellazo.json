@@ -1,0 +1,164 @@
+{
+ "v": 1,
+ "id": "ellazo",
+ "name": "El Lazo",
+ "status": "draft",
+ "thinker": "hegel",
+ "overhead": "",
+ "overheadSrc": "",
+ "farewell": "Keep your eyes open.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "ellazo.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "El Lazo",
+     "text": "You have come to Pariah. What are you looking for?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What should I call you?",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Can we talk here?",
+     "to": "scene",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "ellazo.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "detail": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "El Lazo",
+     "text": "El Lazo will do.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Can we talk here?",
+     "to": "scene",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "scene": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "El Lazo",
+     "text": "For a moment. Choose your words.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What should I call you?",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "El Lazo",
+     "text": "Back in Pariah? You have something to say?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What should I call you?",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Can we talk here?",
+     "to": "scene",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Let me ask again.",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

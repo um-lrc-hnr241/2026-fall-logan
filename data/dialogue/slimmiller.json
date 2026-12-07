@@ -1,0 +1,164 @@
+{
+ "v": 1,
+ "id": "slimmiller",
+ "name": "Slim Miller",
+ "status": "draft",
+ "thinker": "dennett",
+ "overhead": "",
+ "overheadSrc": "",
+ "farewell": "Mind your step.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "slimmiller.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Slim Miller",
+     "text": "Pariah. Take a look around before you go farther.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Where are we?",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Can I stop here?",
+     "to": "scene",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "slimmiller.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "detail": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Slim Miller",
+     "text": "Pariah. Keep your eyes open.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Can I stop here?",
+     "to": "scene",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "scene": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Slim Miller",
+     "text": "You can stand and look a while.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Where are we?",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Slim Miller",
+     "text": "Back again? Have another look around.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Where are we?",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Can I stop here?",
+     "to": "scene",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Let me ask again.",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

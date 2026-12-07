@@ -82,6 +82,7 @@
    "sub": "The Saloon",
    "build": 1,
    "members": [
+    "aaron",
     "ian",
     "jonah",
     "kaylee",
@@ -104,6 +105,12 @@
    "due": "2026-09-11",
    "href": "archive/builds/build-1.html",
    "papers": [
+    {
+     "member": "aaron",
+     "build": 1,
+     "href": "archive/builds/build-1.html#aaron",
+     "title": null
+    },
     {
      "member": "ian",
      "build": 1,
@@ -135,9 +142,7 @@
      "title": null
     }
    ],
-   "missing": [
-    "aaron"
-   ]
+   "missing": []
   },
   {
    "id": "build-2",
@@ -180,6 +185,7 @@
    "sub": "The Hotel",
    "build": 3,
    "members": [
+    "aaron",
     "ian",
     "jonah",
     "kaylee",
@@ -202,6 +208,12 @@
    "due": "2026-10-09",
    "href": "archive/builds/build-3.html",
    "papers": [
+    {
+     "member": "aaron",
+     "build": 3,
+     "href": "archive/builds/build-3.html#aaron",
+     "title": null
+    },
     {
      "member": "ian",
      "build": 3,
@@ -233,9 +245,7 @@
      "title": null
     }
    ],
-   "missing": [
-    "aaron"
-   ]
+   "missing": []
   },
   {
    "id": "dreams",
@@ -268,6 +278,7 @@
    "sub": "The Bank",
    "build": 4,
    "members": [
+    "aaron",
     "ian",
     "jonah",
     "kaylee",
@@ -290,6 +301,12 @@
    "due": "2026-10-23",
    "href": "archive/builds/build-4.html",
    "papers": [
+    {
+     "member": "aaron",
+     "build": 4,
+     "href": "archive/builds/build-4.html#aaron",
+     "title": null
+    },
     {
      "member": "ian",
      "build": 4,
@@ -321,9 +338,7 @@
      "title": null
     }
    ],
-   "missing": [
-    "aaron"
-   ]
+   "missing": []
   },
   {
    "id": "cornerstone",
@@ -356,6 +371,7 @@
    "sub": "The General Store",
    "build": 5,
    "members": [
+    "aaron",
     "jonah",
     "kaylee",
     "neve",
@@ -377,6 +393,12 @@
    "due": "2026-11-06",
    "href": "archive/builds/build-5.html",
    "papers": [
+    {
+     "member": "aaron",
+     "build": 5,
+     "href": "archive/builds/build-5.html#aaron",
+     "title": null
+    },
     {
      "member": "jonah",
      "build": 5,
@@ -403,7 +425,6 @@
     }
    ],
    "missing": [
-    "aaron",
     "ian"
    ]
   },

@@ -234,7 +234,7 @@ export async function initTrain(app, env = {}) {
     else if (linger.on) mesh.update(rideCars, linger.fade, true);
     else { ctl.update(dt, { pose: p, mode, rail: ghost }); mesh.update(ctl.cars, ctl.fade, ctl.visible); }
   };
-  const mod = { update: frame, setTier: (t) => mesh.setTier(t), setRig: () => {}, meshes: [mesh.group, rails.mesh, halts.group], runIn: ["WALK", "RIDE"] };
+  const mod = { update: frame, setTier: (t) => { mesh.setTier(t); halts.setTier(t); }, setRig: () => {}, meshes: [mesh.group, rails.mesh, halts.group], runIn: ["WALK", "RIDE"] };
   if (app.world && app.world.register) app.world.register(mod);
 
   const api = {

@@ -34,6 +34,11 @@ export function buildPlaces2() {
   return { places, watchers };
 }
 const TAU = Math.PI * 2, SHOW_R = 300; // wave-2 meshes draw only within 300 m (they are small; the far fog hides them anyway) so far views keep their draw-call budget
+// Small set dressing is useful on arrival, but spends thousands of triangles on
+// distant town views. Low keeps complete scene props within 60 m and place
+// detail within 90 m (with the existing 30 m hysteresis), without extra draws.
+const LOW_DETAIL_R = 90, LOW_SCENE_R = 60;
+const LOW_DETAIL_PLACES = new Set(["cemetery", "escalante", "maze-hill-extras"]);
 /** Turn each watcher toward (px, pz) at `rate` rad/s when within `range` m. No allocation. */
 export function turnWatchers(watchers, px, pz, dt, range = GHOST.turnRange, rate = GHOST.turnRate) {
   for (let i = 0; i < watchers.length; i++) {
@@ -56,10 +61,14 @@ export function buildPlaces() {
 }
 
 export function initPlaces(app) {
+  let low = false, haltMesh = null;
   const places = buildPlaces();
-  if (app.world && app.world.register) app.world.register({ meshes: places.flatMap((p) => (p.glow ? [p.mesh, p.glow] : [p.mesh])), runIn: ["WALK"], update: (dt, c) => { // distance cull for places with a range (no allocation)
+  if (app.world && app.world.register) app.world.register({ meshes: places.flatMap((p) => (p.glow ? [p.mesh, p.glow] : [p.mesh])), runIn: ["WALK"], setTier: (tier) => {
+    if (low && tier !== "low") for (const p of places) if (LOW_DETAIL_PLACES.has(p.name)) p.mesh.visible = true;
+    low = tier === "low";
+  }, update: (dt, c) => { // distance cull for places with a range (no allocation)
     const q = c && c.pose; if (!q) return;
-    for (const p of places) { const r = RANGE[p.name]; if (!r) continue; const d = Math.hypot(q.x - p.cx, q.z - p.cz), on = p.mesh.visible ? d < r + 30 : d < r - 30; if (on !== p.mesh.visible) { p.mesh.visible = on; if (p.glow) p.glow.visible = on; } }
+    for (const p of places) { const r = low && LOW_DETAIL_PLACES.has(p.name) ? LOW_DETAIL_R : RANGE[p.name]; if (!r) continue; const d = Math.hypot(q.x - p.cx, q.z - p.cz), on = p.mesh.visible ? d < r + 30 : d < r - 30; if (on !== p.mesh.visible) { p.mesh.visible = on; if (p.glow) p.glow.visible = on; } }
   }, setRig: (n) => { // day/night ground colour for the buried-church mound
     for (const p of places) { const g = p.mesh.geometry, a = g.getAttribute(n === "day" ? "colorDay" : "colorNight"); if (a) g.setAttribute("color", a); }
   } });
@@ -82,7 +91,12 @@ export function initPlaces(app) {
   const sc = buildScenes().map(({ id, piece }) => ({ id, piece, mesh: mergeChunk(piece.geos.map((geo) => ({ geo, outline: false })), { name: `place-scene-${id}`, outline: false }), hide: false })); // scene-props: one small set piece per landmark
   if (app.world && app.world.register) app.world.register({ meshes: sc.map((s) => s.mesh), runIn: ["WALK"], update: (dt, ctx) => {
     if (!ctx || !ctx.pose) return;
-    for (const s of sc) { const dx = s.piece.x - ctx.pose.x, dz = s.piece.z - ctx.pose.z; s.mesh.visible = !s.hide && dx * dx + dz * dz < SHOW_R * SHOW_R; }
+    if (low && app.three && app.three.scene) { // halt-scene dressing (one merged mesh for all halts, train/halts.js): low draws it only near a halt
+      haltMesh = haltMesh || app.three.scene.getObjectByName("ride-halt-scenes");
+      if (haltMesh) { const on0 = haltMesh.visible, lim = LOW_SCENE_R + (on0 ? 30 : 0); let on = false; for (const [hx, hz] of haltMesh.userData.centers || []) if (Math.hypot(ctx.pose.x - hx, ctx.pose.z - hz) < lim) { on = true; break; } haltMesh.visible = on; }
+    } else if (haltMesh && !haltMesh.visible) haltMesh.visible = true;
+    const r = low ? LOW_SCENE_R : SHOW_R;
+    for (const s of sc) { const dx = s.piece.x - ctx.pose.x, dz = s.piece.z - ctx.pose.z; s.mesh.visible = !s.hide && dx * dx + dz * dz < r * r; }
   } });
   if (app.hooks && app.hooks.register) app.hooks.register("scenes.state", (o = {}) => {
     if (typeof o.visible === "boolean") for (const s of sc) if (!o.id || s.id === o.id) { s.hide = !o.visible; s.mesh.visible = o.visible; }

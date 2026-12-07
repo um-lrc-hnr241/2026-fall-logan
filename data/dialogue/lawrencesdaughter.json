@@ -1,0 +1,164 @@
+{
+ "v": 1,
+ "id": "lawrencesdaughter",
+ "name": "Lawrence's Daughter",
+ "status": "draft",
+ "thinker": "dennett",
+ "overhead": "",
+ "overheadSrc": "",
+ "farewell": "Watch where you step.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "lawrencesdaughter.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Lawrence's Daughter",
+     "text": "Look down. There is a maze in the dirt.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Did you draw that?",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who were you speaking to?",
+     "to": "scene",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "lawrencesdaughter.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "detail": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Lawrence's Daughter",
+     "text": "I drew it here. You can look.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who were you speaking to?",
+     "to": "scene",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "scene": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Lawrence's Daughter",
+     "text": "The man in black. He asked about the maze.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Did you draw that?",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Lawrence's Daughter",
+     "text": "You came back. The dirt is quiet.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Did you draw that?",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who were you speaking to?",
+     "to": "scene",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Let me ask again.",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

@@ -1,0 +1,33 @@
+character: slimmiller
+name: Slim Miller
+status: DRAFT
+thinker: dennett
+overhead: none
+src: none
+farewell: Mind your step.
+# src: S1E5 Contrapasso. Original lines are not show quotes.
+
+== start ==
+if seen(slimmiller.met) -> return_visit
+set slimmiller.met
+Slim Miller: "Pariah. Take a look around before you go farther."
+  * "Where are we?" -> detail
+  * "Can I stop here?" -> scene
+  * (leave)
+
+== detail ==
+Slim Miller: "Pariah. Keep your eyes open."
+  * "Can I stop here?" -> scene
+  * (leave)
+
+== scene ==
+Slim Miller: "You can stand and look a while."
+  * "Where are we?" -> detail
+  * (leave)
+
+== return_visit ==
+Slim Miller: "Back again? Have another look around."
+  * "Where are we?" -> detail
+  * "Can I stop here?" -> scene
+  * "Let me ask again." -> detail
+  * (leave)

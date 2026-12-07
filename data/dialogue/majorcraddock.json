@@ -1,0 +1,164 @@
+{
+ "v": 1,
+ "id": "majorcraddock",
+ "name": "Major Craddock",
+ "status": "draft",
+ "thinker": "hegel",
+ "overhead": "",
+ "overheadSrc": "",
+ "farewell": "Move along.",
+ "start": "start",
+ "returnNode": "return_visit",
+ "nodes": {
+  "start": {
+   "guards": [
+    {
+     "if": "seen",
+     "arg": "majorcraddock.met",
+     "neg": false,
+     "goto": "return_visit"
+    }
+   ],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Major Craddock",
+     "text": "Major Craddock. What is your business here?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What is this place?",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are your men?",
+     "to": "scene",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [
+    "majorcraddock.met"
+   ],
+   "clear": [],
+   "notes": []
+  },
+  "detail": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Major Craddock",
+     "text": "Fort Forlorn Hope. Speak plainly.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "Who are your men?",
+     "to": "scene",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "scene": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Major Craddock",
+     "text": "Confederados. Now, what do you want?",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What is this place?",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  },
+  "return_visit": {
+   "guards": [],
+   "beats": [
+    {
+     "kind": "say",
+     "who": "Major Craddock",
+     "text": "You again. State your business.",
+     "src": null
+    }
+   ],
+   "replies": [
+    {
+     "text": "What is this place?",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Who are your men?",
+     "to": "scene",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "Let me ask again.",
+     "to": "detail",
+     "open": null,
+     "thinker": null,
+     "set": []
+    },
+    {
+     "text": "(leave)",
+     "to": "end",
+     "open": null,
+     "thinker": null,
+     "set": []
+    }
+   ],
+   "set": [],
+   "clear": [],
+   "notes": []
+  }
+ }
+}

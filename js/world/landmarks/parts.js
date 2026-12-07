@@ -75,6 +75,12 @@ export function post(rt, rb, h, seg, x, y, z, hex, rz = 0, ry = 0) {
   g.translate(0, h / 2, 0);
   return bakeColor(place(g, x, y, z, ry, rz), hex);
 }
+/** Upright wheel or disc, axis along local x (then turned by ry), resting on y: `seg` sides, capped (4 x seg tris). */
+export function disc(r, t, seg, x, y, z, hex, ry = 0) {
+  const g = new THREE.CylinderGeometry(r, r, t, seg, 1, false).toNonIndexed();
+  g.rotateZ(Math.PI / 2);
+  return bakeColor(place(g, x, y + r, z, ry), hex);
+}
 /** Low cone, no base: `seg` tris. */
 export function mound(r, h, seg, x, y, z, hex, dayHex = null) {
   const g = new THREE.ConeGeometry(r, h, seg, 1, true).toNonIndexed();

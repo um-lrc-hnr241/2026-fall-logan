@@ -17,7 +17,7 @@ test("6 archetypes x 3 variants = 18 folk looks, each at most 240 triangles", ()
 });
 
 test("no glow parts, no lantern: every part is a plain solid with a part id 0..5", () => {
-  for (const id of FOLK_IDS) for (const s of folkSpec(id)) { assert.ok(!("glow" in s)); assert.ok(s.part >= 0 && s.part <= 5); assert.ok(["box", "cyl", "sph"].includes(s.s)); }
+  for (const id of FOLK_IDS) for (const s of folkSpec(id)) { assert.ok(!("glow" in s)); assert.ok(s.part >= 0 && s.part <= 5); assert.ok(["box", "cyl", "sph", "pln"].includes(s.s)); }
 });
 
 test("every crowd coat is at least 60 RGB units from all six host coats", () => {
@@ -78,4 +78,12 @@ test("shader: the vendored r187 chunks we replace exist, and both materials buil
   assert.match(hs.vertexShader, /normalMatrix \* cN/);
   assert.match(hs.vertexShader, /crowdPose\( cPos, cN \)/);
   assert.match(CROWD_GLSL, new RegExp(String(LEG_SWING).slice(0, 8))); // the GLSL carries the same swing constant as the JS twin
+});
+
+test("faces: every folk look carries eyes, brows, nose and mouth on the head part, at most 240 triangles in all", () => {
+  for (const id of FOLK_IDS) {
+    const planes = folkSpec(id).filter((s) => s.s === "pln");
+    assert.ok(planes.length >= 9, `${id} face planes ${planes.length}`);
+    for (const s of planes) assert.equal(s.part, 1, `${id}: face features turn with the head`);
+  }
 });

@@ -115,13 +115,18 @@ function frontage(kit, spec, open, upperRows) {
   // hung lantern on the door-side post (a glow bulb: lit even when visited, nothing on coming places)
   // It hangs from a bracket on the post (it used to be a bare glow box floating 0.3 m beside the post: the "orange slab" up close).
   if (open) {
-    const lx = w / 2 - 0.3, lz = d / 2 + 2.6, IRON = 0x2b2630;
-    kit.box(0.34, 0.05, 0.05, w / 2 - 0.17, 3.0, lz, IRON); // bracket arm from the post to the lantern
-    kit.box(0.03, 0.22, 0.03, lx, 2.89, lz, IRON); // hanger
-    kit.box(0.36, 0.06, 0.36, lx, 2.74, lz, IRON); // cap
-    kit.glowBox(0.26, 0.36, 0.26, lx, 2.53, lz, PAL.litDoor);
-    kit.box(0.34, 0.05, 0.34, lx, 2.32, lz, IRON); // base
-    for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) kit.box(0.03, 0.4, 0.03, lx + sx * 0.14, 2.53, lz + sz * 0.14, IRON);
+    const lz = d / 2 + 2.6, IRON = 0x2b2630;
+    for (const s of [-1, 1]) {
+      const lx = s * (w / 2 - 0.3);
+      kit.box(0.34, 0.05, 0.05, s * (w / 2 - 0.17), 3.0, lz, IRON); // bracket arm from the post to the lantern
+      kit.box(0.03, 0.22, 0.03, lx, 2.89, lz, IRON); // hanger
+      kit.box(0.36, 0.06, 0.36, lx, 2.74, lz, IRON); // cap
+      kit.glowBox(0.26, 0.36, 0.26, lx, 2.53, lz, PAL.litDoor);
+      kit.box(0.34, 0.05, 0.34, lx, 2.32, lz, IRON); // base
+      if (s === 1) {
+        for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) kit.box(0.03, 0.4, 0.03, lx + sx * 0.14, 2.53, lz + sz * 0.14, IRON);
+      }
+    }
   }
   void h;
 }
