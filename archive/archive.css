@@ -220,7 +220,6 @@ html.embed .back-embed { display: block; }
 .back-embed a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--gold); } /* ring visible on light and dark bands */
 html.embed .trail, html.embed .illustration { padding-block: 1.4rem 2rem; }
 html.embed .page-head { padding-block: .9rem 1rem; }
-html.embed .path-intro { display: none; }   /* the town card shows the intro above the frame (js/interact/reader.js) */
 html.embed .bp-body { padding-block: 1.4rem 2rem; }
 
 @media (max-width: 40rem) {
@@ -243,3 +242,10 @@ html.embed .bp-body { padding-block: 1.4rem 2rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media print { .site-head, .site-foot, .skip-link { display: none; } body { background: #fff; } }
+
+/* Build phases: Build 7 is being written now, Build 8 has not started. Static, no assets. */
+.build-card.phase-writing, .paper.slot.phase-writing { border: 1.5px solid var(--r4); border-left: 8px solid var(--gold); }
+.build-card.phase-writing, .paper.slot.phase-writing { background-image: repeating-linear-gradient(-45deg, rgb(232 165 60 / .16) 0 10px, transparent 10px 20px); }
+.phase-writing .coming-note, .phase-writing > p { font-style: normal; font-weight: 600; }
+.phase-notstarted { border-color: var(--r2); opacity: .8; }
+.phase-notstarted .coming-note, .phase-notstarted > p { color: var(--r3); }

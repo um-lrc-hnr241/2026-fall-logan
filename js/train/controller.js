@@ -53,7 +53,7 @@ export function arcAtZ(track, z) {
 
 /**
  * opts: {track, stopS (arc length of the platform centre), platform {x,z} centre, fogFar() -> m, emit(name, payload), collide?,
- *  cfg {dwell, leave, passEvery, passFar, passNear, cruise}}.
+ *  spawnS? (fixed entry for a visiting halt), idPrefix? (collider namespace), cfg {dwell, leave, passEvery, passFar, passNear, cruise}}.
  */
 export function createTrainController(opts) {
   const { track, stopS, emit = () => {}, collide = null } = opts;
@@ -81,7 +81,7 @@ export function createTrainController(opts) {
     spawnDist: 0, spawnS: 0, lastCall: null, checkT: 0, lineDist: Infinity, calls: 0,
   };
   const cars = CAR_IDS.map(() => ({ x: 0, y: 0, z: 0, h: 0 }));
-  const boxes = CAR_IDS.map((id, i) => ({ id: `train-${id}`, cx: 0, cz: 0, rot: 0, hw: HALF_W + INFLATE, hd: CAR_LENS[i] / 2 + INFLATE, shape: { kind: "rect", cx: 0, cz: 0, rot: 0, hw: HALF_W + INFLATE, hd: CAR_LENS[i] / 2 + INFLATE } }));
+  const boxes = CAR_IDS.map((id, i) => ({ id: `${opts.idPrefix || "train"}-${id}`, cx: 0, cz: 0, rot: 0, hw: HALF_W + INFLATE, hd: CAR_LENS[i] / 2 + INFLATE, shape: { kind: "rect", cx: 0, cz: 0, rot: 0, hw: HALF_W + INFLATE, hd: CAR_LENS[i] / 2 + INFLATE } }));
   let boxesOn = false;
   const cue = (name, extra) => emit("ambient:cue", { cue: name, x: cars[0].x, z: cars[0].z, ...extra });
 
@@ -154,7 +154,7 @@ export function createTrainController(opts) {
     if (st.state === "approach" || st.state === "depart") return false;
     if (st.state === "dwell") return board();
     if (st.state === "pass" || st.state === "fade") reset(); // a call cancels the far pass at once
-    const s0 = spawnFor(pose);
+    const s0 = opts.spawnS ?? spawnFor(pose);
     const arc = stopS - s0;
     st.s = s0; st.spawnS = s0; st.state = "approach"; st.v = 0; st.braked = false; st.dwellT = 0; st.calls++;
     st.cruise = Math.max(20, Math.min(55, arc / 6));
@@ -262,6 +262,7 @@ export function createTrainController(opts) {
 
   return {
     call, board, update, insideBox, lineDistance, reset,
+    restartDwell: () => { st.dwellT = 0; },
     /** Prompt wording: "call" (idle or a far pass), "board" (waiting), null (arriving or leaving). */
     promptKind: () => (st.state === "idle" || st.state === "pass" || st.state === "fade" ? "call" : st.state === "dwell" ? "board" : null),
     cars, boxes, at,

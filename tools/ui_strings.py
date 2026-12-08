@@ -33,6 +33,8 @@ UI = {
     "due_n": ("Due {due}", "factual-ui"),
     "kind_due": ("{kind} · due {due}", "factual-ui"),
     "coming_due": ("Coming · due {due}", "factual-ui"),
+    "coming_writing": ("In progress · being written now · due {due}", "factual-ui"),
+    "coming_notstarted": ("Not started yet · due {due}", "factual-ui"),
     "coming": ("Coming", "factual-ui"),
     "not_posted": ("Not posted yet", "factual-ui"),
     "members_h": ("Members", "factual-ui"),

@@ -85,6 +85,19 @@ def due(m, n):
     return m.table[n]["due"]
 
 
+# Where each unposted Build stands right now; any Build not listed here is just "Coming".
+BUILD_PHASE = {7: "writing", 8: "notstarted"}
+PHASE_STRING = {"writing": "coming_writing", "notstarted": "coming_notstarted"}
+
+
+def phase_cls(n):
+    return f" phase-{BUILD_PHASE[n]}" if n in BUILD_PHASE else ""
+
+
+def coming_line(m, n):
+    return S(PHASE_STRING.get(BUILD_PHASE.get(n), "coming_due"), due=esc(due(m, n)))
+
+
 def is_open(m, n):
     return bool(m.team.get(n)) if n in TEAM else bool(m.papers.get(n))
 
@@ -208,8 +221,8 @@ def render_index(ctx):
                 inner = f'<p class="posted">{S("posted_of", k=len(m.papers[n]), n=len(m.members))}</p><ul class="inline">{"".join(items)}</ul>'
             cards.append(f'<li class="build-card">{head}{meta}{inner}</li>')
         else:
-            cards.append(f'<li class="build-card coming">{head}<p class="meta">{S("kind_" + k)}</p>'
-                         f'<p class="coming-note">{S("coming_due", due=esc(due(m, n)))}</p></li>')
+            cards.append(f'<li class="build-card coming{phase_cls(n)}">{head}<p class="meta">{S("kind_" + k)}</p>'
+                         f'<p class="coming-note">{coming_line(m, n)}</p></li>')
     body.append(f'<section class="bp-body band-1" id="papers"><div class="wrap"><h2>{S("every_paper")}</h2>'
                 f'<ul class="build-list">{"".join(cards)}</ul></div></section>')
     mem = "".join(f'<li><a class="path-card" href="members/{x["stem"]}.html"><span class="pc-name">{esc(x["name"])}</span>'
@@ -235,7 +248,7 @@ def render_build(ctx, n):
     absent = [x for x in m.members if x["stem"] not in have]
     dark = n >= 4
     eyebrow = S("eyebrow_build", n=n, kind=S("kind_individual"), due=esc(due(m, n)))
-    lede = S("papers_posted_n", k=len(posted), n=len(m.members)) if opened else S("coming_due", due=esc(due(m, n)))
+    lede = S("papers_posted_n", k=len(posted), n=len(m.members)) if opened else coming_line(m, n)
     chips = []
     for x in posted:
         chips.append(f'<li><a href="#{x["stem"]}"><span class="chip-name">{esc(x["name"])}</span> '
@@ -312,8 +325,8 @@ def render_member(ctx, mem):
         elif m.papers.get(n):
             items.append(f'<section class="paper slot build-slot missing" id="build-{n}"><h3>{S("build_n", n=n)}</h3><p>{S("not_posted")}</p></section>')
         else:
-            items.append(f'<section class="paper slot build-slot coming" id="build-{n}"><h3>{S("build_n", n=n)}</h3>'
-                         f'<p>{S("coming_due", due=esc(due(m, n)))}</p></section>')
+            items.append(f'<section class="paper slot build-slot coming{phase_cls(n)}" id="build-{n}"><h3>{S("build_n", n=n)}</h3>'
+                         f'<p>{coming_line(m, n)}</p></section>')
     body.append(f'<section class="bp-body band-1" id="builds"><div class="wrap"><h2>{S("builds_h")}</h2>'
                 f'<div class="bp-list essays">{"".join(items)}</div></div></section>')
     ill = mem.get("illustration")
@@ -333,14 +346,14 @@ def team_build_html(ctx, n):
     m = ctx.m
     b = m.team[n]
     src = f"team/build-{n}.md"
-    out = [f'<section class="team-build paper{"" if b else " slot"}" id="build-{n}">',
+    out = [f'<section class="team-build paper{"" if b else " slot"}{"" if b else phase_cls(n)}" id="build-{n}">',
            f'<p class="eyebrow">{S("kind_due", kind=S("kind_team"), due=esc(due(m, n)))}</p>']
     if not b:
         lab = m.table[n].get("label")
         out.append(f'<h2>{build_title(n)}</h2>')
         if lab:
             out.append(tt("p", lab, "site.json#builds", "about", rich=False))
-        out.append(f'<p class="coming-note">{S("coming_due", due=esc(due(m, n)))}</p></section>')
+        out.append(f'<p class="coming-note">{coming_line(m, n)}</p></section>')
         return "\n".join(out)
     meta = b["meta"]
     out.append(f'<h2>{build_title(n)}</h2>')

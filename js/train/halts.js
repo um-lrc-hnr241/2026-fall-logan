@@ -1,12 +1,12 @@
 // js/train/halts.js (P3-16b): the five halts besides Sweetwater, and the visiting train that serves them.
 // layoutHalts(route, walkable) is pure: per halt the heading of the line, a 14 x 3 m platform 4.6 m from the centreline on a walkable side
 // (so a player standing on it is >= 3.5 m from the rails), the spot to stand on and the sign. createHalts adds the meshes (platform, posts, a
-// canvas-texture sign board) and the E provider: "Call the train" -> the train rolls in (7 s) -> "Board" -> onBoard(stopIndex, heading).
+// canvas-texture sign board) and the E provider: "Call the train" -> the train rolls in under physical control -> "Board" -> onBoard(stopIndex, heading).
 import * as THREE from "three";
 import { toon } from "../style/materials.js";
 import { bakeColor, mergeChunk } from "../world/merge.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { CAR_OFFSETS } from "./controller.js";
+import { createTrainController, CONSIST_LEN } from "./controller.js";
 import { RAIL_NIGHT } from "../style/materials.js";
 import { ORIGIN } from "../world/biome-data.js";
 import { distToLine } from "./route.js";
@@ -15,7 +15,7 @@ import { buildHaltScene } from "../world/landmarks/scenes.js";
 import { sweetwaterHaltLife } from "../world/landmarks/sweetwater-halt-life.js";
 
 export const PLAT = Object.freeze({ len: 14, wid: 3, off: 4.6, top: 0.3 });
-export const APPROACH_FROM = 140, APPROACH_T = 7, LEAVE_FAR = 180, WAIT_MAX = 60, WAIT_AWAY = 60;
+export const APPROACH_FROM = 140, LEAVE_FAR = 180, WAIT_MAX = 60, WAIT_AWAY = 60;
 const WOOD = 0x5a4030, POST = 0x2a1e16;
 
 /** Scene-props: the real Westworld S1/S2 scene each halt recalls (tag = episode, line = what the sign's second line says, body = the card). Sweetwater has no new props. */
@@ -298,7 +298,7 @@ function signTexture(label, line) {
   return tex;
 }
 
-/** opts {route, heightAt, walkable, cars (4 x {x,y,z,h}, shared with the train mesh), onBoard(i, h), onShow(visible)} */
+/** opts {route, heightAt, walkable, cars (4 x {x,y,z,h}, shared with the train mesh), collide?, emit?, onBoard(i, h)} */
 export function createHalts(opts) {
   const { route, heightAt, cars } = opts;
   const halts = layoutHalts(route, opts.walkable, undefined, opts.faces || {});
@@ -357,45 +357,55 @@ export function createHalts(opts) {
   }
 
   // ---- the visiting train: phase idle | approach | wait | leave, one at a time ----
-  const sh = { phase: "idle", halt: null, t: 0, d: 0 };
-  const o = { x: 0, z: 0, h: 0 };
+  const sh = { phase: "idle", halt: null, d: 0 };
+  let ctl = null;
+  // Controller +s runs toward the halt; the route's outward distance runs the other way.
+  // Include room for the whole consist at entry and beyond the departure cutoff.
+  const stopS = APPROACH_FROM + 60;
   function pose() {
-    const hl = sh.halt, e = route.adj[hl.i][0];
-    for (let k = 0; k < cars.length; k++) {
-      route.sampleExt(e.leg, sh.d - CAR_OFFSETS[k], e.rev, o);
-      const c = cars[k]; c.x = o.x; c.z = o.z; c.y = heightAt(o.x, o.z) + 0.15; c.h = o.h + Math.PI;
-    }
+    const st = ctl.state();
+    sh.d = stopS - st.s;
+    for (let k = 0; k < cars.length; k++) Object.assign(cars[k], ctl.cars[k]);
+    if (sh.phase !== "boarded") sh.phase = { idle: "idle", approach: "approach", dwell: "wait", depart: "leave" }[st.state];
+    if (sh.phase === "idle") sh.halt = null;
   }
   const find = (i) => halts.find((h) => h.i === i) || null;
   function call(i) {
     const hl = find(i);
     if (!hl || sh.phase !== "idle") return false;
-    sh.halt = hl; sh.phase = "approach"; sh.t = 0; sh.d = APPROACH_FROM; pose();
+    const e = route.adj[hl.i][0];
+    const track = {
+      length: stopS + LEAVE_FAR + 60,
+      sample(s) {
+        const o = { x: 0, z: 0, h: 0 };
+        route.sampleExt(e.leg, stopS - s, e.rev, o);
+        return { x: o.x, z: o.z, y: heightAt(o.x, o.z) + 0.15 };
+      },
+    };
+    ctl = createTrainController({
+      track, stopS, spawnS: stopS - APPROACH_FROM, platform: { x: hl.x, z: hl.z },
+      fogFar: () => LEAVE_FAR - CONSIST_LEN / 2 - 20,
+      idPrefix: "halt-train", collide: opts.collide, emit: opts.emit,
+      cfg: { dwell: WAIT_MAX, leave: WAIT_AWAY, passEvery: Infinity },
+    });
+    sh.halt = hl; sh.phase = "approach";
+    ctl.call(); pose();
     return true;
   }
   const atPlat = (p, hl, pad) => Math.hypot(p.x - hl.plat.cx, p.z - hl.plat.cz) <= 8 + pad;
   function update(dt, p) {
     cull(p);
-    if (sh.phase === "idle") return;
-    sh.t += dt;
-    if (sh.phase === "approach") {
-      const u = Math.max(0, 1 - sh.t / APPROACH_T);
-      sh.d = APPROACH_FROM * u * u; pose();
-      if (u === 0) { sh.phase = "wait"; sh.t = 0; }
-    } else if (sh.phase === "wait") {
-      if (sh.t >= WAIT_MAX || (p && Math.hypot(p.x - sh.halt.x, p.z - sh.halt.z) > WAIT_AWAY)) { sh.phase = "leave"; sh.t = 0; }
-    } else if (sh.phase === "leave") {
-      sh.d = -1.5 * sh.t * sh.t; pose();
-      if (-sh.d > LEAVE_FAR) { sh.phase = "idle"; sh.halt = null; }
-    }
+    if (sh.phase === "idle" || sh.phase === "boarded") return;
+    // An absent player used to leave a halt waiting until its timeout.
+    ctl.update(dt, { pose: p || sh.halt.stand }); pose();
   }
   const visible = () => sh.phase !== "idle";
   /** Hands the waiting train to the ride (it stays where it stands). */
   function take() { if (sh.phase !== "wait") return null; sh.phase = "boarded"; return sh.halt; }
   /** Esc before departure: the train waits again. */
-  function release() { if (sh.phase === "boarded") { sh.phase = "wait"; sh.t = 0; } }
+  function release() { if (sh.phase === "boarded") { sh.phase = "wait"; ctl.restartDwell(); } }
   /** The ride has left: the visiting train is the ride's now. */
-  function drop() { sh.phase = "idle"; sh.halt = null; }
+  function drop() { if (ctl) ctl.reset(); sh.phase = "idle"; sh.halt = null; }
 
   const provider = {
     kind: "board",

@@ -42,6 +42,8 @@ SOURCE = {
     "src:validator": ([sys.executable, "-I", "tools/validate_town.py", "data/town.json", "--hrefs", "."], "tools/validate_town.py"),
     "src:collide unit": (["node", "--import", "./tests/contract/register.mjs", "--test", "tests/unit/collide.test.mjs"], "tests/unit/collide.test.mjs"),
     "src:style/palette fixtures": (["node", "--import", "./tests/contract/register.mjs", "--test", "tests/unit/style.test.mjs"], "tests/unit/style.test.mjs"),
+    "src:halt train physics": (["node", "--import", "./tests/contract/register.mjs", "--test", "tests/unit/halt-train-physics.test.mjs"], "tests/unit/halt-train-physics.test.mjs"),
+    "src:build phases": ([sys.executable, "-P", "-m", "unittest", "discover", "-s", "tests/pipeline", "-p", "test_build_phases.py"], "tests/pipeline/test_build_phases.py"),
     "src:stamp --check": ([sys.executable, "-I", "tools/stamp.py", "--check"], "tools/stamp.py"),
     # T30 is a standalone script (it exits the process), so it runs as a subprocess.
     "T30": ([sys.executable, "-P", "tests/e2e/t30_controls.py"], "tests/e2e/t30_controls.py"),
@@ -75,6 +77,7 @@ SOURCE = {
     "T69": ([sys.executable, "-P", "tests/e2e/t69_fresh_visit.py", tempfile.gettempdir()], "tests/e2e/t69_fresh_visit.py"),
     "T72": ([sys.executable, "-P", "tests/e2e/t72_cameo_talk.py", str(ROOT / "tests/out/t72")], "tests/e2e/t72_cameo_talk.py"),
     "T73": ([sys.executable, "-P", "tests/e2e/t73_archive_back.py", str(ROOT / "tests/out/t73")], "tests/e2e/t73_archive_back.py"),
+    "T74": ([sys.executable, "-P", "tests/e2e/t74_member_intro.py", str(ROOT / "tests/out/t74")], "tests/e2e/t74_member_intro.py"),
     "T70": ([sys.executable, "-P", "tests/e2e/t70_egg_return.py", tempfile.gettempdir()], "tests/e2e/t70_egg_return.py"),
     "T71": ([sys.executable, "-P", "tests/e2e/t71_arrivals.py", tempfile.gettempdir()], "tests/e2e/t71_arrivals.py"),
     "T33": ([sys.executable, "-P", "tests/e2e/t33_crowd.py", os.path.join(tempfile.gettempdir(), "logan-t33"), "low,medium,high"], "tests/e2e/t33_crowd.py"),
