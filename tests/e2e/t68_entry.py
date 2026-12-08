@@ -67,7 +67,7 @@ with sync_playwright() as p:
     check("phone notice visible", pg.locator(".entry-phone").is_visible() and "Built for computers. Please visit on a laptop or desktop." in pg.inner_text("#entry-card"))
     check("Skip visible on phone", pg.locator("#skip").is_visible())
     pg.screenshot(path=f"{OUT}/phone-notice.png")
-    pg.touchscreen.tap(195, 300)
+    pg.touchscreen.tap(195, 700)
     check("tap on scene does not enter on phone", mode(pg) == "LANDING", mode(pg))
     pg.locator(".entry-anyway").tap()
     check("Enter anyway enters", mode(pg) in ("FLY_IN", "WALK"), mode(pg))

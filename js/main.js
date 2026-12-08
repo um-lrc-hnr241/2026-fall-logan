@@ -167,6 +167,7 @@ async function boot() {
   clearTimeout(slowTimer);
   setProgress(1);
   document.documentElement.classList.add("ready");
+  import("./resume.js").then((m) => m.initResume(app, location.search)).catch((err) => console.error("resume:", err));
   hooks.setReady();
 }
 

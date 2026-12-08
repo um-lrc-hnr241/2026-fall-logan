@@ -1,7 +1,6 @@
 """T44 landing shows the far land. Run: heavy python3 -P tests/e2e/t44_landing_far.py [outdir]
-LANDING (night rig with the relaxed warm landing fog; WALK restores normal night fog;  first view, button not clicked) must show the land beyond town: the known landmarks (buttes, river, ranch, Maze hill,
-camp, the track out to the horizon) project on screen through the live camera, outside the entry card, and their pixels differ from the
-plain ground colour; and the frame is not mostly plain ground. Run at quality low / medium / high. Fails on a landing that frames only the town."""
+LANDING (night rig with the relaxed warm landing fog; WALK restores normal night fog;  first view, button not clicked) must show the cover view up Main Street: the known landmarks (church, shopfronts, street) project on screen through the live camera, outside the entry card, and their pixels differ from the
+plain ground colour; and the frame is not mostly plain ground. Run at quality low / medium / high. Fails on a landing that no longer looks up the street."""
 import sys, os, threading, functools, http.server, socketserver
 from playwright.sync_api import sync_playwright
 
@@ -18,10 +17,9 @@ def check(name, ok, extra=""):
     print(("PASS " if ok else "FAIL ") + name + (" " + str(extra) if extra != "" else ""), flush=True)
     if not ok: fails.append(name)
 
-# [label, x, y, z] world landmarks (biome-data.js): butte tops, river, track, mesas. The ranch house (-150,150), Maze hill (250,170) and the
-# Ghost Nation camp (-560,-330) are out of frame at the owner-chosen 'in between' landing framing (town about 2x larger), so they are not required.
-LAND = [("butte F1", -180, 120, -560), ("butte F2", 90, 150, -700), ("butte F3", 330, 110, -610), ("spire F4", -430, 95, -650),
-        ("low mesa N1", -100, 28, -250), ("low mesa N2", 100, 22, -315), ("river", -270, 0, -130), ("track far north", 200, 5, -290)]
+# [label, x, y, z] world landmarks seen from the cover pose (low in Main Street, looking north up it): the church at the head of the street and the
+# lit shopfronts on both sides. (The far land is behind the buildings in this view; it is still in the scene for the walk and the map.)
+LAND = [("church", 0, 9, 0), ("west shopfronts", -9, 5, 40), ("east shopfronts", 9, 5, 40), ("street ahead", 0, 0, 40)]
 
 def grab(pg, path):
     pg.screenshot(path=path)

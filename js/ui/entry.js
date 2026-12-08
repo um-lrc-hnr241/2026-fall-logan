@@ -6,27 +6,31 @@
 // Enter is itself an eligible gesture, so sound.js has already started the music when the click handler runs.
 const STYLE_ID = "logan-entry-style";
 const CSS = `
-.entry-card { position: fixed; left: 50%; bottom: 4.5rem; transform: translateX(-50%); z-index: 60; width: min(92vw, 26rem); box-sizing: border-box;
-  padding: 1.1rem 1.4rem 1rem; text-align: center; color: #e8e4d8; background: rgba(11,16,32,.84); border: 1px solid rgba(255,217,138,.55);
-  border-radius: 8px; box-shadow: 0 14px 40px -12px rgba(0,0,0,.7); font-family: Georgia, "Times New Roman", serif; }
+.entry-card { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 60; box-sizing: border-box; pointer-events: none; text-align: center; color: #f3e8cc;
+  display: flex; flex-direction: column; align-items: center; padding: clamp(5.5rem, 16.5vh, 12rem) 1rem 0; font-family: Georgia, "Times New Roman", serif; }
 .entry-card[hidden] { display: none; }
-.entry-card h2 { margin: 0; font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.4rem); letter-spacing: .06em; color: #ffd98a; }
-.entry-card button { margin: .9rem 0 0; padding: .6rem 1.6rem; font: 600 1.05rem Georgia, "Times New Roman", serif; cursor: pointer;
-  color: #0b1020; background: #ffd98a; border: 0; border-radius: 4px; }
-.entry-card button:hover { background: #ffe6b0; }
+.entry-card > * { position: relative; }
+.entry-card .entry-vig { position: fixed; inset: 0; z-index: 0; pointer-events: none; background:
+  radial-gradient(ellipse 120% 90% at 50% 52%, rgba(6,8,20,0) 52%, rgba(6,8,20,.62) 100%), linear-gradient(to bottom, rgba(6,8,20,.55), rgba(6,8,20,0) 34%, rgba(6,8,20,0) 70%, rgba(6,8,20,.5)); }
+.entry-card h2 { z-index: 1; margin: .5rem 0 0; font-weight: 400; font-size: clamp(2.5rem, 7.8vw, 6.6rem); line-height: 1.05; letter-spacing: .2em; margin-right: -.2em; text-transform: uppercase; color: #fbefd0;
+  text-shadow: 0 0 .5em rgba(255,200,110,.55), 0 0 1.6em rgba(255,150,80,.35), 0 .06em .5em rgba(6,8,20,.85); }
+.entry-card button { pointer-events: auto; z-index: 1; margin: clamp(1.6rem, 37vh, 21rem) 0 0; padding: .72rem 2.2rem; font: 600 .95rem Georgia, "Times New Roman", serif; letter-spacing: .26em; text-transform: uppercase; cursor: pointer;
+  color: #ffe7b3; background: rgba(11,16,32,.78); border: 1px solid #ffd98a; border-radius: 2px; box-shadow: 0 0 24px -4px rgba(255,200,110,.55), inset 0 0 18px -8px rgba(255,200,110,.6); transition: background .2s, color .2s; }
+.entry-card button:hover { background: #ffd98a; color: #0b1020; }
 .entry-card button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.entry-card p { margin: .8rem 0 0; font-style: italic; font-size: .92rem; color: #c9c2ae; }
+.entry-card p { z-index: 1; margin: .9rem 0 0; font-style: italic; font-size: .9rem; letter-spacing: .04em; color: #d9d0b8; text-shadow: 0 1px 8px rgba(6,8,20,.95); }
 @media (max-width: 700px), (max-height: 520px) { .entry-card button { min-height: 44px; } }
 .entry-card .entry-phone, .entry-card .entry-anyway { display: none; }
-.entry-card .entry-anyway { margin: .6rem 0 0; padding: .2rem .4rem; min-height: 0; font: 400 .9rem Georgia, "Times New Roman", serif; color: #c9c2ae; background: none; text-decoration: underline; }
+.entry-card .entry-anyway { margin: .6rem 0 0; padding: .2rem .4rem; min-height: 0; font: 400 .9rem Georgia, "Times New Roman", serif; letter-spacing: .02em; text-transform: none; color: #d9d0b8; background: none; border: 0; box-shadow: none; text-decoration: underline; }
 .entry-card .entry-anyway:hover { background: none; color: #ffd98a; }
 @media (max-width: 700px), (pointer: coarse) and (not (any-pointer: fine)) {
-  .entry-card .entry-phone { display: block; font-style: normal; font-size: 1.05rem; color: #ffd98a; margin-top: .7rem; }
+  .entry-card .entry-phone { display: block; font-style: normal; font-size: 1.05rem; color: #ffd98a; margin-top: 1.2rem; max-width: 22rem; padding: .7rem .9rem; background: rgba(11,16,32,.72); border-radius: 6px; }
   .entry-card .entry-anyway { display: inline-block; min-height: 44px; }
   .entry-card .entry-main, .entry-card .entry-note { display: none; }
+  .entry-card h2 { letter-spacing: .12em; margin-right: -.12em; }
 }
-@media (max-height: 520px) { .entry-card { bottom: 3rem; padding: .7rem 1rem; } .entry-card p { display: none; } }
-`;
+@media (max-height: 520px) { .entry-card { padding-top: 4.2rem; } .entry-card p { display: none; } .entry-card button { margin-top: .8rem; } }
+@media (prefers-reduced-motion: reduce) { `;
 
 /** The card's words, from data. Title: town.json `team` ("Team Logan"); the gate label ("LOGAN") only when `team` is
  * missing; "" when there is neither. */
@@ -58,6 +62,10 @@ export function initEntry(app) {
   card.className = "entry-card";
   card.id = "entry-card";
   const parts = [];
+  const vig = doc.createElement("div");
+  vig.className = "entry-vig";
+  vig.setAttribute("aria-hidden", "true");
+  parts.push(vig);
   if (text.title) {
     const h = doc.createElement("h2");
     h.id = "entry-title";

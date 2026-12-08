@@ -101,17 +101,20 @@ export function dioramaCam(plate, d, az = 0) {
   return { pos: tmpCam.position.clone(), quat: tmpCam.quaternion.clone(), fov: DIORAMA_FOV, target };
 }
 
-// LANDING framing (t44): a lower, wider, farther eye that keeps the town in the lower third and lets the far land
-// (buttes, river, ranch, camp, Maze hill, station and track out to ~1100 m) show beyond it, with sky room for the
-// named places P3-14/15/17 will add. Tunables are exported for the test.
-export const LANDING = Object.freeze({ fov: 50, elev: (21 * Math.PI) / 180, pull: 0.92, aim: Object.freeze({ dx: 0, dz: -40 }) });
+// LANDING framing (cover shot): a low hero view from just outside the south gate, looking up Main Street at the church with the
+// buttes on the horizon. Sky takes the upper half (the cover title sits there), the lit town the lower half. World coordinates
+// (data/town.json: gate arch z = 88, street on x = 0, church at the north end); `drift` is the slow sideways camera move in metres per
+// radian of sway. Tunables are exported for the tests.
+export const LANDING = Object.freeze({ fov: 52, eye: Object.freeze({ x: -4, y: 1.7, z: 84 }), aim: Object.freeze({ x: 0, y: 21, z: 0 }), drift: 0, hFov: 90 });
 
-/** Camera state for the LANDING overview: from the south, low over the town, looking north across the far land. */
-export function landingCam(plate, d, az = 0) {
-  const target = new THREE.Vector3(plate.cx + LANDING.aim.dx, 0, plate.cz + LANDING.aim.dz);
-  tmpCam.position.copy(orbitPos(target, d * LANDING.pull, az, LANDING.elev));
+/** Camera state for the LANDING cover: low, from the south, looking north up the street. Wider vertical fov on narrow screens. */
+export function landingCam(plate, d, az = 0, aspect = 16 / 9) {
+  void plate; void d;
+  const target = new THREE.Vector3(LANDING.aim.x, LANDING.aim.y, LANDING.aim.z);
+  tmpCam.position.set(LANDING.eye.x + az * LANDING.drift, LANDING.eye.y, LANDING.eye.z);
   tmpCam.lookAt(target);
-  return { pos: tmpCam.position.clone(), quat: tmpCam.quaternion.clone(), fov: LANDING.fov, target };
+  const wide = (2 * Math.atan(Math.tan((LANDING.hFov * Math.PI) / 360) / Math.max(0.3, aspect)) * 180) / Math.PI;
+  return { pos: tmpCam.position.clone(), quat: tmpCam.quaternion.clone(), fov: Math.min(88, Math.max(LANDING.fov, wide)), target };
 }
 
 function topTexture(plate, layout, doc) {

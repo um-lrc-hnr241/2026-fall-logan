@@ -15,6 +15,7 @@ export const SESSION_KEYS = Object.freeze({
   "music.playing": { key: "logan3d.music.playing" },
   "music.ts": { key: "logan3d.music.ts" },
   session: { key: "logan3d.session" },
+  pos: { key: "logan3d.pos" }, // last WALK pose {x,z,yaw}: Back to the town from the archive resumes there (js/resume.js)
 });
 
 export function memoryStorage() {

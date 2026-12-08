@@ -213,8 +213,11 @@ body[data-place^="build-"] .bp-list { max-width: none; margin-inline: auto; }
 
 /* embedded in the town's reader: no header, no dock, no footer chrome; anchors must land at once */
 html.embed { scroll-padding-top: .5rem; scroll-behavior: auto; }
-html.embed .site-head, html.embed .site-foot, html.embed .sound-dock, html.embed [data-dock] { display: none; }
+html.embed .site-head, html.embed .site-foot { display: none; }
+html.reader .sound-dock, html.reader [data-dock] { display: none; } /* reader only: a framed page keeps its dock */
 html.embed .back-embed { display: block; }
+.back-top { margin: 0; padding: .6rem 1rem 0; } /* embed only: the header (with its Back to the town) is hidden there */
+.back-embed a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--gold); } /* ring visible on light and dark bands */
 html.embed .trail, html.embed .illustration { padding-block: 1.4rem 2rem; }
 html.embed .page-head { padding-block: .9rem 1rem; }
 html.embed .path-intro { display: none; }   /* the town card shows the intro above the frame (js/interact/reader.js) */

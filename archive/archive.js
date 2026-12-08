@@ -3,8 +3,9 @@
  * Embed contract (master plan conv. 13 / 3.2):
  *   - READER = "?embed=1" in the URL (the town reader always opens the archive that way).
  *   - EMBED = READER or the page is inside a frame (window.top !== window): <html class="embed"> hides the
- *     header, footer and sound dock (archive.css) and no audio is ever loaded or played.
- *   - a page that is only framed (e.g. a gallery iframe) keeps plain links: "Back to the town" navigates to index.html.
+ *     header and footer (archive.css); only the READER also hides the sound dock and never plays audio.
+ *   - a page that is only framed (e.g. a gallery iframe) keeps plain links: "Back to the town" navigates to index.html,
+ *     or index.html?resume=1 when the town saved the walking position (see resumeLinks).
  *   - in READER: Escape is forwarded to the parent with postMessage('logan:esc'),
  *     "Back to the town" posts 'logan:close' to the parent instead of navigating,
  *     every internal link keeps embed=1 and navigates with location.replace (no frame history entries),
@@ -20,6 +21,7 @@
     EMBED = EMBED || window.top !== window;
   } catch (e) { EMBED = true; } // cross-origin top: certainly framed
   if (EMBED) document.documentElement.classList.add('embed');
+  if (READER) document.documentElement.classList.add('reader'); // only the reader loses sound and dock; a framed page keeps both
 
   function post(msg) {
     try { window.parent.postMessage(msg, location.origin); } catch (e) { /* no parent */ }
@@ -64,9 +66,26 @@
     window.addEventListener('hashchange', function () { openTarget(false); });
   }
 
+  /* Framed or direct (not the reader): when the town saved where the visitor was walking (sessionStorage logan3d.pos, written
+     by js/resume.js), every Back to the town link goes to index.html?resume=1 so the town puts them back there.
+     No saved pose (direct visit) or JS off: the links stay plain index.html. */
+  function resumeLinks() {
+    var ok = false;
+    try {
+      var p = JSON.parse(sessionStorage.getItem('logan3d.pos'));
+      ok = !!p && isFinite(p.x) && isFinite(p.z);
+    } catch (e) { /* no storage */ }
+    if (!ok) return;
+    var l = document.querySelectorAll('a.back-town');
+    for (var i = 0; i < l.length; i++) {
+      var h = l[i].getAttribute('href');
+      if (h && h.indexOf('?') < 0 && h.indexOf('#') < 0) l[i].setAttribute('href', h + '?resume=1');
+    }
+  }
+
   function init() {
     memberDetails();
-    if (!READER) return;
+    if (!READER) { resumeLinks(); return; }
     // keep embed=1 on every internal link so state survives navigation even before a click is handled
     var links = document.querySelectorAll('a[href]');
     for (var i = 0; i < links.length; i++) {
@@ -98,10 +117,10 @@
 
   /* ===== WP10 SOUND RESUME (owned by WP10; leave this section for them) =====
    * Archive pages resume the town's music on the first click when sessionStorage says it was playing and not muted
-   * (keys logan3d.music.playing, logan3d.music.pos, local logan3d.music). Any embedded page NEVER plays audio:
-   * everything WP10 adds here must sit inside `if (!EMBED) { ... }`. Nothing is loaded or played yet.
+   * (keys logan3d.music.playing, logan3d.music.pos, local logan3d.music). The town reader NEVER plays audio:
+   * everything WP10 adds here must sit inside `if (!READER) { ... }` (a merely framed page, e.g. the gallery, keeps sound). Nothing is loaded or played yet.
    */
-  if (!EMBED) {
+  if (!READER) {
     (function () {
       var AC = window.AudioContext || window.webkitAudioContext;
       var cs = document.currentScript;

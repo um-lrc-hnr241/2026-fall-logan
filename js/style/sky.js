@@ -6,6 +6,7 @@ import { PAL } from "./materials.js";
 export const SKY_RADIUS = 1300; // inside the camera far plane (1400)
 const RIGS = {
   night: { top: PAL.sky, bottom: PAL.horizon },
+  landing: { top: 0x0a1030, bottom: 0x9a5662 }, // dusk: deep indigo overhead, a warm band on the horizon (matches the landing fog)
   day: { top: 0xf4ead6, bottom: 0xefe3c8 },
 };
 

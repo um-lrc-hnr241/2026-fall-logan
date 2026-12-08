@@ -22,3 +22,16 @@ test("missing or odd town data never throws and invents no title", () => {
   assert.equal(cardStrings({}, false).title, "");
   assert.equal(cardStrings({ places: [{ id: "build-1", label: "BUILD 1" }] }, false).title, "");
 });
+
+test("cover has no course caption line", () => {
+  assert.equal(cardStrings(town, false).caption, undefined);
+});
+
+test("landing camera is the low street pose: eye in the street at ground level, looking north up it, still (no drift)", async () => {
+  const { landingCam, LANDING } = await import("../../js/map/table.js");
+  const c = landingCam({ cx: 0, cz: 0, r: 60 }, 300, 0.5, 16 / 9);
+  assert.ok(c.pos.y < 4 && Math.abs(c.pos.x) < 6 && c.pos.z > 60, `eye ${c.pos.x},${c.pos.y},${c.pos.z}`);
+  assert.ok(c.target.z < 20, "aims north up the street");
+  assert.equal(LANDING.drift, 0);
+  assert.equal(landingCam({ cx: 0, cz: 0, r: 60 }, 300, 0.5).pos.x, c.pos.x, "azimuth does not move the camera");
+});

@@ -2,7 +2,7 @@
 // Music policy (master conv. 14): top page only; starts on the first eligible gesture (a click or key that is not
 // Skip, the dock or inside the reader); the mp3 is fetched only then, never on the critical path; loops; mute is
 // remembered (local logan3d.music); position/playing live in sessionStorage (logan3d.music.pos / .playing) so the
-// archive pages can resume. Embedded pages never play. ?test=1 swaps in a stub audio engine (no mp3, no sound).
+// archive pages can resume. Only the ?embed=1 reader never plays (a merely framed page, e.g. the gallery, plays after its own first gesture). ?test=1 swaps in a stub audio engine (no mp3, no sound).
 // Design is the old fx.js one that survived real browsers: decoded buffer, looped source with an offset, master gain
 // ramp, ctx.resume() on gesture, position saved on pagehide, a failed fetch leaves loading=null so a later gesture retries.
 import { mountDock } from "./sound-dock.js";
@@ -210,7 +210,7 @@ export function createSound({
 }
 
 function isEmbedded(win) {
-  try { return /(?:^|[?&])embed=1(?:&|$)/.test(win.location.search) || win.top !== win; } catch { return true; }
+  try { return /(?:^|[?&])embed=1(?:&|$)/.test(win.location.search); } catch { return true; }
 }
 
 export function initSound(app) {

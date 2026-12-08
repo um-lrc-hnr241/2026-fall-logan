@@ -49,6 +49,7 @@ export async function initWorld(app) {
     this.updateMatrixWorld();
   };
   for (const o of [sky, stars, moon]) { o.userData.base = o === moon ? moon.position.clone() : new THREE.Vector3(); o.onBeforeRender = follow; skyGroup.add(o); }
+  const moonHome = moon.position.clone();
   root.add(skyGroup);
 
   // ---- ground, road, plaza ----
@@ -202,8 +203,10 @@ export async function initWorld(app) {
     state.look = name === "landing" ? "landing" : state.rig; // landing = night rig + landing fog/hemi (lighting.js)
     light.setRig(state.look);
     const night = state.rig === "night";
-    sky.setRig(state.rig);
+    sky.setRig(state.look === "landing" ? "landing" : state.rig);
     stars.visible = moon.visible = night;
+    moon.scale.setScalar(state.look === "landing" ? 2.4 : 1); // cover moon: big, high and centred above the street
+    if (state.look === "landing") moon.userData.base.set(0, 216, -280); else moon.userData.base.copy(moonHome);
     if (windowGlow) windowGlow.visible = night;
     pools.visible = night;
     road.material = streetMat[state.rig];
