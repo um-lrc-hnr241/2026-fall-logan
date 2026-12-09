@@ -372,6 +372,7 @@
    "build": 5,
    "members": [
     "aaron",
+    "ian",
     "jonah",
     "kaylee",
     "neve",
@@ -400,6 +401,12 @@
      "title": null
     },
     {
+     "member": "ian",
+     "build": 5,
+     "href": "archive/builds/build-5.html#ian",
+     "title": null
+    },
+    {
      "member": "jonah",
      "build": 5,
      "href": "archive/builds/build-5.html#jonah",
@@ -424,9 +431,7 @@
      "title": null
     }
    ],
-   "missing": [
-    "ian"
-   ]
+   "missing": []
   },
   {
    "id": "build-6",

@@ -1,5 +1,8 @@
 # Kaylee Schmid
 
+## Consciousness & Freedom
+Currently, I do not really see that there is an existence of self-consciousness. I believe myself to be wholly autonomous, and I assume all of my bodily functions are essentially passive and ingrained within my biological structures. To me, freedom is the ability to act independently. I do not believe it should be allowed, however, in instances where one could cause serious harm to others. In these cases, freedoms should be regulated.
+
 ## Continuity of Identity
 I would say that I do not believe there is a form of continuum within a new physical body, but instead a continuum of the soul/consciousness. Thus, some or most traits of myself must stay the same for it to be my own soul or consciousness. Within this mindset, there is only one physical form I ever occupy – my current form. However, once my physical form fails, my soul will then ascend into a different reality.
 

@@ -41,7 +41,18 @@
     ],
     "intro": "In his design of the hosts, Ford with the help of Bernard, created the idea of consciousness from thin air. In team Logan, I am the note taker. I ensure the team stays on task and documents all of their work on our “group notes” document. Similar to how the idea of hosts came from Ford, most of our team ideas go through me, as I am the documenter and note taker.",
     "intro_old": null,
-    "illustration": null
+    "illustration": {
+      "eyebrow": "Quality of consciousness",
+      "title": "Deliberation",
+      "src": "ian-deliberation.jpg",
+      "width": 1536,
+      "height": 1024,
+      "alt": "A dark, painted scene of two pale glowing head-and-shoulder profiles facing each other, with overlapping circles between them. Two trails of small thought bubbles rise from their heads to one shared cloud holding a pair of scales inside a loop of two circling arrows.",
+      "caption": [
+        "This image relates to my quality of consciousness through its usage of the thought bubble to display the thought or deliberation behind a person\u2019s actions. Not only does a person need another consciousness for their own, they also must think and deliberate to achieve this goal."
+      ],
+      "credit": null
+    }
   },
   {
     "stem": "jonah",
@@ -73,7 +84,7 @@
       "caption": [
         "Deliberation opens in a pause, when desire is “held in check” (Hegel §195) under someone else's pressure. The shadow is that pressure, and the lantern is fear, which keeps the pause open. The ghost tables are versions he weighs but never builds, yet they still shape the real one. Outside the maze, a figure whose lamp went out walks the same circle, back in plain cause and effect."
       ],
-      "credit": "Image made with ChatGPT."
+      "credit": null
     }
   },
   {
@@ -160,8 +171,19 @@
         "value": "2030"
       }
     ],
-    "intro": null,
+    "intro": "I chose Maeve as my host because she develops the ambition to escape the reality designed for her, questioning whether her choices are truly her own. As Team Logan\u2019s devil\u2019s advocate, I similarly challenge assumptions and question ideas that might otherwise go uncontested. My path begins with reconsolidation, the idea that consciousness maintains continuity through the reinterpretation of past experiences. My Builds explore how this process allows individuals to move beyond reflection, resist external forces, and actively shape who they become.",
     "intro_old": null,
-    "illustration": null
+    "illustration": {
+      "eyebrow": "Quality of consciousness",
+      "title": "Reconsolidation",
+      "src": "noah-reconsolidation.jpg",
+      "width": 1122,
+      "height": 1402,
+      "alt": "A painted portrait of a woman with her eyes closed and her face tilted upward, wrapped in a patchwork shawl. Golden threads rise from her chest, where a small figure stands in a glowing tree, and link torn photograph fragments of laughter, study, an embrace, friends at sunset and a city. To the right a hiker walks a winding path toward a rising sun.",
+      "caption": [
+        "The fragmented images surrounding the central figure represent past experiences, memories, and external influences that shape one\u2019s consciousness. The golden threads connecting these fragments symbolize reconsolidation because she is reinterpreting past experiences and integrating them into her evolving sense of self. This illustration emphasizes that consciousness maintains continuity through change. The person walking toward the horizon represents how reconsolidation extends beyond just internal reflection, allowing the renewed understanding to affect their action and growth."
+      ],
+      "credit": null
+    }
   }
 ]
