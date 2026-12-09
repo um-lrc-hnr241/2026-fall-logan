@@ -19,7 +19,18 @@
     ],
     "intro": "Elsie works in Behavior, where she studies why hosts act the way they do and catches them when they stray from their code. My path starts in the same place, with the question of whether a strange act comes from a mind or from a line someone wrote. Elsie follows the clues past the point where she is told to stop, and my Builds try to do the same with Hegel. They follow the servant, who finds a mind of his own through fear and work, and test him against Descartes alone by his fire. Like Elsie at her screen, they keep asking whether a mind can step outside its script, or only look like it did.",
     "intro_old": null,
-    "illustration": null
+    "illustration": {
+      "eyebrow": "Quality of consciousness",
+      "title": "Reflexivity",
+      "src": "aaron-reflexivity.jpg",
+      "width": 1400,
+      "height": 1080,
+      "alt": "Two silhouetted heads face each other in profile, one solid dark and one hatched pale. The gap between them forms the outline of a copper vase with a lit flame on top.",
+      "caption": [
+        "Reflexivity is the awareness that one is aware. In this image, two faces of the same person look at each other, and the vase between them takes its shape from the space where they meet. The vase stands for Hegel's servant and the thing he makes through his labor. When the servant looks at his work, he sees himself in it, the way each face here finds its outline in the vase. The flame at the top marks the moment awareness turns back on itself. For Hegel, we don't reach reflexivity by looking inward alone. We reach it by putting ourselves into the world and seeing ourselves come back."
+      ],
+      "credit": null
+    }
   },
   {
     "stem": "ian",
