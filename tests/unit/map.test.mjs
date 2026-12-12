@@ -176,11 +176,11 @@ test("places panel order, names and card rules", () => {
   assert.equal(placeName(b3), "Build 3 · The Hotel");
   assert.equal(placeDetail(b3), "Individual");
   assert.equal(placeDetail(layout.place("build-2")), "Team");
-  assert.equal(canRead(layout.place("build-7")), false, "coming places have no Read it");
+  assert.equal(canRead(layout.place("build-8")), false, "coming places have no Read it");
   assert.equal(markerChar(layout.place("host-ian")), "I");
   assert.equal(markerChar(layout.place("dreams")), "D");
   assert.equal(markerKind(layout.place("build-3"), new Set(["build-3"])), "visited");
-  assert.equal(markerKind(layout.place("build-7"), new Set(["build-7"])), "coming");
+  assert.equal(markerKind(layout.place("build-8"), new Set(["build-7"])), "coming");
   assert.equal(markerKind(layout.place("build-1"), new Set()), "open");
 });
 

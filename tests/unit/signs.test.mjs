@@ -53,9 +53,9 @@ test("open and coming use the 02 colours: gold on dark board vs dim plate", () =
   assert.equal(b.calls.text[0].style, "#" + PAL.comingText.toString(16).padStart(6, "0"));
 });
 
-test("status comes from town.json: builds 7 and 8 are coming", () => {
+test("status comes from town.json: build 8 is coming, build 7 is open", () => {
   const st = Object.fromEntries(collectSigns(L.places()).map((s) => [s.id, s.state]));
-  assert.equal(st["build-7"], "coming");
+  assert.equal(st["build-7"], "open");
   assert.equal(st["build-8"], "coming");
   assert.equal(st["build-1"], "open");
 });

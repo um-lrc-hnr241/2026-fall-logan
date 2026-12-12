@@ -41,7 +41,7 @@ test("prompt slot: host shows its name and 'E · Open page'; coming place shows 
   const { doc, hud } = mk();
   hud.setPrompt(model("host-kaylee"));
   assert.equal(text(doc, "hud-prompt"), "Kaylee SchmidE · Open page");
-  hud.setPrompt(model("build-7"));
+  hud.setPrompt(model("build-8"));
   const card = doc.getElementById("hud-prompt");
   assert.ok(card.textContent.includes("Opens when it is posted"));
   assert.ok(!card.textContent.includes("E ·"));

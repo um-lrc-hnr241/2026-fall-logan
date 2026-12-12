@@ -22,7 +22,7 @@ test("registry: one record per town.json place with layout approach, href, statu
     assert.equal(p.radius, PROMPT_RADIUS);
     assert.equal(p.counted, tp.kind === "building" && tp.status === "open");
   }
-  assert.equal(byId("build-7").counted, false);
+  assert.equal(byId("build-8").counted, false);
   assert.equal(byId("host-kaylee").counted, false);
   const reg = createRegistry(layout, { targets: [{ userData: { placeId: "build-3" } }] });
   assert.equal(reg.counted().length, places.filter((p) => p.counted).length);
@@ -54,7 +54,7 @@ test("proximity: facing away shows nothing; too far shows nothing", () => {
 
 test("proximity: hosts are picked from their approach; coming places are candidates too (the prompt says so)", () => {
   assert.equal(pickPlace(places, layout.approach("host-kaylee")).place.id, "host-kaylee");
-  assert.equal(pickPlace(places, layout.approach("build-7")).place.id, "build-7");
+  assert.equal(pickPlace(places, layout.approach("build-8")).place.id, "build-8");
 });
 
 test("proximity: hysteresis keeps the current place out to 5 m / 45 degrees, a new one needs 4 m / 35", () => {
@@ -84,11 +84,11 @@ test("prompt text is sourced from town.json labels and the factual strings only"
   assert.equal(host.label, "Kaylee Schmid");
   assert.equal(host.sub, null, "host sub lines (show character names) are not shown");
   assert.equal(displaySub(byId("host-ian")), null);
-  const c = promptModel(byId("build-7"));
+  const c = promptModel(byId("build-8"));
   assert.equal(c.coming, true);
   assert.equal(c.key, null);
   assert.equal(c.action, "Opens when it is posted");
-  assert.ok(c.text.startsWith("BUILD 7"));
+  assert.ok(c.text.startsWith("BUILD 8"));
 });
 
 test("prompter: shows on approach, reports changes once, clears when disabled or away, reset()", () => {

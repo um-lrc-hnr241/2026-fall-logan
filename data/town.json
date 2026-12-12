@@ -478,8 +478,7 @@
     "ian",
     "jonah",
     "kaylee",
-    "neve",
-    "noah"
+    "neve"
    ],
    "pos": [
     -22,
@@ -493,16 +492,42 @@
    },
    "variant": "scaffold",
    "color": "grey",
-   "status": "coming",
+   "status": "open",
    "due": "2026-12-11",
    "href": "archive/builds/build-7.html",
-   "papers": [],
+   "papers": [
+    {
+     "member": "aaron",
+     "build": 7,
+     "href": "archive/builds/build-7.html#aaron",
+     "title": null
+    },
+    {
+     "member": "ian",
+     "build": 7,
+     "href": "archive/builds/build-7.html#ian",
+     "title": null
+    },
+    {
+     "member": "jonah",
+     "build": 7,
+     "href": "archive/builds/build-7.html#jonah",
+     "title": null
+    },
+    {
+     "member": "kaylee",
+     "build": 7,
+     "href": "archive/builds/build-7.html#kaylee",
+     "title": null
+    },
+    {
+     "member": "neve",
+     "build": 7,
+     "href": "archive/builds/build-7.html#neve",
+     "title": null
+    }
+   ],
    "missing": [
-    "aaron",
-    "ian",
-    "jonah",
-    "kaylee",
-    "neve",
     "noah"
    ]
   },

@@ -40,7 +40,7 @@ test("every place builds; geometry is world-space near its footprint; variants f
   for (const p of L.places()) {
     if (p.kind === "host") continue;
     const b = makeBuilding(p);
-    assert.ok(b.solid.length >= 4, p.id);
+    assert.ok(b.solid.length >= (b.open && b.placeholder ? 3 : 4), p.id); // open gray-box: door is glow, not solid
     for (const part of b.solid) assert.ok(part.geo.getAttribute("color"));
     const box = bbox(b.solid);
     const c = box.getCenter(new THREE.Vector3());
@@ -58,7 +58,7 @@ test("lit doorways: every open place has glow and a door; coming places have no 
     else { assert.equal(vertexCount(b.glow), 0, p.id + " is coming: dark"); assert.equal(b.door, null); assert.equal(b.pool, null); }
   }
   const coming = L.places().filter((p) => p.status === "coming").map((p) => p.id);
-  assert.ok(coming.includes("build-7") && coming.includes("build-8"), "fixture sanity (data only; no code hardcodes this)");
+  assert.ok(coming.length === 1 && coming[0] === "build-8", "fixture sanity (data only; no code hardcodes this)");
 });
 
 test("door sits at the middle of the front face on the approach side (layout.js frame)", () => {
@@ -123,7 +123,7 @@ test("N6: setVisited(id) dims that place's pool; coming places have no pool", as
   const after = w.poolColor("build-1");
   assert.ok(Math.abs(after.r / before.r - 0.35) < 0.02, `${after.r} / ${before.r}`);
   assert.deepEqual(w.poolColor("build-2").toArray(), other.toArray());
-  assert.equal(w.poolColor("build-7"), null);
+  assert.ok(w.poolColor("build-7"), "build-7 is open: has a pool");
   assert.equal(w.poolColor("build-8"), null);
   w.setVisited("not-a-place"); // harmless
 });

@@ -91,10 +91,10 @@ test("a host opens its member page; the same function serves every route and kee
 
 test("coming places never open: toast with the factual string, no overlay, no mode change, nothing visited", () => {
   const r = rig();
-  assert.equal(r.interact.openPlace("build-7"), false);
+  assert.equal(r.interact.openPlace("build-8"), false);
   assert.equal(shell(r), null);
   assert.equal(r.app.mode.current, "WALK");
-  assert.deepEqual(r.toasts, ["BUILD 7 · Opens when it is posted"]);
+  assert.deepEqual(r.toasts, ["BUILD 8 · Opens when it is posted"]);
   assert.deepEqual(r.app.store.visited(), []);
   assert.equal(r.interact.openPlace("no-such-place"), false);
 });
@@ -108,10 +108,10 @@ test("E opens the place in front of you; E facing nothing does nothing; E on a c
   r.controls.setPose({ x: 0, z: 30, yaw: 0 });
   press(r, "KeyE");
   assert.equal(r.interact.isOpen(), false);
-  r.controls.setPose(r.layout.approach("build-7"));
+  r.controls.setPose(r.layout.approach("build-8"));
   press(r, "KeyE");
   assert.equal(r.interact.isOpen(), false);
-  assert.deepEqual(r.toasts, ["BUILD 7 · Opens when it is posted"]);
+  assert.deepEqual(r.toasts, ["BUILD 8 · Opens when it is posted"]);
 });
 
 test("E is ignored outside WALK (map, landing) and while the reader is already open", () => {
@@ -419,7 +419,7 @@ test("polish: close after ANY open leaves the player at the approach point facin
 test("polish: a place that did not open (coming) leaves no push-back behind", () => {
   const r = rig();
   const before = r.controls.pose();
-  assert.equal(r.interact.openPlace("build-7"), false);
+  assert.equal(r.interact.openPlace("build-8"), false);
   assert.equal(r.interact.threshold.state().pending, null);
   assert.deepEqual(r.controls.pose(), before);
 });
@@ -441,7 +441,7 @@ test("polish: the town's top strip hides while the reader is open and comes back
 
 test("R6: a coming building's door toasts and opens nothing; a host is unaffected", () => {
   const r = rig();
-  const opens = doorWalk(r, "build-7", { frames: 90 });
+  const opens = doorWalk(r, "build-8", { frames: 90 });
   assert.deepEqual(opens, []);
   assert.equal(r.interact.isOpen(), false);
   assert.equal(r.app.mode.current, "WALK");
