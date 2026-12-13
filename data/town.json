@@ -478,7 +478,8 @@
     "ian",
     "jonah",
     "kaylee",
-    "neve"
+    "neve",
+    "noah"
    ],
    "pos": [
     -22,
@@ -525,11 +526,15 @@
      "build": 7,
      "href": "archive/builds/build-7.html#neve",
      "title": null
+    },
+    {
+     "member": "noah",
+     "build": 7,
+     "href": "archive/builds/build-7.html#noah",
+     "title": null
     }
    ],
-   "missing": [
-    "noah"
-   ]
+   "missing": []
   },
   {
    "id": "build-8",
