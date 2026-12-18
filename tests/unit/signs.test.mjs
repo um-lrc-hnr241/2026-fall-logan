@@ -5,9 +5,11 @@ import { createLayout } from "../../js/world/layout.js";
 import { signLines, collectSigns, layoutAtlas, drawSign, drawAtlas, fitMount, signGeometry, extraSigns, createSigns, CELL, ATLAS, GUTTER } from "../../js/style/signs.js";
 import { makeBuilding } from "../../js/world/buildings.js";
 import { PAL } from "../../js/style/materials.js";
+import { comingTown } from "./coming-fixture.mjs";
 
 const town = JSON.parse(readFileSync(new URL("../../data/town.json", import.meta.url), "utf8"));
 const L = createLayout(town);
+const LC = createLayout(comingTown(town)); // build 8 back in its unposted shape
 
 /** Recording 2D context: remembers fillText strings and fillStyle at each call; measureText is 0.5 em per char. */
 function fakeCtx() {
@@ -42,8 +44,8 @@ test("drawSign only writes line1 and line2 (no invented text such as COMING or d
 });
 
 test("open and coming use the 02 colours: gold on dark board vs dim plate", () => {
-  const open = collectSigns(L.places()).find((s) => s.state === "open");
-  const coming = collectSigns(L.places()).find((s) => s.state === "coming");
+  const open = collectSigns(LC.places()).find((s) => s.state === "open");
+  const coming = collectSigns(LC.places()).find((s) => s.state === "coming");
   assert.ok(open && coming);
   const a = fakeCtx(); drawSign(a.ctx, layoutAtlas(1)[0], open);
   const b = fakeCtx(); drawSign(b.ctx, layoutAtlas(1)[0], coming);
@@ -53,10 +55,14 @@ test("open and coming use the 02 colours: gold on dark board vs dim plate", () =
   assert.equal(b.calls.text[0].style, "#" + PAL.comingText.toString(16).padStart(6, "0"));
 });
 
-test("status comes from town.json: build 8 is coming, build 7 is open", () => {
+test("status comes from town.json: build 7 and build 8 are both open", () => {
   const st = Object.fromEntries(collectSigns(L.places()).map((s) => [s.id, s.state]));
   assert.equal(st["build-7"], "open");
-  assert.equal(st["build-8"], "coming");
+  assert.equal(st["build-8"], "open");
+  assert.ok(!Object.values(st).includes("coming"), "no building is coming in the real data");
+  const sc = Object.fromEntries(collectSigns(LC.places()).map((s) => [s.id, s.state]));
+  assert.equal(sc["build-8"], "coming", "fixture: build 8 unposted");
+  assert.equal(sc["build-7"], "open");
   assert.equal(st["build-1"], "open");
 });
 

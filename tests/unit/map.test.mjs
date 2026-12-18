@@ -11,11 +11,13 @@ import { markerKind } from "../../js/map/markers.js";
 import { createMode, RIG_FADE_SECONDS } from "../../js/mode.js";
 import { createInput } from "../../js/controls/input.js";
 import { createLayout } from "../../js/world/layout.js";
+import { comingTown } from "./coming-fixture.mjs";
 import { createBus } from "../../js/bus.js";
 import { CAMERA_FAR } from "../../js/world/biome-data.js";
 
 const town = JSON.parse(readFileSync(new URL("../../data/town.json", import.meta.url)));
 const layout = createLayout(town);
+const comingLayout = createLayout(comingTown(town)); // build 8 back in its unposted shape
 
 function makeApp({ reduced = false } = {}) {
   const camera = new THREE.PerspectiveCamera(70, 1.6, 0.1, 500);
@@ -176,11 +178,13 @@ test("places panel order, names and card rules", () => {
   assert.equal(placeName(b3), "Build 3 · The Hotel");
   assert.equal(placeDetail(b3), "Individual");
   assert.equal(placeDetail(layout.place("build-2")), "Team");
-  assert.equal(canRead(layout.place("build-8")), false, "coming places have no Read it");
+  assert.equal(canRead(layout.place("build-8")), true, "build 8 is posted: Read it");
+  assert.equal(canRead(comingLayout.place("build-8")), false, "coming places have no Read it");
   assert.equal(markerChar(layout.place("host-ian")), "I");
   assert.equal(markerChar(layout.place("dreams")), "D");
   assert.equal(markerKind(layout.place("build-3"), new Set(["build-3"])), "visited");
-  assert.equal(markerKind(layout.place("build-8"), new Set(["build-7"])), "coming");
+  assert.equal(markerKind(comingLayout.place("build-8"), new Set(["build-7"])), "coming");
+  assert.equal(markerKind(layout.place("build-8"), new Set(["build-7"])), "open");
   assert.equal(markerKind(layout.place("build-1"), new Set()), "open");
 });
 

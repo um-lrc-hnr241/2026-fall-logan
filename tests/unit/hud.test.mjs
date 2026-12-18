@@ -5,11 +5,13 @@ import { promptModel } from "../../js/interact/prompt.js";
 import { buildPlaces } from "../../js/interact/places.js";
 import { createLayout } from "../../js/world/layout.js";
 import { readFileSync } from "node:fs";
+import { comingTown } from "./coming-fixture.mjs";
 import { makeDoc, makeWin } from "./interact-fakedom.mjs";
 
 const town = JSON.parse(readFileSync(new URL("../../data/town.json", import.meta.url)));
 const places = buildPlaces(createLayout(town));
 const model = (id) => promptModel(places.find((p) => p.id === id));
+const comingPlaces = buildPlaces(createLayout(comingTown(town)));
 const mk = (mode = "WALK", progress = { loop: 2, visited: 3, total: 8 }) => {
   const doc = makeDoc(), win = makeWin();
   const app = { mode: { current: mode }, interact: { progress: () => progress }, bus: { on() {} } };
@@ -41,7 +43,7 @@ test("prompt slot: host shows its name and 'E · Open page'; coming place shows 
   const { doc, hud } = mk();
   hud.setPrompt(model("host-kaylee"));
   assert.equal(text(doc, "hud-prompt"), "Kaylee SchmidE · Open page");
-  hud.setPrompt(model("build-8"));
+  hud.setPrompt(promptModel(comingPlaces.find((p) => p.id === "build-8")));
   const card = doc.getElementById("hud-prompt");
   assert.ok(card.textContent.includes("Opens when it is posted"));
   assert.ok(!card.textContent.includes("E ·"));

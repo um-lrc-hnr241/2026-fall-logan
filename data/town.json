@@ -544,7 +544,6 @@
    "build": 8,
    "members": [
     "aaron",
-    "ian",
     "jonah",
     "kaylee",
     "neve",
@@ -562,17 +561,43 @@
    },
    "variant": "church",
    "color": "white",
-   "status": "coming",
+   "status": "open",
    "due": "2026-12-18",
    "href": "archive/builds/build-8.html",
-   "papers": [],
+   "papers": [
+    {
+     "member": "aaron",
+     "build": 8,
+     "href": "archive/builds/build-8.html#aaron",
+     "title": null
+    },
+    {
+     "member": "jonah",
+     "build": 8,
+     "href": "archive/builds/build-8.html#jonah",
+     "title": null
+    },
+    {
+     "member": "kaylee",
+     "build": 8,
+     "href": "archive/builds/build-8.html#kaylee",
+     "title": null
+    },
+    {
+     "member": "neve",
+     "build": 8,
+     "href": "archive/builds/build-8.html#neve",
+     "title": null
+    },
+    {
+     "member": "noah",
+     "build": 8,
+     "href": "archive/builds/build-8.html#noah",
+     "title": null
+    }
+   ],
    "missing": [
-    "aaron",
-    "ian",
-    "jonah",
-    "kaylee",
-    "neve",
-    "noah"
+    "ian"
    ],
    "note": "center of town; doors shut, windows dark until posted"
   },

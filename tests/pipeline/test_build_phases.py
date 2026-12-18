@@ -1,4 +1,4 @@
-"""Build phases: Build 7 reads as posted (6 of 6), Build 8 as not started, in the built builds index and a member page.
+"""Build phases: Build 7 reads as posted (6 of 6) and Build 8 as posted (5 of 6, Ian missing), neither as being written or Coming, in the built builds index and a member page (Ian's Build 8 slot says "Not posted yet").
 Run: python3 -P -m unittest discover -s tests/pipeline -p 'test_build_phases.py'
 """
 import re
@@ -17,22 +17,31 @@ def chunk(html, marker):
 
 
 class BuildPhases(unittest.TestCase):
-    def check(self, html, seven, eight):
-        a, b = chunk(html, seven), chunk(html, eight)
-        self.assertNotIn("phase-writing", a)
-        self.assertNotIn("being written", a)
-        self.assertIn("phase-notstarted", b)
-        self.assertIn("Not started", b)
-        self.assertNotIn("Coming", a + b)
+    def check_not_pending(self, *chunks):
+        for c in chunks:
+            self.assertNotIn("phase-writing", c)
+            self.assertNotIn("being written", c)
+            self.assertNotIn("Coming", c)
 
     def test_builds_index(self):
         h = (ARCHIVE / "index.html").read_text()
-        self.assertIn("6 of 6 posted", chunk(h, "Build 7</"))
-        self.check(h, "Build 7</", "Build 8</") if "Build 7</" in h else self.fail("no Build 7 card")
+        self.assertIn("Build 7</", h, "no Build 7 card")
+        self.assertIn("Build 8</", h, "no Build 8 card")
+        seven, eight = chunk(h, "Build 7</"), chunk(h, "Build 8</")
+        self.assertIn("6 of 6 posted", seven)
+        self.assertIn("5 of 6 posted", eight)
+        self.assertNotIn("phase-notstarted", eight)
+        self.assertNotIn("Not started", eight)
+        self.check_not_pending(seven, eight)
 
     def test_member_page(self):
         h = (ARCHIVE / "members" / "ian.html").read_text()
-        self.check(h, 'id="build-7"', 'id="build-8"')
+        # Build 7 is an article that runs up to the Build 8 slot, so slice by position, not by chunk().
+        seven = h[h.index('id="build-7"'):h.index('id="build-8"')]
+        eight = chunk(h, 'id="build-8"')
+        self.assertNotIn("Not posted yet", seven)
+        self.assertIn("Not posted yet", eight)  # Ian is the one missing from Build 8
+        self.check_not_pending(seven, eight)
 
 
 if __name__ == "__main__":

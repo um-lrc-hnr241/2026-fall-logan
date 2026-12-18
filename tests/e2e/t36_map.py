@@ -178,9 +178,9 @@ def core(c, b, base, outdir):
     foc = pg.evaluate("(document.activeElement && document.activeElement.dataset && document.activeElement.dataset.place) || (document.activeElement && document.activeElement.id) || document.activeElement.tagName")
     c.ok(not card_info(pg)["open"] and foc == "build-3", f"Esc closes the card and focus returns to the panel button ({foc})")
 
-    # e3. coming places are clickable, so their text needs >= 4.5:1 on the panel
+    # e3. panel text needs >= 4.5:1: a coming place if the town has one (dimmest style), else any place
     ratio = pg.evaluate("""(() => {
-      const b = document.querySelector("#map-list button[data-status='coming']"); if (!b) return null;
+      const b = document.querySelector("#map-list button[data-status='coming']") || document.querySelector("#map-list button[data-status]"); if (!b) return null;
       const rgb = (s) => s.match(/[\\d.]+/g).slice(0, 3).map(Number);
       const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
       const L = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
@@ -189,7 +189,7 @@ def core(c, b, base, outdir):
       const f = L(rgb(getComputedStyle(b).color)), g = L(bg || [255, 255, 255]);
       return (Math.max(f, g) + 0.05) / (Math.min(f, g) + 0.05);
     })()""")
-    c.ok(ratio is not None and ratio >= 4.5, f"coming-place text contrast on the panel >= 4.5:1 ({ratio})")
+    c.ok(ratio is not None and ratio >= 4.5, f"panel place text contrast (coming if any) >= 4.5:1 ({ratio})")
 
     # f. Read it from the map, Esc back to MAP, Esc to WALK
     pg.click("#map-panel button[data-place='build-1']")

@@ -4,12 +4,16 @@ import { readFileSync } from "node:fs";
 import { createLayout } from "../../js/world/layout.js";
 import { buildPlaces, createRegistry, pickPlace, angleTo, displaySub, PROMPT_RADIUS } from "../../js/interact/places.js";
 import { promptModel, createPrompter } from "../../js/interact/prompt.js";
+import { comingTown } from "./coming-fixture.mjs";
 import { STR } from "../../js/interact/strings.js";
 
 const town = JSON.parse(readFileSync(new URL("../../data/town.json", import.meta.url)));
 const layout = createLayout(town);
 const places = buildPlaces(layout);
 const byId = (id) => places.find((p) => p.id === id);
+const comingLayout = createLayout(comingTown(town));
+const comingPlaces = buildPlaces(comingLayout);
+const comingById = (id) => comingPlaces.find((p) => p.id === id);
 
 test("registry: one record per town.json place with layout approach, href, status, counted only for open buildings", () => {
   assert.equal(places.length, town.places.length);
@@ -22,7 +26,8 @@ test("registry: one record per town.json place with layout approach, href, statu
     assert.equal(p.radius, PROMPT_RADIUS);
     assert.equal(p.counted, tp.kind === "building" && tp.status === "open");
   }
-  assert.equal(byId("build-8").counted, false);
+  assert.equal(byId("build-8").counted, true, "build 8 is posted now");
+  assert.equal(comingById("build-8").counted, false, "a coming build is not counted");
   assert.equal(byId("host-kaylee").counted, false);
   const reg = createRegistry(layout, { targets: [{ userData: { placeId: "build-3" } }] });
   assert.equal(reg.counted().length, places.filter((p) => p.counted).length);
@@ -54,7 +59,7 @@ test("proximity: facing away shows nothing; too far shows nothing", () => {
 
 test("proximity: hosts are picked from their approach; coming places are candidates too (the prompt says so)", () => {
   assert.equal(pickPlace(places, layout.approach("host-kaylee")).place.id, "host-kaylee");
-  assert.equal(pickPlace(places, layout.approach("build-8")).place.id, "build-8");
+  assert.equal(pickPlace(comingPlaces, comingLayout.approach("build-8")).place.id, "build-8");
 });
 
 test("proximity: hysteresis keeps the current place out to 5 m / 45 degrees, a new one needs 4 m / 35", () => {
@@ -84,7 +89,10 @@ test("prompt text is sourced from town.json labels and the factual strings only"
   assert.equal(host.label, "Kaylee Schmid");
   assert.equal(host.sub, null, "host sub lines (show character names) are not shown");
   assert.equal(displaySub(byId("host-ian")), null);
-  const c = promptModel(byId("build-8"));
+  const open8 = promptModel(byId("build-8"));
+  assert.equal(open8.coming, false);
+  assert.equal(open8.key, "E");
+  const c = promptModel(comingById("build-8"));
   assert.equal(c.coming, true);
   assert.equal(c.key, null);
   assert.equal(c.action, "Opens when it is posted");

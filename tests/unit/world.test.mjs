@@ -8,9 +8,11 @@ import { mergeChunk, mergeGlow, chunkKey, bakeColor } from "../../js/world/merge
 import { initWorld } from "../../js/world/town.js";
 import { countLights } from "../../js/style/lighting.js";
 import { PAL } from "../../js/style/materials.js";
+import { comingTown } from "./coming-fixture.mjs";
 
 const town = JSON.parse(readFileSync(new URL("../../data/town.json", import.meta.url)));
 const L = createLayout(town);
+const LC = createLayout(comingTown(town)); // build 8 back in its unposted shape
 const vertexCount = (parts) => parts.reduce((n, p) => n + p.geo.getAttribute("position").count, 0);
 const bbox = (parts) => { const b = new THREE.Box3(); for (const p of parts) { p.geo.computeBoundingBox(); b.union(p.geo.boundingBox); } return b; };
 
@@ -57,8 +59,13 @@ test("lit doorways: every open place has glow and a door; coming places have no 
     if (p.status === "open") { assert.ok(vertexCount(b.glow) > 0, p.id); assert.ok(b.door && b.pool, p.id); }
     else { assert.equal(vertexCount(b.glow), 0, p.id + " is coming: dark"); assert.equal(b.door, null); assert.equal(b.pool, null); }
   }
-  const coming = L.places().filter((p) => p.status === "coming").map((p) => p.id);
-  assert.ok(coming.length === 1 && coming[0] === "build-8", "fixture sanity (data only; no code hardcodes this)");
+  assert.deepEqual(L.places().filter((p) => p.status === "coming"), [], "real data: nothing is coming");
+  for (const p of LC.places()) {
+    if (p.kind === "host") continue;
+    const b = makeBuilding(p);
+    if (p.id === "build-8") { assert.equal(p.status, "coming"); assert.equal(vertexCount(b.glow), 0); assert.equal(b.door, null); assert.equal(b.pool, null); }
+    else if (p.status === "open") assert.ok(vertexCount(b.glow) > 0 && b.door && b.pool, p.id);
+  }
 });
 
 test("door sits at the middle of the front face on the approach side (layout.js frame)", () => {
@@ -115,7 +122,7 @@ test("initWorld: one proxy per place with placeId, few chunks, one windowGlow, o
 });
 
 test("N6: setVisited(id) dims that place's pool; coming places have no pool", async () => {
-  const w = await initWorld(makeApp());
+  const w = await initWorld(makeApp(LC));
   const before = w.poolColor("build-1").clone();
   assert.ok(before.r > 0.1);
   const other = w.poolColor("build-2").clone();
@@ -125,6 +132,8 @@ test("N6: setVisited(id) dims that place's pool; coming places have no pool", as
   assert.deepEqual(w.poolColor("build-2").toArray(), other.toArray());
   assert.ok(w.poolColor("build-7"), "build-7 is open: has a pool");
   assert.equal(w.poolColor("build-8"), null);
+  const real = await initWorld(makeApp());
+  assert.ok(real.poolColor("build-8"), "build-8 is open in the real data: has a pool");
   w.setVisited("not-a-place"); // harmless
 });
 

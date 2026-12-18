@@ -8,17 +8,18 @@ import { createMode } from "../../js/mode.js";
 import { createInput } from "../../js/controls/input.js";
 import { initInteract } from "../../js/interact/places.js";
 import { embedHref, pageHref } from "../../js/interact/reader.js";
+import { comingTown } from "./coming-fixture.mjs";
 import { makeDoc, makeWin } from "./interact-fakedom.mjs";
 
 const town = JSON.parse(readFileSync(new URL("../../data/town.json", import.meta.url)));
 function mem() { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; }
 
-function rig({ search = "", mode = "WALK", local = mem(), session = mem() } = {}) {
+function rig({ search = "", mode = "WALK", local = mem(), session = mem(), town: townData = town } = {}) {
   const doc = makeDoc(), win = makeWin(search);
   const log = [];
   const canvas = doc.createElement("canvas");
   doc.body.appendChild(canvas);
-  const layout = createLayout(town);
+  const layout = createLayout(townData);
   const input = createInput(null, null); // key router without a window: tests call handleKeyDown directly
   let pose = { ...layout.approach("build-3"), pitch: 0 };
   const controls = {
@@ -37,7 +38,7 @@ function rig({ search = "", mode = "WALK", local = mem(), session = mem() } = {}
   };
   const toasts = [];
   const app = {
-    three: { canvas }, layout, data: { town }, bus: createBus(), store: createStore({ local, session }),
+    three: { canvas }, layout, data: { town: townData }, bus: createBus(), store: createStore({ local, session }),
     controls, world, hud: { toast: (t) => toasts.push(t), setPrompt() {}, onMode() {} }, mode: null,
   };
   app.mode = createMode(app);
@@ -90,7 +91,7 @@ test("a host opens its member page; the same function serves every route and kee
 });
 
 test("coming places never open: toast with the factual string, no overlay, no mode change, nothing visited", () => {
-  const r = rig();
+  const r = rig({ town: comingTown(town) });
   assert.equal(r.interact.openPlace("build-8"), false);
   assert.equal(shell(r), null);
   assert.equal(r.app.mode.current, "WALK");
@@ -100,7 +101,7 @@ test("coming places never open: toast with the factual string, no overlay, no mo
 });
 
 test("E opens the place in front of you; E facing nothing does nothing; E on a coming place toasts", () => {
-  const r = rig();
+  const r = rig({ town: comingTown(town) });
   press(r, "KeyE");
   assert.equal(r.interact.isOpen(), true);
   assert.equal(frame(r).getAttribute("src"), "archive/builds/build-3.html?embed=1");
@@ -417,7 +418,7 @@ test("polish: close after ANY open leaves the player at the approach point facin
 });
 
 test("polish: a place that did not open (coming) leaves no push-back behind", () => {
-  const r = rig();
+  const r = rig({ town: comingTown(town) });
   const before = r.controls.pose();
   assert.equal(r.interact.openPlace("build-8"), false);
   assert.equal(r.interact.threshold.state().pending, null);
@@ -440,7 +441,7 @@ test("polish: the town's top strip hides while the reader is open and comes back
 });
 
 test("R6: a coming building's door toasts and opens nothing; a host is unaffected", () => {
-  const r = rig();
+  const r = rig({ town: comingTown(town) });
   const opens = doorWalk(r, "build-8", { frames: 90 });
   assert.deepEqual(opens, []);
   assert.equal(r.interact.isOpen(), false);

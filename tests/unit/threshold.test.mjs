@@ -7,12 +7,14 @@ import { buildPlaces } from "../../js/interact/places.js";
 import {
   createThreshold, segmentTouchesZone, endPointInZone, faceCoords, DOOR_COOLDOWN, DOOR_DEPTH, DOOR_HALF_W,
 } from "../../js/interact/threshold.js";
+import { comingTown } from "./coming-fixture.mjs";
 import { WALK_SPEED, RUN_SPEED } from "../../js/controls/controller.js";
 
 const town = JSON.parse(readFileSync(new URL("../../data/town.json", import.meta.url)));
 const layout = createLayout(town);
 const places = buildPlaces(layout);
 const buildings = places.filter((p) => p.kind === "building");
+const comingBuildings = buildPlaces(createLayout(comingTown(town))).filter((p) => p.kind === "building");
 const ACTIVE = { active: true, walking: false, walkId: null };
 
 const normal = (p) => ({ x: Math.sin(p.rot), z: Math.cos(p.rot) });
@@ -47,8 +49,9 @@ test("geometry: face coords of the approach point are (0, 2.5) for every buildin
 });
 
 test("1. walking inward at WALK_SPEED at 60 fps fires exactly once with the right id within 1 s (toast for coming)", () => {
-  for (const p of buildings) {
-    const th = createThreshold(places);
+  const comingPlaces = buildPlaces(createLayout(comingTown(town)));
+  for (const p of comingBuildings) {
+    const th = createThreshold(comingPlaces);
     const r = walkIn(th, p, { speed: WALK_SPEED, dt: 1 / 60 });
     if (p.status === "coming") {
       assert.deepEqual(r.fired, [], p.id);
@@ -61,7 +64,8 @@ test("1. walking inward at WALK_SPEED at 60 fps fires exactly once with the righ
       assert.equal(r.toasts.length, 0);
     }
   }
-  assert.ok(buildings.some((p) => p.status === "coming"));
+  assert.ok(comingBuildings.some((p) => p.status === "coming"));
+  assert.ok(!buildings.some((p) => p.status === "coming"), "the real data has no coming building");
 });
 
 test("2. RUN_SPEED and the worst frame (dt 0.1, 1.3 m per frame) still fire: the segment is tested, not the end point", () => {
