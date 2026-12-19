@@ -544,6 +544,7 @@
    "build": 8,
    "members": [
     "aaron",
+    "ian",
     "jonah",
     "kaylee",
     "neve",
@@ -572,6 +573,12 @@
      "title": null
     },
     {
+     "member": "ian",
+     "build": 8,
+     "href": "archive/builds/build-8.html#ian",
+     "title": null
+    },
+    {
      "member": "jonah",
      "build": 8,
      "href": "archive/builds/build-8.html#jonah",
@@ -596,9 +603,7 @@
      "title": null
     }
    ],
-   "missing": [
-    "ian"
-   ],
+   "missing": [],
    "note": "center of town; doors shut, windows dark until posted"
   },
   {

@@ -1,4 +1,4 @@
-"""Build phases: Build 7 reads as posted (6 of 6) and Build 8 as posted (5 of 6, Ian missing), neither as being written or Coming, in the built builds index and a member page (Ian's Build 8 slot says "Not posted yet").
+"""Build phases: Build 7 reads as posted (6 of 6) and Build 8 as posted (6 of 6), neither as being written or Coming, in the built builds index and a member page (Ian's Build 8 is posted, no "Not posted yet").
 Run: python3 -P -m unittest discover -s tests/pipeline -p 'test_build_phases.py'
 """
 import re
@@ -29,7 +29,7 @@ class BuildPhases(unittest.TestCase):
         self.assertIn("Build 8</", h, "no Build 8 card")
         seven, eight = chunk(h, "Build 7</"), chunk(h, "Build 8</")
         self.assertIn("6 of 6 posted", seven)
-        self.assertIn("5 of 6 posted", eight)
+        self.assertIn("6 of 6 posted", eight)
         self.assertNotIn("phase-notstarted", eight)
         self.assertNotIn("Not started", eight)
         self.check_not_pending(seven, eight)
@@ -38,9 +38,10 @@ class BuildPhases(unittest.TestCase):
         h = (ARCHIVE / "members" / "ian.html").read_text()
         # Build 7 is an article that runs up to the Build 8 slot, so slice by position, not by chunk().
         seven = h[h.index('id="build-7"'):h.index('id="build-8"')]
-        eight = chunk(h, 'id="build-8"')
+        eight = h[h.index('id="build-8"'):]
         self.assertNotIn("Not posted yet", seven)
-        self.assertIn("Not posted yet", eight)  # Ian is the one missing from Build 8
+        self.assertNotIn("Not posted yet", eight)  # Ian's Build 8 is posted
+        self.assertIn("Together, the six principles", eight)
         self.check_not_pending(seven, eight)
 
 
